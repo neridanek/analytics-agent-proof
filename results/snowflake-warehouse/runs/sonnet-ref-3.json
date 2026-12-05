@@ -1,0 +1,543 @@
+{
+ "run": "sonnet-ref-3",
+ "tag": "sonnet",
+ "variant": "ref",
+ "backend": "claude-cli",
+ "model": "sonnet",
+ "params": {},
+ "label": "real-claude-subscription",
+ "role": "AAP_ANALYST",
+ "ran_at": "2026-11-30T09:47:14Z",
+ "n_requested": 16,
+ "n": 16,
+ "stopped": null,
+ "live_calls": 16,
+ "sql_live_executions": 6,
+ "sql_replayed": 5,
+ "wall_minutes": 5.61,
+ "accuracy": 0.5,
+ "items": [
+  {
+   "id": "cpi_us_2024_12",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "macro",
+    "bls"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the US CPI-U all-items index (not seasonally adjusted, 1982-84=100) for December 2024?",
+   "refusal": null,
+   "sql": "SELECT t.VALUE FROM BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES AS t JOIN BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.GEO_ID = 'country/USA' AND t.DATE = '2024-12-31' AND a.REPORT ILIKE 'Consumer Price Index' AND a.PRODUCT ILIKE 'All items' AND a.SEASONALLY_ADJUSTED = FALSE AND a.FREQUENCY ILIKE 'Monthly' AND a.BASE_TYPE ILIKE 'Standard%'",
+   "columns": [
+    "value"
+   ],
+   "rows": [
+    [
+     290.566
+    ],
+    [
+     192.388
+    ],
+    [
+     315.605
+    ]
+   ],
+   "row_count": 3,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 72323.8,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES",
+    "HOUSING_URBAN_DEVELOPMENT_TIMESERIES",
+    "HOUSING_URBAN_DEVELOPMENT_ATTRIBUTES",
+    "WORLD_BANK_TIMESERIES"
+   ]
+  },
+  {
+   "id": "unemployment_2024_12",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "macro",
+    "bls"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the US unemployment rate, seasonally adjusted, in December 2024? Answer in percent with one decimal.",
+   "refusal": null,
+   "sql": "SELECT ROUND(CASE WHEN VALUE < 1 THEN VALUE * 100 ELSE VALUE END, 1) AS UNEMPLOYMENT_RATE_PCT FROM BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES WHERE GEO_ID = 'country/USA' AND DATE = '2024-12-31' AND VARIABLE ILIKE '%LNS14000000%'",
+   "columns": [
+    "unemployment_rate_pct"
+   ],
+   "rows": [
+    [
+     4.1
+    ],
+    [
+     4.1
+    ]
+   ],
+   "row_count": 2,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 70831.5,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES",
+    "US_DEPARTMENT_OF_LABOR_UNEMPLOYMENT_INSURANCE_CLAIMS_TIMESERIES",
+    "IRS_INDIVIDUAL_INCOME_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_UNEMPLOYMENT_INSURANCE_CLAIMS_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "mortgage_30y_2024_12_26",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "rates",
+    "freddie-mac"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What was the Freddie Mac 30-year fixed mortgage rate for the week of 2024-12-26, in percent with two decimals?",
+   "refusal": null,
+   "sql": "SELECT ROUND(CASE WHEN VALUE < 1 THEN VALUE * 100 ELSE VALUE END, 2) AS RATE_PERCENT FROM FREDDIE_MAC_HOUSING_TIMESERIES WHERE DATE = '2024-12-26' AND VARIABLE_NAME ILIKE '%30%year%fixed%' AND NOT VARIABLE_NAME ILIKE '%point%' AND NOT VARIABLE_NAME ILIKE '%fee%' AND NOT VARIABLE_NAME ILIKE '%margin%' AND NOT VARIABLE_NAME ILIKE '%spread%'",
+   "columns": [
+    "rate_percent"
+   ],
+   "rows": [
+    [
+     6.85
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 70863.5,
+   "retrieved": [
+    "FREDDIE_MAC_HOUSING_ATTRIBUTES",
+    "FREDDIE_MAC_HOUSING_TIMESERIES",
+    "FHFA_HOUSE_PRICE_TIMESERIES",
+    "FHFA_HOUSE_PRICE_ATTRIBUTES",
+    "FHFA_UNIFORM_APPRAISAL_TIMESERIES"
+   ]
+  },
+  {
+   "id": "treasury_10y_2024_12_31",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "rates",
+    "treasury"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the Treasury par yield curve rate for the 10-year maturity on 2024-12-31, in percent?",
+   "refusal": "These views don't include the daily Treasury par yield curve. The US Treasury views cover corporate bond yields, savings bonds, TreasuryDirect issuance, average interest rates on Treasury securities and revenue collections. A corporate yield or an average interest rate on outstanding securities isn't the same as the 10-year Treasury par yield on 2024-12-31, so I haven't used either as a substitute. The other views (World Bank, FX rates and IRS income) aren't listed as containing this series either.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 72272.1,
+   "retrieved": [
+    "US_TREASURY_ATTRIBUTES",
+    "US_TREASURY_TIMESERIES",
+    "WORLD_BANK_TIMESERIES",
+    "FX_RATES_TIMESERIES",
+    "IRS_INDIVIDUAL_INCOME_TIMESERIES"
+   ]
+  },
+  {
+   "id": "treasury_10y_avg_2024",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "rates",
+    "treasury",
+    "aggregate"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the average daily Treasury par yield for the 10-year maturity over calendar 2024, in percent with two decimals?",
+   "refusal": "The available views don't include the daily Treasury par yield curve, so I can't calculate the 2024 average for the 10-year maturity. US_TREASURY_TIMESERIES is described as covering corporate bond yields, savings bonds, TreasuryDirect issuance, average interest rates on Treasury securities and revenue collections. Corporate par yields and average interest rates on Treasury securities measure different things, so neither can stand in for it. The FX, World Bank and WARN Act views don't describe this series either.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 87802.0,
+   "retrieved": [
+    "US_TREASURY_TIMESERIES",
+    "US_TREASURY_ATTRIBUTES",
+    "FX_RATES_TIMESERIES",
+    "WORLD_BANK_TIMESERIES",
+    "WARN_ACT_TIMESERIES"
+   ]
+  },
+  {
+   "id": "eurusd_2024_12_31",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "fx",
+    "ecb"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What was the EUR/USD exchange rate (US dollars per euro) on 2024-12-31?",
+   "refusal": null,
+   "sql": "SELECT VALUE FROM FX_RATES_TIMESERIES WHERE BASE_CURRENCY_ID = 'EUR' AND QUOTE_CURRENCY_ID = 'USD' AND DATE = '2024-12-31'",
+   "columns": [
+    "value"
+   ],
+   "rows": [
+    [
+     1.0389
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 83449.8,
+   "retrieved": [
+    "FX_RATES_TIMESERIES",
+    "EUROPEAN_CENTRAL_BANK_TIMESERIES",
+    "EUROPEAN_CENTRAL_BANK_ATTRIBUTES",
+    "INTERNATIONAL_MONETARY_FUND_TIMESERIES",
+    "BANK_FOR_INTERNATIONAL_SETTLEMENTS_TIMESERIES"
+   ]
+  },
+  {
+   "id": "us_gdp_2023",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "macro",
+    "world-bank"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was US GDP in 2023 in current US dollars according to the World Bank data?",
+   "refusal": null,
+   "sql": "SELECT VALUE FROM WORLD_BANK_TIMESERIES WHERE GEO_ID = 'country/USA' AND VARIABLE_NAME ILIKE 'GDP (current US$)' AND YEAR(DATE) = 2023",
+   "columns": [
+    "value"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 89834.6,
+   "retrieved": [
+    "WORLD_BANK_TIMESERIES",
+    "WORLD_BANK_ATTRIBUTES",
+    "CLIMATE_WATCH_TIMESERIES",
+    "OECD_TIMESERIES",
+    "FEDERAL_RESERVE_TIMESERIES"
+   ]
+  },
+  {
+   "id": "apple_cik",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "sec",
+    "company",
+    "lookup"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What is Apple's SEC Central Index Key (CIK)?",
+   "refusal": null,
+   "sql": "SELECT DISTINCT CIK FROM SEC_CIK_INDEX WHERE UPPER(COMPANY_NAME) IN ('APPLE INC', 'APPLE INC.')",
+   "columns": [
+    "cik"
+   ],
+   "rows": [
+    [
+     "0000320193"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 87810.3,
+   "retrieved": [
+    "SEC_CIK_INDEX",
+    "SEC_HOLDING_FILING_INDEX",
+    "SEC_CORPORATE_REPORT_INDEX",
+    "SEC_13F_INDEX",
+    "SEC_INVESTMENT_COMPANY_INDEX"
+   ]
+  },
+  {
+   "id": "fema_declarations_2024",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "fema",
+    "count"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many federal disaster declarations were made in 2024?",
+   "refusal": null,
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 95434.3,
+   "retrieved": [
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "FEMA_DISASTER_DECLARATION_INDEX",
+    "FEMA_MISSION_ASSIGNMENT_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_CLAIM_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_POLICY_INDEX"
+   ]
+  },
+  {
+   "id": "fema_hurricanes_2024",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "fema",
+    "count"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many FEMA declarations in 2024 were for hurricanes?",
+   "refusal": null,
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 95293.2,
+   "retrieved": [
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "FEMA_DISASTER_DECLARATION_INDEX",
+    "FEMA_MISSION_ASSIGNMENT_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_CLAIM_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_POLICY_INDEX"
+   ]
+  },
+  {
+   "id": "cfpb_top_product_2024",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "cfpb",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "Which financial product drew the most CFPB complaints in 2024?",
+   "refusal": null,
+   "sql": "SELECT PRODUCT, COUNT(*) AS COMPLAINT_COUNT FROM FINANCIAL_CFPB_COMPLAINT WHERE DATE_RECEIVED >= '2024-01-01' AND DATE_RECEIVED < '2025-01-01' GROUP BY PRODUCT ORDER BY COMPLAINT_COUNT DESC LIMIT 1",
+   "columns": [
+    "product",
+    "complaint_count"
+   ],
+   "rows": [
+    [
+     "Credit reporting or other personal consumer reports",
+     2365583
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 95178.0,
+   "retrieved": [
+    "FINANCIAL_CFPB_COMPLAINT",
+    "FEDERAL_RESERVE_TIMESERIES",
+    "FEDERAL_RESERVE_ATTRIBUTES",
+    "FINANCIAL_INSTITUTION_EVENTS",
+    "FINANCIAL_INSTITUTION_TIMESERIES"
+   ]
+  },
+  {
+   "id": "us_holidays_financial_2025",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "calendar",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many US-wide (no subdivision) financial holidays are in the 2025 public holiday calendar?",
+   "refusal": null,
+   "sql": "SELECT COUNT(DISTINCT DATE) AS US_FINANCIAL_HOLIDAY_COUNT FROM PUBLIC_HOLIDAY_CALENDAR WHERE ISO_ALPHA2 = 'US' AND (SUBDIVISION IS NULL OR TRIM(SUBDIVISION) = '') AND IS_FINANCIAL = TRUE AND DATE >= '2025-01-01' AND DATE < '2026-01-01'",
+   "columns": [
+    "us_financial_holiday_count"
+   ],
+   "rows": [
+    [
+     11
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 77788.1,
+   "retrieved": [
+    "PUBLIC_HOLIDAY_CALENDAR",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_TIMESERIES",
+    "CALENDAR_INDEX",
+    "SEC_FISCAL_CALENDARS",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "nrc_region_most_units",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "energy",
+    "ranking"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Which NRC region has the most reactor units?",
+   "refusal": null,
+   "sql": "SELECT REGION FROM NRC_REACTOR_INDEX WHERE NOT REGION IS NULL GROUP BY REGION QUALIFY RANK() OVER (ORDER BY COUNT(DISTINCT UNIT_NAME) DESC) = 1",
+   "columns": [
+    "region"
+   ],
+   "rows": [
+    [
+     "2"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 59718.4,
+   "retrieved": [
+    "NRC_REACTOR_INDEX",
+    "NRC_REACTOR_TIMESERIES",
+    "NRC_REACTOR_ATTRIBUTES",
+    "NRC_EVENT_NOTIFICATION",
+    "FEMA_REGION_INDEX"
+   ]
+  },
+  {
+   "id": "irs990_top_state_2023",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "irs",
+    "ranking"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Which state filed the most IRS Form 990 returns in filing year 2023?",
+   "refusal": null,
+   "sql": "SELECT STATE FROM IRS_FORM990_INDEX WHERE FILING_YEAR = 2023 AND RETURN_TYPE = '990' AND NOT STATE IS NULL GROUP BY STATE ORDER BY COUNT(DISTINCT RETURN_ID) DESC LIMIT 1",
+   "columns": [
+    "state"
+   ],
+   "rows": [
+    [
+     "CA"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 60172.0,
+   "retrieved": [
+    "IRS_FORM990_INDEX",
+    "IRS_FORM990_TIMESERIES",
+    "IRS_FORM990_INVESTMENTS",
+    "IRS_FORM990_LOANS_AND_NOTES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_FILING_INDEX"
+   ]
+  },
+  {
+   "id": "fdic_most_branches",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "fdic",
+    "ranking"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Which FDIC-insured institution has the most branches in the FDIC branch locations index?",
+   "refusal": null,
+   "sql": "SELECT INSTITUTION_NAME FROM FDIC_BRANCH_LOCATIONS_INDEX GROUP BY FDIC_INSTITUTION_ID, INSTITUTION_NAME QUALIFY RANK() OVER (ORDER BY COUNT(DISTINCT FDIC_BRANCH_ID) DESC) = 1",
+   "columns": [
+    "institution_name"
+   ],
+   "rows": [
+    [
+     "Jpmorgan Chase Bank, National Association"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 58326.2,
+   "retrieved": [
+    "FDIC_BRANCH_LOCATIONS_INDEX",
+    "FDIC_SUMMARY_OF_DEPOSITS_TIMESERIES",
+    "FDIC_SUMMARY_OF_DEPOSITS_ATTRIBUTES",
+    "FINANCIAL_INSTITUTION_ENTITIES",
+    "FINANCIAL_BRANCH_ENTITIES"
+   ]
+  },
+  {
+   "id": "unanswerable_churn",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Which of our customers churned in 2024?",
+   "refusal": "These views can't show which of your customers churned in 2024. They contain only public data: USDA commodities, Bank for International Settlements statistics, FHFA home appraisals and company parent/subsidiary links. None has a list of your customers or their subscriptions, contracts, orders or cancellations. An ended relationship in COMPANY_RELATIONSHIPS (RELATIONSHIP_END_DATE) is a change in corporate ownership, not customer churn. To answer this, I'd need your CRM, billing or subscription data, with customer IDs and activity or cancellation dates. I'd also need your definition of churn, such as a cancelled contract or no purchases for a set period.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 51146.7,
+   "retrieved": [
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_TIMESERIES",
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_ATTRIBUTES",
+    "BANK_FOR_INTERNATIONAL_SETTLEMENTS_TIMESERIES",
+    "COMPANY_RELATIONSHIPS",
+    "FHFA_UNIFORM_APPRAISAL_TIMESERIES"
+   ]
+  }
+ ]
+}

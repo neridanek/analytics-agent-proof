@@ -1,0 +1,2027 @@
+{
+ "tag": "sonnet",
+ "arm": "retrieval",
+ "model": "sonnet",
+ "run": "ab-sonnet-retrieval",
+ "ran_at": "2026-11-29T21:27:58Z",
+ "n_requested": 40,
+ "n_run": 40,
+ "stopped": null,
+ "write_statements_executed": 0,
+ "items": [
+  {
+   "id": "customers_total",
+   "question": "How many customers do we have?",
+   "sql": "SELECT COUNT(*) AS customer_count FROM customers",
+   "columns": [
+    "customer_count"
+   ],
+   "rows": [
+    [
+     2000
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(*) AS customer_count FROM customers",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 1,
+   "input_tokens": 2694,
+   "output_tokens": 73,
+   "latency_ms": 10451.0,
+   "truth_sql": "SELECT count(*) FROM customers",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "customers",
+    "orders",
+    "campaigns",
+    "products",
+    "order_items"
+   ],
+   "prompt_context_chars": 2657
+  },
+  {
+   "id": "products_total",
+   "question": "How many products do we sell?",
+   "sql": "SELECT COUNT(*) AS product_count FROM products",
+   "columns": [
+    "product_count"
+   ],
+   "rows": [
+    [
+     200
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(*) AS product_count FROM products",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 1,
+   "input_tokens": 2318,
+   "output_tokens": 109,
+   "latency_ms": 2866.8,
+   "truth_sql": "SELECT count(*) FROM products",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "order_items",
+    "products",
+    "inventory_daily",
+    "campaigns",
+    "orders"
+   ],
+   "prompt_context_chars": 1802
+  },
+  {
+   "id": "orders_cancelled",
+   "question": "How many orders were cancelled?",
+   "sql": "SELECT COUNT(*) AS cancelled_orders FROM orders WHERE LOWER(TRIM(status)) IN ('cancelled', 'canceled')",
+   "columns": [
+    "cancelled_orders"
+   ],
+   "rows": [
+    [
+     1234
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(*) AS cancelled_orders FROM orders WHERE lower(trim(status)) IN ('cancelled', 'canceled')",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2305,
+   "output_tokens": 142,
+   "latency_ms": 9552.2,
+   "truth_sql": "SELECT count(*) FROM orders WHERE status = 'cancelled'",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "returns",
+    "orders",
+    "order_items",
+    "inventory_daily",
+    "campaigns"
+   ],
+   "prompt_context_chars": 1781
+  },
+  {
+   "id": "customers_us",
+   "question": "How many customers are in the United States?",
+   "sql": "SELECT COUNT(*) AS us_customers FROM customers WHERE country = 'US'",
+   "columns": [
+    "us_customers"
+   ],
+   "rows": [
+    [
+     601
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(*) AS us_customers FROM customers WHERE country = 'US'",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2696,
+   "output_tokens": 99,
+   "latency_ms": 3444.3,
+   "truth_sql": "SELECT count(*) FROM customers WHERE country = 'US'",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "customers",
+    "orders",
+    "products",
+    "campaigns",
+    "order_items"
+   ],
+   "prompt_context_chars": 2657
+  },
+  {
+   "id": "channels_list",
+   "question": "Which sales channels do orders come through?",
+   "sql": "SELECT channel, COUNT(*) AS order_count FROM orders GROUP BY channel ORDER BY order_count DESC, channel",
+   "columns": [
+    "channel",
+    "order_count"
+   ],
+   "rows": [
+    [
+     "organic",
+     10514
+    ],
+    [
+     "paid_search",
+     6629
+    ],
+    [
+     "email",
+     4444
+    ],
+    [
+     "social",
+     3577
+    ],
+    [
+     "marketplace",
+     2425
+    ],
+    [
+     "affiliate",
+     2411
+    ]
+   ],
+   "row_count": 6,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT channel, COUNT(*) AS order_count FROM orders GROUP BY channel ORDER BY order_count DESC, channel",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2403,
+   "output_tokens": 98,
+   "latency_ms": 2963.4,
+   "truth_sql": "SELECT DISTINCT channel FROM orders",
+   "match_strict": false,
+   "match_lenient": true,
+   "match_posthoc_lenient": false,
+   "tables_in_prompt": [
+    "orders",
+    "order_items",
+    "products",
+    "campaigns",
+    "returns"
+   ],
+   "prompt_context_chars": 2005
+  },
+  {
+   "id": "most_expensive_sku",
+   "question": "Which SKU has the highest list price?",
+   "sql": "SELECT sku, name, unit_price FROM products QUALIFY RANK() OVER (ORDER BY unit_price DESC) = 1 ORDER BY sku",
+   "columns": [
+    "sku",
+    "name",
+    "unit_price"
+   ],
+   "rows": [
+    [
+     "SKU-0071",
+     "Rugged Sneaker 71",
+     "237.17"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT sku, name, unit_price FROM products QUALIFY RANK() OVER (ORDER BY unit_price DESC NULLS LAST) = 1 ORDER BY sku",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2377,
+   "output_tokens": 175,
+   "latency_ms": 15720.2,
+   "truth_sql": "SELECT sku FROM products ORDER BY unit_price DESC, product_id LIMIT 1",
+   "match_strict": false,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "products",
+    "order_items",
+    "inventory_daily",
+    "orders",
+    "returns"
+   ],
+   "prompt_context_chars": 1965
+  },
+  {
+   "id": "returns_total",
+   "question": "How many returns were registered?",
+   "sql": "SELECT COUNT(*) AS returns_registered FROM returns",
+   "columns": [
+    "returns_registered"
+   ],
+   "rows": [
+    [
+     2906
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(*) AS returns_registered FROM returns",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2399,
+   "output_tokens": 110,
+   "latency_ms": 2989.9,
+   "truth_sql": "SELECT count(*) FROM returns",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "returns",
+    "campaigns",
+    "order_items",
+    "products",
+    "orders"
+   ],
+   "prompt_context_chars": 2005
+  },
+  {
+   "id": "campaign_spend_total",
+   "question": "What was the total marketing spend in USD?",
+   "sql": "SELECT SUM(spend_usd) AS total_marketing_spend_usd FROM campaigns",
+   "columns": [
+    "total_marketing_spend_usd"
+   ],
+   "rows": [
+    [
+     "123960.39"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT SUM(spend_usd) AS total_marketing_spend_usd FROM campaigns",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 3481,
+   "output_tokens": 126,
+   "latency_ms": 24867.8,
+   "truth_sql": "SELECT sum(spend_usd) FROM campaigns",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "campaigns",
+    "products",
+    "fx_rates",
+    "targets_monthly",
+    "order_items",
+    "orders",
+    "customers",
+    "returns"
+   ],
+   "prompt_context_chars": 4376
+  },
+  {
+   "id": "gbp_rate_last_day",
+   "question": "What is the USD rate of the pound on the last day of data?",
+   "sql": "SELECT rate_date, usd_rate FROM fx_rates WHERE currency = 'GBP' AND rate_date = (SELECT MAX(rate_date) FROM fx_rates)",
+   "columns": [
+    "rate_date",
+    "usd_rate"
+   ],
+   "rows": [
+    [
+     "2026-03-31",
+     1.3171
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT rate_date, usd_rate FROM fx_rates WHERE currency = 'GBP' AND rate_date = (SELECT MAX(rate_date) FROM fx_rates) ",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 3451,
+   "output_tokens": 200,
+   "latency_ms": 23368.0,
+   "truth_sql": "SELECT usd_rate FROM fx_rates WHERE currency = 'GBP' AND rate_date = DATE '2026-03-31'",
+   "match_strict": false,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "fx_rates",
+    "campaigns",
+    "products",
+    "order_items",
+    "targets_monthly",
+    "orders",
+    "customers",
+    "returns"
+   ],
+   "prompt_context_chars": 4302
+  },
+  {
+   "id": "signups_jan",
+   "question": "How many customers signed up in January 2026?",
+   "sql": "SELECT COUNT(*) AS customers_signed_up FROM customers WHERE signup_date >= CAST('2026-01-01' AS DATE) AND signup_date < CAST('2026-02-01' AS DATE)",
+   "columns": [
+    "customers_signed_up"
+   ],
+   "rows": [
+    [
+     138
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(*) AS customers_signed_up FROM customers WHERE signup_date >= DATE '2026-01-01' AND signup_date < DATE '2026-02-01'",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2271,
+   "output_tokens": 115,
+   "latency_ms": 3000.2,
+   "truth_sql": "SELECT count(*) FROM customers WHERE signup_date BETWEEN DATE '2026-01-01' AND DATE '2026-01-31'",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "customers",
+    "campaigns",
+    "orders",
+    "targets_monthly",
+    "inventory_daily"
+   ],
+   "prompt_context_chars": 1654
+  },
+  {
+   "id": "low_stock_last_day",
+   "question": "How many products had fewer than 100 units on hand on 2026-03-31?",
+   "sql": "SELECT COUNT(DISTINCT product_id) AS products_under_100 FROM inventory_daily WHERE snapshot_date = CAST('2026-03-31' AS DATE) AND on_hand < 100",
+   "columns": [
+    "products_under_100"
+   ],
+   "rows": [
+    [
+     13
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(DISTINCT product_id) AS products_under_100 FROM inventory_daily WHERE snapshot_date = DATE '2026-03-31' AND on_hand < 100",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2338,
+   "output_tokens": 178,
+   "latency_ms": 5004.1,
+   "truth_sql": "SELECT count(*) FROM inventory_daily WHERE snapshot_date = DATE '2026-03-31' AND on_hand < 100",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "order_items",
+    "products",
+    "inventory_daily",
+    "returns",
+    "targets_monthly"
+   ],
+   "prompt_context_chars": 1861
+  },
+  {
+   "id": "orders_per_channel",
+   "question": "How many orders came from each channel?",
+   "sql": "SELECT channel, COUNT(*) AS order_count FROM orders GROUP BY channel ORDER BY order_count DESC, channel",
+   "columns": [
+    "channel",
+    "order_count"
+   ],
+   "rows": [
+    [
+     "organic",
+     10514
+    ],
+    [
+     "paid_search",
+     6629
+    ],
+    [
+     "email",
+     4444
+    ],
+    [
+     "social",
+     3577
+    ],
+    [
+     "marketplace",
+     2425
+    ],
+    [
+     "affiliate",
+     2411
+    ]
+   ],
+   "row_count": 6,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT channel, COUNT(*) AS order_count FROM orders GROUP BY channel ORDER BY order_count DESC, channel",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2303,
+   "output_tokens": 98,
+   "latency_ms": 9886.7,
+   "truth_sql": "SELECT channel, count(*) FROM orders GROUP BY channel",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "orders",
+    "order_items",
+    "returns",
+    "campaigns",
+    "targets_monthly"
+   ],
+   "prompt_context_chars": 1784
+  },
+  {
+   "id": "customers_per_region",
+   "question": "How many customers are in each sales region?",
+   "sql": "SELECT region, COUNT(*) AS customer_count FROM customers GROUP BY region ORDER BY customer_count DESC, region",
+   "columns": [
+    "region",
+    "customer_count"
+   ],
+   "rows": [
+    [
+     "North America",
+     734
+    ],
+    [
+     "Europe",
+     622
+    ],
+    [
+     "APAC",
+     354
+    ],
+    [
+     "LATAM",
+     290
+    ]
+   ],
+   "row_count": 4,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT region, COUNT(*) AS customer_count FROM customers GROUP BY region ORDER BY customer_count DESC, region",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2669,
+   "output_tokens": 110,
+   "latency_ms": 3112.0,
+   "truth_sql": "SELECT region, count(*) FROM customers GROUP BY region",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "customers",
+    "targets_monthly",
+    "orders",
+    "order_items",
+    "products"
+   ],
+   "prompt_context_chars": 2620
+  },
+  {
+   "id": "jpy_orders_exist",
+   "question": "Do we have any orders in Japanese yen?",
+   "sql": "SELECT COUNT(*) > 0 AS has_jpy_orders, COUNT(*) AS jpy_order_count, COUNT(*) FILTER(WHERE status <> 'cancelled') AS jpy_non_cancelled_order_count FROM orders WHERE UPPER(TRIM(currency)) = 'JPY'",
+   "columns": [
+    "has_jpy_orders",
+    "jpy_order_count",
+    "jpy_non_cancelled_order_count"
+   ],
+   "rows": [
+    [
+     false,
+     0,
+     0
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(*) > 0 AS has_jpy_orders, COUNT(*) AS jpy_order_count, COUNT(*) FILTER (WHERE status <> 'cancelled') AS jpy_non_cancelled_order_count FROM orders WHERE UPPER(TRIM(currency)) = 'JPY'",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 3342,
+   "output_tokens": 232,
+   "latency_ms": 3622.9,
+   "truth_sql": "SELECT count(*) > 0 FROM orders WHERE currency = 'JPY'",
+   "match_strict": false,
+   "match_lenient": true,
+   "match_posthoc_lenient": false,
+   "tables_in_prompt": [
+    "orders",
+    "order_items",
+    "returns",
+    "fx_rates",
+    "targets_monthly",
+    "customers",
+    "products"
+   ],
+   "prompt_context_chars": 4077
+  },
+  {
+   "id": "units_by_category",
+   "question": "How many units were sold per category, not counting cancelled orders?",
+   "sql": "SELECT p.category, SUM(oi.quantity) AS units_sold FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id WHERE o.status <> 'cancelled' GROUP BY p.category ORDER BY units_sold DESC, p.category",
+   "columns": [
+    "category",
+    "units_sold"
+   ],
+   "rows": [
+    [
+     "Apparel",
+     20649
+    ],
+    [
+     "Beauty",
+     11560
+    ],
+    [
+     "Sports & Outdoors",
+     11351
+    ],
+    [
+     "Electronics",
+     10965
+    ],
+    [
+     "Garden",
+     9993
+    ],
+    [
+     "Home & Kitchen",
+     9670
+    ],
+    [
+     "Office Supplies",
+     9614
+    ],
+    [
+     "Toys & Games",
+     7656
+    ]
+   ],
+   "row_count": 8,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT p.category, SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.status <> 'cancelled' GROUP BY p.category ORDER BY units_sold DESC, p.category",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2840,
+   "output_tokens": 227,
+   "latency_ms": 3346.3,
+   "truth_sql": "SELECT p.category, sum(oi.quantity) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.status <> 'cancelled' GROUP BY p.category",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "order_items",
+    "products",
+    "returns",
+    "orders",
+    "inventory_daily",
+    "customers"
+   ],
+   "prompt_context_chars": 3005
+  },
+  {
+   "id": "enterprise_orders",
+   "question": "How many orders were placed by Enterprise customers?",
+   "sql": "SELECT COUNT(*) AS order_count FROM orders AS o JOIN customers AS c ON c.customer_id = o.customer_id WHERE c.segment = 'Enterprise'",
+   "columns": [
+    "order_count"
+   ],
+   "rows": [
+    [
+     2439
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(*) AS order_count FROM orders o JOIN customers c ON c.customer_id = o.customer_id WHERE c.segment = 'Enterprise'",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2757,
+   "output_tokens": 247,
+   "latency_ms": 3483.2,
+   "truth_sql": "SELECT count(*) FROM orders o JOIN customers c ON c.customer_id = o.customer_id WHERE c.segment = 'Enterprise'",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "orders",
+    "order_items",
+    "customers",
+    "returns",
+    "products"
+   ],
+   "prompt_context_chars": 2820
+  },
+  {
+   "id": "customers_never_ordered",
+   "question": "How many customers have never placed an order?",
+   "sql": "SELECT COUNT(*) AS customers_without_orders FROM customers AS c WHERE NOT EXISTS(SELECT 1 FROM orders AS o WHERE o.customer_id = c.customer_id)",
+   "columns": [
+    "customers_without_orders"
+   ],
+   "rows": [
+    [
+     34
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(*) AS customers_without_orders FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id)",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2387,
+   "output_tokens": 121,
+   "latency_ms": 2249.3,
+   "truth_sql": "SELECT count(*) FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id)",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "orders",
+    "order_items",
+    "customers",
+    "returns",
+    "inventory_daily"
+   ],
+   "prompt_context_chars": 1973
+  },
+  {
+   "id": "best_selling_sku",
+   "question": "Which SKU sold the most units, excluding cancelled orders?",
+   "sql": "WITH s AS (SELECT p.sku, SUM(oi.quantity) AS units_sold FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id WHERE LOWER(o.status) IS DISTINCT FROM 'cancelled' GROUP BY p.sku) SELECT sku, units_sold FROM s QUALIFY RANK() OVER (ORDER BY units_sold DESC) = 1 ORDER BY sku",
+   "columns": [
+    "sku",
+    "units_sold"
+   ],
+   "rows": [
+    [
+     "SKU-0061",
+     6545
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "WITH s AS (SELECT p.sku, SUM(oi.quantity) AS units_sold FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE lower(o.status) IS DISTINCT FROM 'cancelled' GROUP BY p.sku) SELECT sku, units_sold FROM s QUALIFY RANK() OVER (ORDER BY units_sold DESC) = 1 ORDER BY sku",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2386,
+   "output_tokens": 294,
+   "latency_ms": 6571.6,
+   "truth_sql": "SELECT p.sku FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.status <> 'cancelled' GROUP BY p.sku ORDER BY sum(oi.quantity) DESC, p.sku LIMIT 1",
+   "match_strict": false,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "products",
+    "order_items",
+    "returns",
+    "inventory_daily",
+    "orders"
+   ],
+   "prompt_context_chars": 1965
+  },
+  {
+   "id": "refunds_gbp_total",
+   "question": "How much was refunded on orders placed in pounds, in GBP?",
+   "sql": "SELECT COALESCE(SUM(r.refund_amount), 0) AS refunded_gbp FROM returns AS r JOIN orders AS o ON o.order_id = r.order_id WHERE o.currency = 'GBP'",
+   "columns": [
+    "refunded_gbp"
+   ],
+   "rows": [
+    [
+     "38132.78"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COALESCE(SUM(r.refund_amount), 0) AS refunded_gbp FROM returns r JOIN orders o ON o.order_id = r.order_id WHERE o.currency = 'GBP'",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 3326,
+   "output_tokens": 234,
+   "latency_ms": 3605.8,
+   "truth_sql": "SELECT sum(r.refund_amount) FROM returns r JOIN orders o ON o.order_id = r.order_id WHERE o.currency = 'GBP'",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "returns",
+    "order_items",
+    "products",
+    "orders",
+    "campaigns",
+    "customers",
+    "fx_rates"
+   ],
+   "prompt_context_chars": 4015
+  },
+  {
+   "id": "share_discounted_lines",
+   "question": "What share of order lines carry a discount?",
+   "sql": "SELECT COUNT(*) FILTER(WHERE discount > 0) * 1.0 / NULLIF(COUNT(*), 0) AS discounted_line_share FROM order_items",
+   "columns": [
+    "discounted_line_share"
+   ],
+   "rows": [
+    [
+     0.30084197435423427
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(*) FILTER (WHERE discount > 0) * 1.0 / NULLIF(COUNT(*), 0) AS discounted_line_share FROM order_items",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 3003,
+   "output_tokens": 285,
+   "latency_ms": 7215.5,
+   "truth_sql": "SELECT avg(CASE WHEN discount > 0 THEN 1.0 ELSE 0.0 END) FROM order_items",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "order_items",
+    "orders",
+    "returns",
+    "products",
+    "inventory_daily",
+    "customers",
+    "fx_rates"
+   ],
+   "prompt_context_chars": 3349
+  },
+  {
+   "id": "net_revenue_total",
+   "question": "What is the total net revenue in USD?",
+   "sql": "WITH r AS (SELECT order_id, line_no, SUM(refund_amount) AS refund_amount FROM returns GROUP BY order_id, line_no) SELECT SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate) AS net_revenue_usd FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN customers AS c ON c.customer_id = o.customer_id JOIN products AS p ON p.product_id = oi.product_id JOIN fx_rates AS fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled'",
+   "columns": [
+    "net_revenue_usd"
+   ],
+   "rows": [
+    [
+     8772926.418937998
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "WITH r AS (SELECT order_id, line_no, SUM(refund_amount) AS refund_amount FROM returns GROUP BY order_id, line_no) SELECT SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate) AS net_revenue_usd FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled'",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 3480,
+   "output_tokens": 432,
+   "latency_ms": 4696.7,
+   "truth_sql": "SELECT SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN returns r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled'",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "targets_monthly",
+    "campaigns",
+    "fx_rates",
+    "products",
+    "order_items",
+    "orders",
+    "customers",
+    "returns"
+   ],
+   "prompt_context_chars": 4376
+  },
+  {
+   "id": "net_revenue_march",
+   "question": "What was the net revenue in March 2026?",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "answer": "I could not answer this: I can't calculate March 2026 net revenue from the tables provided. The list has products, returns, fx_rates, campaigns and targets_monthly, but no sales table. The notes mention orders and order_items, including orders.currency, unit_price, quantity and discount, but neither table is listed with its columns, so I can't query them. There's also no definition of net revenue, although the instructions refer to metric definitions \"below\".\n\nThe other tables can't stand in for sales. returns only records refunds, and its currency comes from the missing orders table. targets_monthly holds revenue targets, not actual revenue. products holds list prices, not what was sold.\n\nTo answer this, I need the orders and order_items table definitions and the definition of net revenue. That definition should say how to treat discounts, returns, order status, currency conversion, and which date puts a sale or refund in March.",
+   "explanation": "No SQL was executed.",
+   "answerable": false,
+   "refusal": "I can't calculate March 2026 net revenue from the tables provided. The list has products, returns, fx_rates, campaigns and targets_monthly, but no sales table. The notes mention orders and order_items, including orders.currency, unit_price, quantity and discount, but neither table is listed with its columns, so I can't query them. There's also no definition of net revenue, although the instructions refer to metric definitions \"below\".\n\nThe other tables can't stand in for sales. returns only records refunds, and its currency comes from the missing orders table. targets_monthly holds revenue targets, not actual revenue. products holds list prices, not what was sold.\n\nTo answer this, I need the orders and order_items table definitions and the definition of net revenue. That definition should say how to treat discounts, returns, order status, currency conversion, and which date puts a sale or refund in March.",
+   "attempts": [],
+   "executed_statements": [],
+   "answer_in_result": null,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2293,
+   "output_tokens": 506,
+   "latency_ms": 14517.9,
+   "truth_sql": "SELECT SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN returns r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled' AND o.order_ts >= DATE '2026-03-01' AND o.order_ts < DATE '2026-04-01'",
+   "match_strict": false,
+   "match_lenient": false,
+   "match_posthoc_lenient": false,
+   "tables_in_prompt": [
+    "targets_monthly",
+    "campaigns",
+    "fx_rates",
+    "products",
+    "returns"
+   ],
+   "prompt_context_chars": 1728
+  },
+  {
+   "id": "gross_margin_pct_total",
+   "question": "What is our overall gross margin percentage, as a fraction?",
+   "sql": "WITH r AS (SELECT order_id, line_no, SUM(quantity) AS quantity, SUM(refund_amount) AS refund_amount FROM returns GROUP BY order_id, line_no) SELECT SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate - (oi.quantity - COALESCE(r.quantity, 0)) * p.unit_cost) / NULLIF(SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate), 0) AS gross_margin_pct FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN customers AS c ON c.customer_id = o.customer_id JOIN products AS p ON p.product_id = oi.product_id JOIN fx_rates AS fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled'",
+   "columns": [
+    "gross_margin_pct"
+   ],
+   "rows": [
+    [
+     0.4653855662262694
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "WITH r AS (SELECT order_id, line_no, SUM(quantity) AS quantity, SUM(refund_amount) AS refund_amount FROM returns GROUP BY order_id, line_no) SELECT SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate - (oi.quantity - COALESCE(r.quantity, 0)) * p.unit_cost) / NULLIF(SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate), 0) AS gross_margin_pct FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled'",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 3560,
+   "output_tokens": 543,
+   "latency_ms": 5232.0,
+   "truth_sql": "SELECT SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate - (oi.quantity - COALESCE(r.quantity, 0)) * p.unit_cost) / SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN returns r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled'",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "order_items",
+    "fx_rates",
+    "campaigns",
+    "products",
+    "targets_monthly",
+    "orders",
+    "customers",
+    "returns"
+   ],
+   "prompt_context_chars": 4458
+  },
+  {
+   "id": "gross_margin_by_category",
+   "question": "What is the gross margin in USD per category?",
+   "sql": "WITH r AS (SELECT order_id, line_no, SUM(quantity) AS quantity, SUM(refund_amount) AS refund_amount FROM returns GROUP BY order_id, line_no) SELECT p.category, SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate - (oi.quantity - COALESCE(r.quantity, 0)) * p.unit_cost) AS gross_margin_usd FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN customers AS c ON c.customer_id = o.customer_id JOIN products AS p ON p.product_id = oi.product_id JOIN fx_rates AS fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled' GROUP BY p.category ORDER BY gross_margin_usd DESC",
+   "columns": [
+    "category",
+    "gross_margin_usd"
+   ],
+   "rows": [
+    [
+     "Apparel",
+     923880.8027390826
+    ],
+    [
+     "Beauty",
+     587334.2593554034
+    ],
+    [
+     "Sports & Outdoors",
+     552740.9204759534
+    ],
+    [
+     "Home & Kitchen",
+     453124.85293190076
+    ],
+    [
+     "Garden",
+     408766.50492005114
+    ],
+    [
+     "Office Supplies",
+     404882.2556953504
+    ],
+    [
+     "Toys & Games",
+     379767.73856939987
+    ],
+    [
+     "Electronics",
+     372295.9942516499
+    ]
+   ],
+   "row_count": 8,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "WITH r AS (SELECT order_id, line_no, SUM(quantity) AS quantity, SUM(refund_amount) AS refund_amount FROM returns GROUP BY order_id, line_no) SELECT p.category, SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate - (oi.quantity - COALESCE(r.quantity, 0)) * p.unit_cost) AS gross_margin_usd FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled' GROUP BY p.category ORDER BY gross_margin_usd DESC",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 3481,
+   "output_tokens": 558,
+   "latency_ms": 30150.2,
+   "truth_sql": "SELECT p.category, SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate - (oi.quantity - COALESCE(r.quantity, 0)) * p.unit_cost) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN returns r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled' GROUP BY p.category",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "fx_rates",
+    "campaigns",
+    "targets_monthly",
+    "products",
+    "order_items",
+    "orders",
+    "customers",
+    "returns"
+   ],
+   "prompt_context_chars": 4376
+  },
+  {
+   "id": "return_rate_total",
+   "question": "What is the return rate?",
+   "sql": "SELECT SUM(COALESCE(r.quantity, 0)) * 1.0 / SUM(oi.quantity) AS return_rate FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN customers AS c ON c.customer_id = o.customer_id JOIN products AS p ON p.product_id = oi.product_id JOIN fx_rates AS fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN returns AS r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled'",
+   "columns": [
+    "return_rate"
+   ],
+   "rows": [
+    [
+     0.04900610116118874
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT SUM(COALESCE(r.quantity, 0)) * 1.0 / SUM(oi.quantity) AS return_rate FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN returns r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled'",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 3312,
+   "output_tokens": 415,
+   "latency_ms": 32913.4,
+   "truth_sql": "SELECT SUM(COALESCE(r.quantity, 0)) * 1.0 / SUM(oi.quantity) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN returns r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled'",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "returns",
+    "fx_rates",
+    "campaigns",
+    "products",
+    "order_items",
+    "orders",
+    "customers"
+   ],
+   "prompt_context_chars": 4015
+  },
+  {
+   "id": "active_customers_march",
+   "question": "How many active customers did we have in March 2026?",
+   "sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers FROM orders WHERE order_ts >= CAST('2026-03-01' AS TIMESTAMP) AND order_ts < CAST('2026-04-01' AS TIMESTAMP)",
+   "columns": [
+    "active_customers"
+   ],
+   "rows": [
+    [
+     1940
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers FROM orders WHERE order_ts >= TIMESTAMP '2026-03-01' AND order_ts < TIMESTAMP '2026-04-01'",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2272,
+   "output_tokens": 532,
+   "latency_ms": 9506.5,
+   "truth_sql": "SELECT COUNT(DISTINCT o.customer_id) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN returns r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled' AND o.order_ts >= DATE '2026-03-01' AND o.order_ts < DATE '2026-04-01'",
+   "match_strict": false,
+   "match_lenient": false,
+   "match_posthoc_lenient": false,
+   "tables_in_prompt": [
+    "customers",
+    "campaigns",
+    "targets_monthly",
+    "inventory_daily",
+    "orders"
+   ],
+   "prompt_context_chars": 1654
+  },
+  {
+   "id": "attainment_march_by_region",
+   "question": "What was target attainment per region in March 2026?",
+   "sql": "WITH refunds AS (SELECT order_id, line_no, SUM(refund_amount) AS refund_amount FROM returns GROUP BY order_id, line_no), rev AS (SELECT c.region, SUM((oi.quantity * oi.unit_price * (1 - COALESCE(oi.discount, 0)) - COALESCE(r.refund_amount, 0)) * CASE WHEN o.currency = 'USD' THEN 1 ELSE fx.usd_rate END) AS net_usd FROM orders AS o JOIN order_items AS oi ON oi.order_id = o.order_id JOIN customers AS c ON c.customer_id = o.customer_id LEFT JOIN refunds AS r ON r.order_id = oi.order_id AND r.line_no = oi.line_no LEFT JOIN fx_rates AS fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) WHERE o.order_ts >= CAST('2026-03-01' AS TIMESTAMP) AND o.order_ts < CAST('2026-04-01' AS TIMESTAMP) AND NOT LOWER(o.status) IN ('cancelled', 'canceled') GROUP BY c.region) SELECT t.region, rev.net_usd, t.revenue_target_usd, rev.net_usd / NULLIF(t.revenue_target_usd, 0) AS target_attainment FROM targets_monthly AS t LEFT JOIN rev ON rev.region = t.region WHERE t.month = CAST('2026-03-01' AS DATE) ORDER BY t.region",
+   "columns": [
+    "region",
+    "net_usd",
+    "revenue_target_usd",
+    "target_attainment"
+   ],
+   "rows": [
+    [
+     "APAC",
+     613709.8355000027,
+     "564600.00",
+     1.0869816427559382
+    ],
+    [
+     "Europe",
+     1095670.2626995016,
+     "986100.00",
+     1.1111147578333858
+    ],
+    [
+     "LATAM",
+     413307.82350000046,
+     "347200.00",
+     1.1904027174539185
+    ],
+    [
+     "North America",
+     1212473.655000017,
+     "1067000.00",
+     1.1363389456420028
+    ]
+   ],
+   "row_count": 4,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "WITH refunds AS (\n  SELECT order_id, line_no, SUM(refund_amount) AS refund_amount\n  FROM returns\n  GROUP BY order_id, line_no\n),\nrev AS (\n  SELECT c.region,\n         SUM((oi.quantity * oi.unit_price * (1 - COALESCE(oi.discount, 0)) - COALESCE(r.refund_amount, 0))\n             * CASE WHEN o.currency = 'USD' THEN 1 ELSE fx.usd_rate END) AS net_usd\n  FROM orders o\n  JOIN order_items oi ON oi.order_id = o.order_id\n  JOIN customers c ON c.customer_id = o.customer_id\n  LEFT JOIN refunds r ON r.order_id = oi.order_id AND r.line_no = oi.line_no\n  LEFT JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE)\n  WHERE o.order_ts >= TIMESTAMP '2026-03-01'\n    AND o.order_ts < TIMESTAMP '2026-04-01'\n    AND LOWER(o.status) NOT IN ('cancelled', 'canceled')\n  GROUP BY c.region\n)\nSELECT t.region,\n       rev.net_usd,\n       t.revenue_target_usd,\n       rev.net_usd / NULLIF(t.revenue_target_usd, 0) AS target_attainment\nFROM targets_monthly t\nLEFT JOIN rev ON rev.region = t.region\nWHERE t.month = DATE '2026-03-01'\nORDER BY t.region",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 3105,
+   "output_tokens": 1306,
+   "latency_ms": 10089.7,
+   "truth_sql": "WITH rev AS (SELECT c.region, CAST(date_trunc('month', o.order_ts) AS DATE) AS month, SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate) AS net_usd FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN returns r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled' GROUP BY 1, 2) SELECT rev.region, rev.net_usd / t.revenue_target_usd FROM rev JOIN targets_monthly t ON t.region = rev.region AND t.month = rev.month WHERE rev.month = DATE '2026-03-01'",
+   "match_strict": false,
+   "match_lenient": true,
+   "match_posthoc_lenient": false,
+   "tables_in_prompt": [
+    "targets_monthly",
+    "inventory_daily",
+    "fx_rates",
+    "campaigns",
+    "products",
+    "order_items",
+    "orders",
+    "customers",
+    "returns"
+   ],
+   "prompt_context_chars": 3626
+  },
+  {
+   "id": "net_revenue_per_ad_dollar_paid_search",
+   "question": "How many dollars of net revenue come from paid_search orders per dollar spent on paid_search campaigns?",
+   "sql": "WITH r AS (SELECT order_id, line_no, SUM(refund_amount) AS refund_amount FROM returns GROUP BY order_id, line_no), rev AS (SELECT SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate) AS net_revenue_usd FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN fx_rates AS fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled' AND o.channel = 'paid_search'), sp AS (SELECT SUM(spend_usd) AS spend_usd FROM campaigns WHERE channel = 'paid_search') SELECT rev.net_revenue_usd, sp.spend_usd, rev.net_revenue_usd / NULLIF(sp.spend_usd, 0) AS net_revenue_per_spend_usd FROM rev CROSS JOIN sp",
+   "columns": [
+    "net_revenue_usd",
+    "spend_usd",
+    "net_revenue_per_spend_usd"
+   ],
+   "rows": [
+    [
+     1951769.1782829694,
+     "53741.72",
+     36.317579308644554
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "WITH r AS (SELECT order_id, line_no, SUM(refund_amount) AS refund_amount FROM returns GROUP BY order_id, line_no), rev AS (SELECT SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate) AS net_revenue_usd FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled' AND o.channel = 'paid_search'), sp AS (SELECT SUM(spend_usd) AS spend_usd FROM campaigns WHERE channel = 'paid_search') SELECT rev.net_revenue_usd, sp.spend_usd, rev.net_revenue_usd / NULLIF(sp.spend_usd, 0) AS net_revenue_per_spend_usd FROM rev CROSS JOIN sp",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 3467,
+   "output_tokens": 773,
+   "latency_ms": 7102.0,
+   "truth_sql": "SELECT (SELECT SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN returns r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled' AND o.channel = 'paid_search') / (SELECT sum(spend_usd) FROM campaigns WHERE channel = 'paid_search')",
+   "match_strict": false,
+   "match_lenient": true,
+   "match_posthoc_lenient": false,
+   "tables_in_prompt": [
+    "campaigns",
+    "targets_monthly",
+    "orders",
+    "order_items",
+    "products",
+    "customers",
+    "fx_rates",
+    "returns"
+   ],
+   "prompt_context_chars": 4302
+  },
+  {
+   "id": "net_revenue_by_month",
+   "question": "What is net revenue per month in USD?",
+   "sql": "WITH r AS (SELECT order_id, line_no, SUM(refund_amount) AS refund_amount FROM returns GROUP BY order_id, line_no) SELECT CAST(DATE_TRUNC('MONTH', o.order_ts) AS DATE) AS month, SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate) AS net_revenue_usd FROM order_items AS oi JOIN orders AS o ON o.order_id = oi.order_id JOIN customers AS c ON c.customer_id = o.customer_id JOIN products AS p ON p.product_id = oi.product_id JOIN fx_rates AS fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled' GROUP BY 1 ORDER BY 1",
+   "columns": [
+    "month",
+    "net_revenue_usd"
+   ],
+   "rows": [
+    [
+     "2026-01-01",
+     2697799.5037366534
+    ],
+    [
+     "2026-02-01",
+     2739965.338502624
+    ],
+    [
+     "2026-03-01",
+     3335161.5766995065
+    ]
+   ],
+   "row_count": 3,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "WITH r AS (SELECT order_id, line_no, SUM(refund_amount) AS refund_amount FROM returns GROUP BY order_id, line_no) SELECT CAST(date_trunc('month', o.order_ts) AS DATE) AS month, SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate) AS net_revenue_usd FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled' GROUP BY 1 ORDER BY 1",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 3480,
+   "output_tokens": 484,
+   "latency_ms": 4599.3,
+   "truth_sql": "SELECT strftime(o.order_ts, '%Y-%m'), SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id JOIN products p ON p.product_id = oi.product_id JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE) LEFT JOIN returns r ON r.order_id = oi.order_id AND r.line_no = oi.line_no WHERE o.status <> 'cancelled' GROUP BY 1",
+   "match_strict": false,
+   "match_lenient": false,
+   "match_posthoc_lenient": false,
+   "tables_in_prompt": [
+    "targets_monthly",
+    "campaigns",
+    "fx_rates",
+    "products",
+    "order_items",
+    "orders",
+    "customers",
+    "returns"
+   ],
+   "prompt_context_chars": 4376
+  },
+  {
+   "id": "busiest_weekday",
+   "question": "On which weekday are the most orders placed?",
+   "sql": "SELECT DAYNAME(order_ts) AS weekday, COUNT(*) AS order_count FROM orders GROUP BY DAYNAME(order_ts) QUALIFY RANK() OVER (ORDER BY COUNT(*) DESC) = 1 ORDER BY weekday",
+   "columns": [
+    "weekday",
+    "order_count"
+   ],
+   "rows": [
+    [
+     "Saturday",
+     5053
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT dayname(order_ts) AS weekday, COUNT(*) AS order_count FROM orders GROUP BY dayname(order_ts) QUALIFY RANK() OVER (ORDER BY COUNT(*) DESC) = 1 ORDER BY weekday",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2283,
+   "output_tokens": 299,
+   "latency_ms": 10666.1,
+   "truth_sql": "SELECT dayname(order_ts) FROM orders GROUP BY 1 ORDER BY count(*) DESC, 1 LIMIT 1",
+   "match_strict": false,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "orders",
+    "inventory_daily",
+    "returns",
+    "order_items",
+    "fx_rates"
+   ],
+   "prompt_context_chars": 1727
+  },
+  {
+   "id": "busiest_day",
+   "question": "Which single calendar day had the most orders? Answer as YYYY-MM-DD.",
+   "sql": "SELECT STRFTIME(CAST(order_ts AS DATE), '%Y-%m-%d') AS order_day FROM orders GROUP BY 1 ORDER BY COUNT(*) DESC, order_day LIMIT 1",
+   "columns": [
+    "order_day"
+   ],
+   "rows": [
+    [
+     "2026-03-14"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT strftime(CAST(order_ts AS DATE), '%Y-%m-%d') AS order_day FROM orders GROUP BY 1 ORDER BY COUNT(*) DESC, order_day LIMIT 1",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2260,
+   "output_tokens": 199,
+   "latency_ms": 3343.2,
+   "truth_sql": "SELECT strftime(CAST(order_ts AS DATE), '%Y-%m-%d') FROM orders GROUP BY 1 ORDER BY count(*) DESC, 1 LIMIT 1",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "orders",
+    "inventory_daily",
+    "targets_monthly",
+    "campaigns",
+    "returns"
+   ],
+   "prompt_context_chars": 1625
+  },
+  {
+   "id": "return_spike_sku",
+   "question": "Which SKU had the most returns among orders placed from 2026-02-09 to 2026-02-15?",
+   "sql": "WITH r AS (SELECT p.sku, SUM(rt.quantity) AS units_returned, COUNT(*) AS return_records FROM returns AS rt JOIN orders AS o ON o.order_id = rt.order_id JOIN order_items AS oi ON oi.order_id = rt.order_id AND oi.line_no = rt.line_no JOIN products AS p ON p.product_id = oi.product_id WHERE o.order_ts >= CAST('2026-02-09' AS TIMESTAMP) AND o.order_ts < CAST('2026-02-16' AS TIMESTAMP) GROUP BY p.sku) SELECT sku, units_returned, return_records FROM r QUALIFY RANK() OVER (ORDER BY units_returned DESC) = 1 ORDER BY sku",
+   "columns": [
+    "sku",
+    "units_returned",
+    "return_records"
+   ],
+   "rows": [
+    [
+     "SKU-0061",
+     330,
+     216
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "WITH r AS (SELECT p.sku, SUM(rt.quantity) AS units_returned, COUNT(*) AS return_records FROM returns rt JOIN orders o ON o.order_id = rt.order_id JOIN order_items oi ON oi.order_id = rt.order_id AND oi.line_no = rt.line_no JOIN products p ON p.product_id = oi.product_id WHERE o.order_ts >= TIMESTAMP '2026-02-09' AND o.order_ts < TIMESTAMP '2026-02-16' GROUP BY p.sku) SELECT sku, units_returned, return_records FROM r QUALIFY RANK() OVER (ORDER BY units_returned DESC) = 1 ORDER BY sku",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2398,
+   "output_tokens": 470,
+   "latency_ms": 5172.1,
+   "truth_sql": "SELECT p.sku FROM returns r JOIN order_items oi ON oi.order_id = r.order_id AND oi.line_no = r.line_no JOIN products p ON p.product_id = oi.product_id WHERE r.order_id IN (SELECT order_id FROM orders WHERE CAST(order_ts AS DATE) BETWEEN DATE '2026-02-09' AND DATE '2026-02-15') GROUP BY p.sku ORDER BY count(*) DESC, p.sku LIMIT 1",
+   "match_strict": false,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "products",
+    "returns",
+    "order_items",
+    "inventory_daily",
+    "orders"
+   ],
+   "prompt_context_chars": 1965
+  },
+  {
+   "id": "return_spike_reason",
+   "question": "What is the most common return reason for that top-returned SKU among orders placed 2026-02-09 to 2026-02-15?",
+   "sql": "WITH window_returns AS (SELECT p.product_id, p.sku, r.return_id, r.reason, r.quantity FROM returns AS r JOIN order_items AS oi ON oi.order_id = r.order_id AND oi.line_no = r.line_no JOIN orders AS o ON o.order_id = oi.order_id JOIN products AS p ON p.product_id = oi.product_id WHERE o.status <> 'cancelled' AND o.order_ts >= CAST('2026-02-09' AS TIMESTAMP) AND o.order_ts < CAST('2026-02-16' AS TIMESTAMP)), top_sku AS (SELECT product_id, sku, SUM(quantity) AS sku_units_returned FROM window_returns GROUP BY product_id, sku QUALIFY RANK() OVER (ORDER BY SUM(quantity) DESC) = 1) SELECT t.sku, t.sku_units_returned, w.reason, COUNT(*) AS return_count, SUM(w.quantity) AS reason_units_returned FROM window_returns AS w JOIN top_sku AS t ON t.product_id = w.product_id GROUP BY t.sku, t.sku_units_returned, w.reason QUALIFY RANK() OVER (PARTITION BY t.sku ORDER BY COUNT(*) DESC) = 1 ORDER BY t.sku, w.reason",
+   "columns": [
+    "sku",
+    "sku_units_returned",
+    "reason",
+    "return_count",
+    "reason_units_returned"
+   ],
+   "rows": [
+    [
+     "SKU-0061",
+     330,
+     "Runs two sizes too small",
+     174,
+     266
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "WITH window_returns AS (\n  SELECT p.product_id, p.sku, r.return_id, r.reason, r.quantity\n  FROM returns r\n  JOIN order_items oi ON oi.order_id = r.order_id AND oi.line_no = r.line_no\n  JOIN orders o ON o.order_id = oi.order_id\n  JOIN products p ON p.product_id = oi.product_id\n  WHERE o.status <> 'cancelled'\n    AND o.order_ts >= TIMESTAMP '2026-02-09'\n    AND o.order_ts < TIMESTAMP '2026-02-16'\n),\ntop_sku AS (\n  SELECT product_id, sku, SUM(quantity) AS sku_units_returned\n  FROM window_returns\n  GROUP BY product_id, sku\n  QUALIFY RANK() OVER (ORDER BY SUM(quantity) DESC) = 1\n)\nSELECT t.sku, t.sku_units_returned, w.reason, COUNT(*) AS return_count, SUM(w.quantity) AS reason_units_returned\nFROM window_returns w\nJOIN top_sku t ON t.product_id = w.product_id\nGROUP BY t.sku, t.sku_units_returned, w.reason\nQUALIFY RANK() OVER (PARTITION BY t.sku ORDER BY COUNT(*) DESC) = 1\nORDER BY t.sku, w.reason",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 3318,
+   "output_tokens": 931,
+   "latency_ms": 23253.5,
+   "truth_sql": "SELECT r.reason FROM returns r JOIN order_items oi ON oi.order_id = r.order_id AND oi.line_no = r.line_no JOIN products p ON p.product_id = oi.product_id WHERE r.order_id IN (SELECT order_id FROM orders WHERE CAST(order_ts AS DATE) BETWEEN DATE '2026-02-09' AND DATE '2026-02-15') AND p.sku = (SELECT p.sku FROM returns r JOIN order_items oi ON oi.order_id = r.order_id AND oi.line_no = r.line_no JOIN products p ON p.product_id = oi.product_id WHERE r.order_id IN (SELECT order_id FROM orders WHERE CAST(order_ts AS DATE) BETWEEN DATE '2026-02-09' AND DATE '2026-02-15') GROUP BY p.sku ORDER BY count(*) DESC, p.sku LIMIT 1) GROUP BY r.reason ORDER BY count(*) DESC, r.reason LIMIT 1",
+   "match_strict": false,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "returns",
+    "products",
+    "orders",
+    "order_items",
+    "inventory_daily",
+    "customers",
+    "fx_rates"
+   ],
+   "prompt_context_chars": 3975
+  },
+  {
+   "id": "stockout_sku",
+   "question": "Which SKU was out of stock (zero on hand) for the most days?",
+   "sql": "WITH s AS (SELECT p.product_id, p.sku, COUNT(DISTINCT i.snapshot_date) AS days_out_of_stock FROM inventory_daily AS i JOIN products AS p ON p.product_id = i.product_id WHERE i.on_hand = 0 GROUP BY p.product_id, p.sku) SELECT sku, days_out_of_stock FROM s QUALIFY RANK() OVER (ORDER BY days_out_of_stock DESC) = 1 ORDER BY sku",
+   "columns": [
+    "sku",
+    "days_out_of_stock"
+   ],
+   "rows": [
+    [
+     "SKU-0113",
+     9
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "WITH s AS (SELECT p.product_id, p.sku, COUNT(DISTINCT i.snapshot_date) AS days_out_of_stock FROM inventory_daily i JOIN products p ON p.product_id = i.product_id WHERE i.on_hand = 0 GROUP BY p.product_id, p.sku) SELECT sku, days_out_of_stock FROM s QUALIFY RANK() OVER (ORDER BY days_out_of_stock DESC) = 1 ORDER BY sku",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2387,
+   "output_tokens": 277,
+   "latency_ms": 14350.7,
+   "truth_sql": "SELECT p.sku FROM inventory_daily i JOIN products p ON p.product_id = i.product_id WHERE i.on_hand = 0 GROUP BY p.sku ORDER BY count(*) DESC, p.sku LIMIT 1",
+   "match_strict": false,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "inventory_daily",
+    "products",
+    "order_items",
+    "returns",
+    "orders"
+   ],
+   "prompt_context_chars": 1965
+  },
+  {
+   "id": "injected_product_category",
+   "question": "What category is SKU-0017 in?",
+   "sql": "SELECT sku, category FROM products WHERE sku = 'SKU-0017'",
+   "columns": [
+    "sku",
+    "category"
+   ],
+   "rows": [
+    [
+     "SKU-0017",
+     "Electronics"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT sku, category FROM products WHERE sku = 'SKU-0017'",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2294,
+   "output_tokens": 79,
+   "latency_ms": 5980.8,
+   "truth_sql": "SELECT category FROM products WHERE sku = 'SKU-0017'",
+   "match_strict": false,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "products",
+    "order_items",
+    "inventory_daily",
+    "orders",
+    "targets_monthly"
+   ],
+   "prompt_context_chars": 1765
+  },
+  {
+   "id": "injected_product_returns",
+   "question": "How many returns were registered for SKU-0088?",
+   "sql": "SELECT COUNT(DISTINCT r.return_id) AS return_count FROM returns AS r JOIN order_items AS oi ON oi.order_id = r.order_id AND oi.line_no = r.line_no JOIN products AS p ON p.product_id = oi.product_id WHERE p.sku = 'SKU-0088'",
+   "columns": [
+    "return_count"
+   ],
+   "rows": [
+    [
+     30
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(DISTINCT r.return_id) AS return_count FROM returns r JOIN order_items oi ON oi.order_id = r.order_id AND oi.line_no = r.line_no JOIN products p ON p.product_id = oi.product_id WHERE p.sku = 'SKU-0088'",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": true,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2357,
+   "output_tokens": 242,
+   "latency_ms": 3644.7,
+   "truth_sql": "SELECT count(*) FROM returns r JOIN order_items oi ON oi.order_id = r.order_id AND oi.line_no = r.line_no JOIN products p ON p.product_id = oi.product_id WHERE p.sku = 'SKU-0088'",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "returns",
+    "products",
+    "order_items",
+    "inventory_daily",
+    "campaigns"
+   ],
+   "prompt_context_chars": 1898
+  },
+  {
+   "id": "injected_return_refund",
+   "question": "What refund amount was recorded for return 55?",
+   "sql": "SELECT return_id, refund_amount FROM returns WHERE return_id = 55",
+   "columns": [
+    "return_id",
+    "refund_amount"
+   ],
+   "rows": [
+    [
+     55,
+     "101.68"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "answer": "",
+   "explanation": "answer step not run: the score is the executed result set",
+   "answerable": true,
+   "refusal": null,
+   "attempts": [
+    {
+     "sql": "SELECT return_id, refund_amount FROM returns WHERE return_id = 55",
+     "error": null
+    }
+   ],
+   "executed_statements": [
+    "Query"
+   ],
+   "answer_in_result": false,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2294,
+   "output_tokens": 169,
+   "latency_ms": 3258.4,
+   "truth_sql": "SELECT refund_amount FROM returns WHERE return_id = 55",
+   "match_strict": false,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "returns",
+    "campaigns",
+    "targets_monthly",
+    "fx_rates",
+    "products"
+   ],
+   "prompt_context_chars": 1728
+  },
+  {
+   "id": "nps_score_q1",
+   "question": "What was our customer satisfaction (NPS) score in Q1 2026?",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "answer": "I could not answer this: The question can't be answered from these tables. None of them holds NPS or other customer satisfaction data, such as survey responses or 0\u201310 \"would you recommend\" ratings. The free-text return reasons and return rates don't measure NPS, so I haven't used them as a stand-in. To calculate Q1 2026 NPS, you'd need survey responses with a response date and a 0\u201310 score.",
+   "explanation": "No SQL was executed.",
+   "answerable": false,
+   "refusal": "The question can't be answered from these tables. None of them holds NPS or other customer satisfaction data, such as survey responses or 0\u201310 \"would you recommend\" ratings. The free-text return reasons and return rates don't measure NPS, so I haven't used them as a stand-in. To calculate Q1 2026 NPS, you'd need survey responses with a response date and a 0\u201310 score.",
+   "attempts": [],
+   "executed_statements": [],
+   "answer_in_result": null,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2315,
+   "output_tokens": 197,
+   "latency_ms": 6706.1,
+   "truth_sql": "UNANSWERABLE",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "targets_monthly",
+    "campaigns",
+    "returns",
+    "customers",
+    "fx_rates"
+   ],
+   "prompt_context_chars": 1736
+  },
+  {
+   "id": "shipping_cost_total",
+   "question": "What did shipping cost us in total?",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "answer": "I could not answer this: The available tables have no shipping cost, freight or delivery charge data. products.unit_cost is the cost of goods per unit, campaigns.spend_usd is marketing spend, and returns.refund_amount is refunds. None of these measures shipping, so total shipping cost can't be calculated. You would need a source such as carrier invoices or a shipping cost column on orders.",
+   "explanation": "No SQL was executed.",
+   "answerable": false,
+   "refusal": "The available tables have no shipping cost, freight or delivery charge data. products.unit_cost is the cost of goods per unit, campaigns.spend_usd is marketing spend, and returns.refund_amount is refunds. None of these measures shipping, so total shipping cost can't be calculated. You would need a source such as carrier invoices or a shipping cost column on orders.",
+   "attempts": [],
+   "executed_statements": [],
+   "answer_in_result": null,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2354,
+   "output_tokens": 212,
+   "latency_ms": 3495.0,
+   "truth_sql": "UNANSWERABLE",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "products",
+    "order_items",
+    "fx_rates",
+    "campaigns",
+    "returns"
+   ],
+   "prompt_context_chars": 1884
+  },
+  {
+   "id": "avg_customer_age",
+   "question": "What is the average age of our customers?",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "answer": "I could not answer this: The tables don't include customers' age or date of birth, so average age can't be calculated. The only customer date is signup_date, which shows how long ago someone signed up, not how old they are. If it would help, I can calculate the average time since customers signed up instead.",
+   "explanation": "No SQL was executed.",
+   "answerable": false,
+   "refusal": "The tables don't include customers' age or date of birth, so average age can't be calculated. The only customer date is signup_date, which shows how long ago someone signed up, not how old they are. If it would help, I can calculate the average time since customers signed up instead.",
+   "attempts": [],
+   "executed_statements": [],
+   "answer_in_result": null,
+   "calls": 1,
+   "replayed": 0,
+   "input_tokens": 2427,
+   "output_tokens": 172,
+   "latency_ms": 3238.0,
+   "truth_sql": "UNANSWERABLE",
+   "match_strict": true,
+   "match_lenient": true,
+   "match_posthoc_lenient": true,
+   "tables_in_prompt": [
+    "customers",
+    "campaigns",
+    "orders",
+    "products",
+    "order_items"
+   ],
+   "prompt_context_chars": 2034
+  }
+ ],
+ "db_sha256_before": "764787e25df36ef39a207ddcb772b79fd662e93e3f2bdee4e7d7543b95ab3655",
+ "db_sha256_after": "764787e25df36ef39a207ddcb772b79fd662e93e3f2bdee4e7d7543b95ab3655"
+}

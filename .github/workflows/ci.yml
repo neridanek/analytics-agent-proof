@@ -1,0 +1,17 @@
+# Offline checks only: unit tests, lint, result cards, on recorded model answers. No cloud account, no secret,
+# no model. Module workflows (eval gate, terraform validate) are added by their modules.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+      - name: make venv test lint cards-check
+        run: AAP_LLM=recorded make venv test lint cards-check

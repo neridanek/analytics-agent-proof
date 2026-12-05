@@ -1,0 +1,44 @@
+digraph aap {
+  graph [rankdir=LR, bgcolor="#FFFFFF", fontname="Helvetica", fontcolor="#1E2B37", nodesep=0.3, ranksep=0.45,
+         pad=0.2, newrank=true, labelloc=t, labeljust=c, fontsize=34,
+         label=<<B>analytics-agent-proof</B><BR/><FONT POINT-SIZE="22">an agent over a data warehouse, and the harness around it</FONT><BR/><FONT POINT-SIZE="18" COLOR="#4A5C6B">solid: question path    dashed: measurement<BR/>grey dashed: in the code, did not run</FONT><BR/><FONT POINT-SIZE="6"> </FONT>>];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=28, fontcolor="#1E2B37", color="#5B7083",
+         penwidth=2, fillcolor="#E4EBF2", margin="0.14,0.08"];
+  edge  [color="#2E4A62", penwidth=2.5, arrowsize=1.0, fontname="Helvetica", fontsize=20, fontcolor="#4A5C6B"];
+  subgraph cluster_laptop {
+    label=<<B>Laptop</B>>; fontsize=18; labeljust=r; style="rounded,dashed"; color="#8A9BAD"; penwidth=2; bgcolor="#FAFBFC";
+    q [label=<<B>Question</B><BR/><FONT POINT-SIZE="24">evals/questions.yml</FONT>>, fillcolor="#FFFFFF"];
+    plan [label=<<B>Planner</B><BR/><FONT POINT-SIZE="24">Haiku: difficulty + plan</FONT>>];
+    route [label=<<B>Routing</B><BR/><FONT POINT-SIZE="24">simple: Haiku, hard: Sonnet</FONT>>];
+    sqla [label=<<B>SQL agent</B><BR/><FONT POINT-SIZE="24">write SQL, retry on error</FONT>>];
+    gate [label=<<B>SQL gate</B><BR/><FONT POINT-SIZE="24">one copy, agent and MCP</FONT>>, fillcolor="#D3DEE9", penwidth=3];
+    wh [label=<<B>DuckDB warehouse</B><BR/><FONT POINT-SIZE="24">READ_ONLY, nine tables</FONT>>, fillcolor="#D3DEE9", penwidth=3];
+    egate [label=<<B>eval-gate</B><BR/><FONT POINT-SIZE="24">95% intervals</FONT>>];
+    trace [label=<<B>Tracer</B><BR/><FONT POINT-SIZE="24">JSONL spans</FONT>>];
+    led [label=<<B>Budget ledger</B><BR/><FONT POINT-SIZE="24">append-only</FONT>>];
+    card [label=<<B>Result cards</B><BR/><FONT POINT-SIZE="24">results/*/card.md</FONT>>, fillcolor="#FFFFFF"];
+  }
+  subgraph cluster_aws {
+    label=<<B>AWS</B>>; fontsize=18; labeljust=r; style="rounded,dashed"; color="#8A9BAD"; penwidth=2; bgcolor="#FAFBFC";
+    mcp [label=<<B>MCP server</B><BR/><FONT POINT-SIZE="24">AWS Lambda, Function URL</FONT>>];
+  }
+  subgraph cluster_ext {
+    label=<<B>Outside the laptop</B>>; fontsize=18; labeljust=r; style="rounded,dashed"; color="#8A9BAD"; penwidth=2; bgcolor="#FAFBFC";
+    sf [label=<<B>Snowflake warehouse</B><BR/><FONT POINT-SIZE="24">229 views, native policies</FONT>>, fillcolor="#D3DEE9", penwidth=3];
+    bed [label=<<B>Bedrock</B><BR/><FONT POINT-SIZE="24">0 calls</FONT>>, style="rounded,filled,dashed", color="#8A9BAD", fontcolor="#6B7B8A", fillcolor="#F1F3F5"];
+  }
+  q -> plan;
+  plan -> route;
+  route -> sqla;
+  sqla -> gate;
+  gate -> wh;
+  gate -> sf;
+  mcp -> gate;
+  q -> egate [style=dashed];
+  sqla -> trace [style=dashed];
+  sqla -> led [style=dashed];
+  egate -> card [style=dashed];
+  led -> card [style=dashed];
+  trace -> card [style=dashed];
+  sqla -> bed [style=dashed, xlabel="not used"];
+}

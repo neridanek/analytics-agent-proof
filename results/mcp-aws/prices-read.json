@@ -1,0 +1,14 @@
+{
+  "read_on": "2026-11-29",
+  "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/us-east-1/index.json",
+  "publication_date": "2026-11-25T20:57:55Z",
+  "region": "us-east-1",
+  "architecture": "arm64",
+  "request_usd": 0.0000002,
+  "request_sku": "K7BX6567RJ67A2KE Request-ARM",
+  "web_request_usd": 0.0000003,
+  "web_request_sku": "NF4DBCNTEKETXKQS Lambda-Web-Request-ARM (taken as the request price: the higher of the two)",
+  "gb_second_usd": 0.0000133334,
+  "gb_second_sku": "72SBSFWPMDTH8S3J Lambda-GB-Second-ARM tier 1 (0 to 7.5e9 GB-s)",
+  "note": "Price List is a public file, read without an account. The free tier is not subtracted: the ceiling is the list price."
+}

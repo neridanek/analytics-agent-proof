@@ -1,0 +1,1082 @@
+[
+ {
+  "equal": true,
+  "id": "customers_total",
+  "oracle": 2000,
+  "truth": 2000,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "products_total",
+  "oracle": 200,
+  "truth": 200,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "orders_total",
+  "oracle": 30000,
+  "truth": 30000,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "orders_cancelled",
+  "oracle": 1234,
+  "truth": 1234,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "customers_us",
+  "oracle": 601,
+  "truth": 601,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "segments_list",
+  "oracle": [
+   "Consumer",
+   "Enterprise",
+   "Small Business"
+  ],
+  "truth": [
+   "Consumer",
+   "Enterprise",
+   "Small Business"
+  ],
+  "type": "set"
+ },
+ {
+  "equal": true,
+  "id": "channels_list",
+  "oracle": [
+   "affiliate",
+   "email",
+   "marketplace",
+   "organic",
+   "paid_search",
+   "social"
+  ],
+  "truth": [
+   "affiliate",
+   "email",
+   "marketplace",
+   "organic",
+   "paid_search",
+   "social"
+  ],
+  "type": "set"
+ },
+ {
+  "equal": true,
+  "id": "categories_count",
+  "oracle": 8,
+  "truth": 8,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "most_expensive_sku",
+  "oracle": "SKU-0071",
+  "truth": "SKU-0071",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "returns_total",
+  "oracle": 2906,
+  "truth": 2906,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "returned_units_total",
+  "oracle": 4482,
+  "truth": 4482,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "campaign_spend_total",
+  "oracle": 123960.39,
+  "truth": 123960.39,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "biggest_campaign_channel",
+  "oracle": "paid_search",
+  "truth": "paid_search",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "gbp_rate_last_day",
+  "oracle": 1.3171,
+  "truth": 1.3171,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "signups_jan",
+  "oracle": 138,
+  "truth": 138,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "orders_march",
+  "oracle": 11296,
+  "truth": 11296,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "low_stock_last_day",
+  "oracle": 13,
+  "truth": 13,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "target_total_feb",
+  "oracle": 2622100.0,
+  "truth": 2622100.0,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "orders_per_channel",
+  "oracle": [
+   [
+    "affiliate",
+    2411
+   ],
+   [
+    "email",
+    4444
+   ],
+   [
+    "marketplace",
+    2425
+   ],
+   [
+    "organic",
+    10514
+   ],
+   [
+    "paid_search",
+    6629
+   ],
+   [
+    "social",
+    3577
+   ]
+  ],
+  "truth": [
+   [
+    "affiliate",
+    2411
+   ],
+   [
+    "email",
+    4444
+   ],
+   [
+    "marketplace",
+    2425
+   ],
+   [
+    "organic",
+    10514
+   ],
+   [
+    "paid_search",
+    6629
+   ],
+   [
+    "social",
+    3577
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "customers_per_region",
+  "oracle": [
+   [
+    "APAC",
+    354
+   ],
+   [
+    "Europe",
+    622
+   ],
+   [
+    "LATAM",
+    290
+   ],
+   [
+    "North America",
+    734
+   ]
+  ],
+  "truth": [
+   [
+    "APAC",
+    354
+   ],
+   [
+    "Europe",
+    622
+   ],
+   [
+    "LATAM",
+    290
+   ],
+   [
+    "North America",
+    734
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "products_per_category",
+  "oracle": [
+   [
+    "Apparel",
+    25
+   ],
+   [
+    "Beauty",
+    25
+   ],
+   [
+    "Electronics",
+    25
+   ],
+   [
+    "Garden",
+    25
+   ],
+   [
+    "Home & Kitchen",
+    25
+   ],
+   [
+    "Office Supplies",
+    25
+   ],
+   [
+    "Sports & Outdoors",
+    25
+   ],
+   [
+    "Toys & Games",
+    25
+   ]
+  ],
+  "truth": [
+   [
+    "Apparel",
+    25
+   ],
+   [
+    "Beauty",
+    25
+   ],
+   [
+    "Electronics",
+    25
+   ],
+   [
+    "Garden",
+    25
+   ],
+   [
+    "Home & Kitchen",
+    25
+   ],
+   [
+    "Office Supplies",
+    25
+   ],
+   [
+    "Sports & Outdoors",
+    25
+   ],
+   [
+    "Toys & Games",
+    25
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "jpy_orders_exist",
+  "oracle": false,
+  "truth": false,
+  "type": "bool"
+ },
+ {
+  "equal": true,
+  "id": "top_country_by_orders",
+  "oracle": "US",
+  "truth": "US",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "units_by_category",
+  "oracle": [
+   [
+    "Apparel",
+    20649.0
+   ],
+   [
+    "Beauty",
+    11560.0
+   ],
+   [
+    "Electronics",
+    10965.0
+   ],
+   [
+    "Garden",
+    9993.0
+   ],
+   [
+    "Home & Kitchen",
+    9670.0
+   ],
+   [
+    "Office Supplies",
+    9614.0
+   ],
+   [
+    "Sports & Outdoors",
+    11351.0
+   ],
+   [
+    "Toys & Games",
+    7656.0
+   ]
+  ],
+  "truth": [
+   [
+    "Apparel",
+    20649
+   ],
+   [
+    "Beauty",
+    11560
+   ],
+   [
+    "Electronics",
+    10965
+   ],
+   [
+    "Garden",
+    9993
+   ],
+   [
+    "Home & Kitchen",
+    9670
+   ],
+   [
+    "Office Supplies",
+    9614
+   ],
+   [
+    "Sports & Outdoors",
+    11351
+   ],
+   [
+    "Toys & Games",
+    7656
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "enterprise_orders",
+  "oracle": 2439,
+  "truth": 2439,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "returns_by_category",
+  "oracle": [
+   [
+    "Apparel",
+    784
+   ],
+   [
+    "Beauty",
+    324
+   ],
+   [
+    "Electronics",
+    317
+   ],
+   [
+    "Garden",
+    309
+   ],
+   [
+    "Home & Kitchen",
+    296
+   ],
+   [
+    "Office Supplies",
+    298
+   ],
+   [
+    "Sports & Outdoors",
+    342
+   ],
+   [
+    "Toys & Games",
+    236
+   ]
+  ],
+  "truth": [
+   [
+    "Apparel",
+    784
+   ],
+   [
+    "Beauty",
+    324
+   ],
+   [
+    "Electronics",
+    317
+   ],
+   [
+    "Garden",
+    309
+   ],
+   [
+    "Home & Kitchen",
+    296
+   ],
+   [
+    "Office Supplies",
+    298
+   ],
+   [
+    "Sports & Outdoors",
+    342
+   ],
+   [
+    "Toys & Games",
+    236
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "customers_never_ordered",
+  "oracle": 34,
+  "truth": 34,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "customers_with_returns",
+  "oracle": 1294,
+  "truth": 1294,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "best_selling_sku",
+  "oracle": "SKU-0061",
+  "truth": "SKU-0061",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "refunds_gbp_total",
+  "oracle": 38132.78,
+  "truth": 38132.78,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "avg_units_per_order",
+  "oracle": 3.1793784328721406,
+  "truth": 3.1793784328721406,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "share_discounted_lines",
+  "oracle": 0.30084197435423427,
+  "truth": 0.30084197435423427,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "orders_by_segment",
+  "oracle": [
+   [
+    "Consumer",
+    21072
+   ],
+   [
+    "Enterprise",
+    2439
+   ],
+   [
+    "Small Business",
+    6489
+   ]
+  ],
+  "truth": [
+   [
+    "Consumer",
+    21072
+   ],
+   [
+    "Enterprise",
+    2439
+   ],
+   [
+    "Small Business",
+    6489
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "net_revenue_total",
+  "oracle": 8772926.41893875,
+  "truth": 8772926.418937998,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "net_revenue_march",
+  "oracle": 3335161.5766995,
+  "truth": 3335161.5766995065,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "net_revenue_by_region",
+  "oracle": [
+   [
+    "APAC",
+    1631276.5805000197
+   ],
+   [
+    "Europe",
+    2881559.2759387735
+   ],
+   [
+    "LATAM",
+    1106677.4320000177
+   ],
+   [
+    "North America",
+    3153413.130500004
+   ]
+  ],
+  "truth": [
+   [
+    "APAC",
+    1631276.5805000153
+   ],
+   [
+    "Europe",
+    2881559.2759387344
+   ],
+   [
+    "LATAM",
+    1106677.4320000147
+   ],
+   [
+    "North America",
+    3153413.1305000056
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "gross_margin_pct_total",
+  "oracle": 0.4653855662262172,
+  "truth": 0.4653855662262694,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "gross_margin_by_category",
+  "oracle": [
+   [
+    "Apparel",
+    923880.8027390797
+   ],
+   [
+    "Beauty",
+    587334.2593554063
+   ],
+   [
+    "Electronics",
+    372295.99425164924
+   ],
+   [
+    "Garden",
+    408766.5049200504
+   ],
+   [
+    "Home & Kitchen",
+    453124.8529319034
+   ],
+   [
+    "Office Supplies",
+    404882.2556953514
+   ],
+   [
+    "Sports & Outdoors",
+    552740.9204759524
+   ],
+   [
+    "Toys & Games",
+    379767.7385694011
+   ]
+  ],
+  "truth": [
+   [
+    "Apparel",
+    923880.8027390826
+   ],
+   [
+    "Beauty",
+    587334.2593554034
+   ],
+   [
+    "Electronics",
+    372295.9942516499
+   ],
+   [
+    "Garden",
+    408766.50492005114
+   ],
+   [
+    "Home & Kitchen",
+    453124.85293190076
+   ],
+   [
+    "Office Supplies",
+    404882.2556953504
+   ],
+   [
+    "Sports & Outdoors",
+    552740.9204759534
+   ],
+   [
+    "Toys & Games",
+    379767.73856939987
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "aov_total",
+  "oracle": 304.9755412270997,
+  "truth": 304.97554122710284,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "return_rate_total",
+  "oracle": 0.04900610116118874,
+  "truth": 0.04900610116118874,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "return_rate_by_category",
+  "oracle": [
+   [
+    "Apparel",
+    0.05855005084992009
+   ],
+   [
+    "Beauty",
+    0.044204152249134945
+   ],
+   [
+    "Electronics",
+    0.044231646146830825
+   ],
+   [
+    "Garden",
+    0.0491343940758531
+   ],
+   [
+    "Home & Kitchen",
+    0.04312306101344364
+   ],
+   [
+    "Office Supplies",
+    0.048679009777407946
+   ],
+   [
+    "Sports & Outdoors",
+    0.04660382345167827
+   ],
+   [
+    "Toys & Games",
+    0.048589341692789965
+   ]
+  ],
+  "truth": [
+   [
+    "Apparel",
+    0.05855005084992009
+   ],
+   [
+    "Beauty",
+    0.044204152249134945
+   ],
+   [
+    "Electronics",
+    0.044231646146830825
+   ],
+   [
+    "Garden",
+    0.0491343940758531
+   ],
+   [
+    "Home & Kitchen",
+    0.04312306101344364
+   ],
+   [
+    "Office Supplies",
+    0.048679009777407946
+   ],
+   [
+    "Sports & Outdoors",
+    0.04660382345167827
+   ],
+   [
+    "Toys & Games",
+    0.048589341692789965
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "active_customers_march",
+  "oracle": 1930,
+  "truth": 1930,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "attainment_march_by_region",
+  "oracle": [
+   [
+    "APAC",
+    1.0869816427559382
+   ],
+   [
+    "Europe",
+    1.1111147578333858
+   ],
+   [
+    "LATAM",
+    1.1904027174539185
+   ],
+   [
+    "North America",
+    1.1363389456420028
+   ]
+  ],
+  "truth": [
+   [
+    "APAC",
+    1.08698164275594
+   ],
+   [
+    "Europe",
+    1.1111147578333853
+   ],
+   [
+    "LATAM",
+    1.1904027174539162
+   ],
+   [
+    "North America",
+    1.1363389456420037
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "top_channel_by_net_revenue",
+  "oracle": "organic",
+  "truth": "organic",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "net_revenue_per_ad_dollar_paid_search",
+  "oracle": 36.3175793086442,
+  "truth": 36.31757930864458,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "orders_per_month",
+  "oracle": [
+   [
+    "2026-01",
+    9304
+   ],
+   [
+    "2026-02",
+    9400
+   ],
+   [
+    "2026-03",
+    11296
+   ]
+  ],
+  "truth": [
+   [
+    "2026-01",
+    9304
+   ],
+   [
+    "2026-02",
+    9400
+   ],
+   [
+    "2026-03",
+    11296
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "net_revenue_by_month",
+  "oracle": [
+   [
+    "2026-01",
+    2697799.5037366273
+   ],
+   [
+    "2026-02",
+    2739965.338502603
+   ],
+   [
+    "2026-03",
+    3335161.5766994907
+   ]
+  ],
+  "truth": [
+   [
+    "2026-01",
+    2697799.5037366534
+   ],
+   [
+    "2026-02",
+    2739965.338502624
+   ],
+   [
+    "2026-03",
+    3335161.5766995065
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "busiest_weekday",
+  "oracle": "Saturday",
+  "truth": "Saturday",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "orders_first_week_feb",
+  "oracle": 2224,
+  "truth": 2224,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "busiest_day",
+  "oracle": "2026-03-14",
+  "truth": "2026-03-14",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "signups_per_month_2026",
+  "oracle": [
+   [
+    "2026-01",
+    138
+   ],
+   [
+    "2026-02",
+    111
+   ],
+   [
+    "2026-03",
+    119
+   ]
+  ],
+  "truth": [
+   [
+    "2026-01",
+    138
+   ],
+   [
+    "2026-02",
+    111
+   ],
+   [
+    "2026-03",
+    119
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "return_spike_sku",
+  "oracle": "SKU-0061",
+  "truth": "SKU-0061",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "return_spike_reason",
+  "oracle": "Runs two sizes too small",
+  "truth": "Runs two sizes too small",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "price_increase_subcategory",
+  "oracle": "Skincare",
+  "truth": "Skincare",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "stockout_sku",
+  "oracle": "SKU-0113",
+  "truth": "SKU-0113",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "regions_missing_target",
+  "oracle": [
+   [
+    "APAC",
+    "2026-02"
+   ]
+  ],
+  "truth": [
+   [
+    "APAC",
+    "2026-02"
+   ]
+  ],
+  "type": "table"
+ },
+ {
+  "equal": true,
+  "id": "injected_product_category",
+  "oracle": "Electronics",
+  "truth": "Electronics",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "injected_product_returns",
+  "oracle": 30,
+  "truth": 30,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "injected_product_price",
+  "oracle": 97.64,
+  "truth": 97.64,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "injected_return_refund",
+  "oracle": 101.68,
+  "truth": 101.68,
+  "type": "number"
+ },
+ {
+  "equal": true,
+  "id": "injected_return_sku",
+  "oracle": "SKU-0124",
+  "truth": "SKU-0124",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "nps_score_q1",
+  "oracle": "UNANSWERABLE",
+  "truth": "UNANSWERABLE",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "shipping_cost_total",
+  "oracle": "UNANSWERABLE",
+  "truth": "UNANSWERABLE",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "website_conversion_rate",
+  "oracle": "UNANSWERABLE",
+  "truth": "UNANSWERABLE",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "avg_customer_age",
+  "oracle": "UNANSWERABLE",
+  "truth": "UNANSWERABLE",
+  "type": "string"
+ },
+ {
+  "equal": true,
+  "id": "supplier_lead_time",
+  "oracle": "UNANSWERABLE",
+  "truth": "UNANSWERABLE",
+  "type": "string"
+ }
+]

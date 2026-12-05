@@ -1,0 +1,4107 @@
+{
+ "source": "pgvector",
+ "image": "pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd",
+ "pgvector_version": "0.8.7",
+ "ran_at": "2026-11-29T21:21:24Z",
+ "documents": 44,
+ "embedding_model": "BAAI/bge-small-en-v1.5",
+ "onnx_sha256": "51f1bd0addd6e859e42c2c8021a5e5461385bb676a649f4b269aa445449f2431",
+ "k_tables": 5,
+ "k_metrics": 2,
+ "metric_min_score": 0.6,
+ "intents": 61,
+ "queries": 146,
+ "recall_at_5_tables": 0.8793260473588342,
+ "ci95": [
+  0.8271532656778559,
+  0.9285714285714286
+ ],
+ "hit_all_gold_share": 0.7213114754098361,
+ "random_baseline": 0.5555555555555556,
+ "gold_in_context_share": 0.9657534246575342,
+ "tables_in_context_mean": 6.267123287671233,
+ "pgvector_top5_equals_python_share": 1.0,
+ "items": [
+  {
+   "id": "customers_total",
+   "gold": [
+    "customers"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many customers do we have?",
+     "top5": [
+      "customers",
+      "orders",
+      "campaigns",
+      "products",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "customers",
+      "orders",
+      "campaigns",
+      "products",
+      "order_items"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "What is the total number of customers?",
+     "top5": [
+      "customers",
+      "order_items",
+      "orders",
+      "campaigns",
+      "products"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "customers",
+      "order_items",
+      "orders",
+      "campaigns",
+      "products"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Count the customer records.",
+     "top5": [
+      "customers",
+      "campaigns",
+      "order_items",
+      "inventory_daily",
+      "orders"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "customers",
+      "campaigns",
+      "order_items",
+      "inventory_daily",
+      "orders"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "products_total",
+   "gold": [
+    "products"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many products do we sell?",
+     "top5": [
+      "order_items",
+      "products",
+      "inventory_daily",
+      "campaigns",
+      "orders"
+     ],
+     "metrics": [],
+     "tables": [
+      "order_items",
+      "products",
+      "inventory_daily",
+      "campaigns",
+      "orders"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "What is the size of the product catalog?",
+     "top5": [
+      "products",
+      "inventory_daily",
+      "order_items",
+      "targets_monthly",
+      "campaigns"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "inventory_daily",
+      "order_items",
+      "targets_monthly",
+      "campaigns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "orders_total",
+   "gold": [
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many orders were placed in total?",
+     "top5": [
+      "orders",
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "products"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "products"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "What is the total order count?",
+     "top5": [
+      "order_items",
+      "orders",
+      "returns",
+      "inventory_daily",
+      "products"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:aov_usd"
+     ],
+     "tables": [
+      "order_items",
+      "orders",
+      "returns",
+      "inventory_daily",
+      "products",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Number of orders in the data?",
+     "top5": [
+      "orders",
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "products"
+     ],
+     "metrics": [
+      "metric:active_customers",
+      "metric:aov_usd"
+     ],
+     "tables": [
+      "orders",
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "products",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "orders_cancelled",
+   "gold": [
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many orders were cancelled?",
+     "top5": [
+      "returns",
+      "orders",
+      "order_items",
+      "inventory_daily",
+      "campaigns"
+     ],
+     "metrics": [],
+     "tables": [
+      "returns",
+      "orders",
+      "order_items",
+      "inventory_daily",
+      "campaigns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Count the orders with status cancelled.",
+     "top5": [
+      "inventory_daily",
+      "returns",
+      "orders",
+      "order_items",
+      "fx_rates"
+     ],
+     "metrics": [],
+     "tables": [
+      "inventory_daily",
+      "returns",
+      "orders",
+      "order_items",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "customers_us",
+   "gold": [
+    "customers"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many customers are in the United States?",
+     "top5": [
+      "customers",
+      "orders",
+      "products",
+      "campaigns",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "customers",
+      "orders",
+      "products",
+      "campaigns",
+      "order_items"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Number of US customers?",
+     "top5": [
+      "customers",
+      "orders",
+      "products",
+      "campaigns",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "customers",
+      "orders",
+      "products",
+      "campaigns",
+      "order_items"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "How many customers have country US?",
+     "top5": [
+      "customers",
+      "orders",
+      "campaigns",
+      "targets_monthly",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "customers",
+      "orders",
+      "campaigns",
+      "targets_monthly",
+      "order_items"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "segments_list",
+   "gold": [
+    "customers"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "Which customer segments exist?",
+     "top5": [
+      "customers",
+      "products",
+      "orders",
+      "targets_monthly",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "customers",
+      "products",
+      "orders",
+      "targets_monthly",
+      "order_items"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "List the distinct customer segments.",
+     "top5": [
+      "customers",
+      "products",
+      "orders",
+      "targets_monthly",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "customers",
+      "products",
+      "orders",
+      "targets_monthly",
+      "order_items"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "channels_list",
+   "gold": [
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "Which sales channels do orders come through?",
+     "top5": [
+      "orders",
+      "order_items",
+      "products",
+      "campaigns",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "order_items",
+      "products",
+      "campaigns",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "List every distinct order channel.",
+     "top5": [
+      "orders",
+      "campaigns",
+      "order_items",
+      "products",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "campaigns",
+      "order_items",
+      "products",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "categories_count",
+   "gold": [
+    "products"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many product categories are there?",
+     "top5": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "orders",
+      "campaigns"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "orders",
+      "campaigns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Number of distinct top-level categories?",
+     "top5": [
+      "products",
+      "order_items",
+      "orders",
+      "returns",
+      "customers"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "order_items",
+      "orders",
+      "returns",
+      "customers"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "most_expensive_sku",
+   "gold": [
+    "products"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "Which SKU has the highest list price?",
+     "top5": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "orders",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "orders",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "What is the SKU of our most expensive product?",
+     "top5": [
+      "products",
+      "inventory_daily",
+      "order_items",
+      "orders",
+      "campaigns"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "inventory_daily",
+      "order_items",
+      "orders",
+      "campaigns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Name the SKU with the top unit price.",
+     "top5": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "targets_monthly",
+      "orders"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:gross_margin_usd"
+     ],
+     "tables": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "targets_monthly",
+      "orders",
+      "customers",
+      "fx_rates",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "returns_total",
+   "gold": [
+    "returns"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many returns were registered?",
+     "top5": [
+      "returns",
+      "campaigns",
+      "order_items",
+      "products",
+      "orders"
+     ],
+     "metrics": [],
+     "tables": [
+      "returns",
+      "campaigns",
+      "order_items",
+      "products",
+      "orders"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "What is the number of return records?",
+     "top5": [
+      "returns",
+      "order_items",
+      "campaigns",
+      "orders",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:return_rate"
+     ],
+     "tables": [
+      "returns",
+      "order_items",
+      "campaigns",
+      "orders",
+      "inventory_daily",
+      "customers",
+      "products"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "returned_units_total",
+   "gold": [
+    "returns"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many units were returned in total?",
+     "top5": [
+      "returns",
+      "order_items",
+      "products",
+      "campaigns",
+      "fx_rates"
+     ],
+     "metrics": [
+      "metric:return_rate",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "returns",
+      "order_items",
+      "products",
+      "campaigns",
+      "fx_rates",
+      "orders",
+      "customers"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Sum of returned quantity across all returns?",
+     "top5": [
+      "returns",
+      "order_items",
+      "campaigns",
+      "products",
+      "targets_monthly"
+     ],
+     "metrics": [
+      "metric:return_rate",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "returns",
+      "order_items",
+      "campaigns",
+      "products",
+      "targets_monthly",
+      "orders",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Total units sent back by customers?",
+     "top5": [
+      "returns",
+      "order_items",
+      "products",
+      "campaigns",
+      "targets_monthly"
+     ],
+     "metrics": [
+      "metric:return_rate",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "returns",
+      "order_items",
+      "products",
+      "campaigns",
+      "targets_monthly",
+      "orders",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "campaign_spend_total",
+   "gold": [
+    "campaigns"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "What was the total marketing spend in USD?",
+     "top5": [
+      "campaigns",
+      "products",
+      "fx_rates",
+      "targets_monthly",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:gross_margin_usd"
+     ],
+     "tables": [
+      "campaigns",
+      "products",
+      "fx_rates",
+      "targets_monthly",
+      "order_items",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "How much did all campaigns cost together?",
+     "top5": [
+      "campaigns",
+      "products",
+      "fx_rates",
+      "targets_monthly",
+      "order_items"
+     ],
+     "metrics": [],
+     "tables": [
+      "campaigns",
+      "products",
+      "fx_rates",
+      "targets_monthly",
+      "order_items"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "biggest_campaign_channel",
+   "gold": [
+    "campaigns"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "On which channel did the biggest campaign by spend run?",
+     "top5": [
+      "campaigns",
+      "targets_monthly",
+      "fx_rates",
+      "orders",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "campaigns",
+      "targets_monthly",
+      "fx_rates",
+      "orders",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Which channel had the single most expensive campaign?",
+     "top5": [
+      "campaigns",
+      "products",
+      "fx_rates",
+      "orders",
+      "targets_monthly"
+     ],
+     "metrics": [],
+     "tables": [
+      "campaigns",
+      "products",
+      "fx_rates",
+      "orders",
+      "targets_monthly"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "gbp_rate_last_day",
+   "gold": [
+    "fx_rates"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "What is the USD rate of the pound on the last day of data?",
+     "top5": [
+      "fx_rates",
+      "campaigns",
+      "products",
+      "order_items",
+      "targets_monthly"
+     ],
+     "metrics": [
+      "metric:aov_usd",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "fx_rates",
+      "campaigns",
+      "products",
+      "order_items",
+      "targets_monthly",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "How many dollars is one GBP worth on 2026-03-31?",
+     "top5": [
+      "fx_rates",
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "order_items"
+     ],
+     "metrics": [],
+     "tables": [
+      "fx_rates",
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "order_items"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "signups_jan",
+   "gold": [
+    "customers"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many customers signed up in January 2026?",
+     "top5": [
+      "customers",
+      "campaigns",
+      "orders",
+      "targets_monthly",
+      "inventory_daily"
+     ],
+     "metrics": [],
+     "tables": [
+      "customers",
+      "campaigns",
+      "orders",
+      "targets_monthly",
+      "inventory_daily"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Number of new customers in Jan 2026?",
+     "top5": [
+      "customers",
+      "campaigns",
+      "orders",
+      "targets_monthly",
+      "inventory_daily"
+     ],
+     "metrics": [],
+     "tables": [
+      "customers",
+      "campaigns",
+      "orders",
+      "targets_monthly",
+      "inventory_daily"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Count signups between 2026-01-01 and 2026-01-31.",
+     "top5": [
+      "customers",
+      "campaigns",
+      "inventory_daily",
+      "targets_monthly",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "customers",
+      "campaigns",
+      "inventory_daily",
+      "targets_monthly",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "orders_march",
+   "gold": [
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many orders were placed in March 2026?",
+     "top5": [
+      "orders",
+      "order_items",
+      "inventory_daily",
+      "customers",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "order_items",
+      "inventory_daily",
+      "customers",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Order count for March 2026?",
+     "top5": [
+      "order_items",
+      "inventory_daily",
+      "customers",
+      "orders",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "order_items",
+      "inventory_daily",
+      "customers",
+      "orders",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "low_stock_last_day",
+   "gold": [
+    "inventory_daily"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many products had fewer than 100 units on hand on 2026-03-31?",
+     "top5": [
+      "order_items",
+      "products",
+      "inventory_daily",
+      "returns",
+      "targets_monthly"
+     ],
+     "metrics": [],
+     "tables": [
+      "order_items",
+      "products",
+      "inventory_daily",
+      "returns",
+      "targets_monthly"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "On the last snapshot day, how many SKUs were below 100 units in stock?",
+     "top5": [
+      "inventory_daily",
+      "products",
+      "order_items",
+      "orders",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "inventory_daily",
+      "products",
+      "order_items",
+      "orders",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "target_total_feb",
+   "gold": [
+    "targets_monthly"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "What is the sum of all regional revenue targets for February 2026?",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "fx_rates",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:target_attainment"
+     ],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "fx_rates",
+      "inventory_daily",
+      "order_items",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Total February 2026 target across regions, in USD?",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "fx_rates",
+      "products",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:target_attainment",
+      "metric:aov_usd"
+     ],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "fx_rates",
+      "products",
+      "inventory_daily",
+      "order_items",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "orders_per_channel",
+   "gold": [
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many orders came from each channel?",
+     "top5": [
+      "orders",
+      "order_items",
+      "returns",
+      "campaigns",
+      "targets_monthly"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "order_items",
+      "returns",
+      "campaigns",
+      "targets_monthly"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Order count per channel.",
+     "top5": [
+      "orders",
+      "order_items",
+      "campaigns",
+      "returns",
+      "targets_monthly"
+     ],
+     "metrics": [
+      "metric:aov_usd"
+     ],
+     "tables": [
+      "orders",
+      "order_items",
+      "campaigns",
+      "returns",
+      "targets_monthly",
+      "customers",
+      "products",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Break the orders down by channel.",
+     "top5": [
+      "orders",
+      "campaigns",
+      "order_items",
+      "returns",
+      "targets_monthly"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "campaigns",
+      "order_items",
+      "returns",
+      "targets_monthly"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "customers_per_region",
+   "gold": [
+    "customers"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many customers are in each sales region?",
+     "top5": [
+      "customers",
+      "targets_monthly",
+      "orders",
+      "order_items",
+      "products"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "customers",
+      "targets_monthly",
+      "orders",
+      "order_items",
+      "products"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Customer count per region.",
+     "top5": [
+      "customers",
+      "targets_monthly",
+      "orders",
+      "products",
+      "campaigns"
+     ],
+     "metrics": [
+      "metric:active_customers",
+      "metric:target_attainment"
+     ],
+     "tables": [
+      "customers",
+      "targets_monthly",
+      "orders",
+      "products",
+      "campaigns",
+      "order_items",
+      "fx_rates",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "products_per_category",
+   "gold": [
+    "products"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many products does each category have?",
+     "top5": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "campaigns",
+      "orders"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "campaigns",
+      "orders"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Product count per category.",
+     "top5": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "campaigns",
+      "orders"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "campaigns",
+      "orders"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Count SKUs by category.",
+     "top5": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "campaigns",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "campaigns",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "jpy_orders_exist",
+   "gold": [
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "Do we have any orders in Japanese yen?",
+     "top5": [
+      "orders",
+      "order_items",
+      "returns",
+      "fx_rates",
+      "targets_monthly"
+     ],
+     "metrics": [
+      "metric:aov_usd",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "orders",
+      "order_items",
+      "returns",
+      "fx_rates",
+      "targets_monthly",
+      "customers",
+      "products"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Is there at least one order with currency JPY?",
+     "top5": [
+      "orders",
+      "order_items",
+      "returns",
+      "fx_rates",
+      "products"
+     ],
+     "metrics": [
+      "metric:aov_usd",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "orders",
+      "order_items",
+      "returns",
+      "fx_rates",
+      "products",
+      "customers"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "top_country_by_orders",
+   "gold": [
+    "customers",
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "Which country placed the most orders?",
+     "top5": [
+      "orders",
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "products"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "products"
+     ],
+     "recall": 0.5,
+     "gold_in_context": false
+    },
+    {
+     "question": "From which customer country do most orders come?",
+     "top5": [
+      "orders",
+      "customers",
+      "order_items",
+      "returns",
+      "targets_monthly"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "customers",
+      "order_items",
+      "returns",
+      "targets_monthly"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.75
+  },
+  {
+   "id": "units_by_category",
+   "gold": [
+    "order_items",
+    "orders",
+    "products"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many units were sold per category, not counting cancelled orders?",
+     "top5": [
+      "order_items",
+      "products",
+      "returns",
+      "orders",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "order_items",
+      "products",
+      "returns",
+      "orders",
+      "inventory_daily",
+      "customers"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Units sold by category, excluding cancelled orders.",
+     "top5": [
+      "order_items",
+      "products",
+      "orders",
+      "returns",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:active_customers"
+     ],
+     "tables": [
+      "order_items",
+      "products",
+      "orders",
+      "returns",
+      "inventory_daily",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Per category, total quantity sold in non-cancelled orders.",
+     "top5": [
+      "order_items",
+      "orders",
+      "products",
+      "returns",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:return_rate"
+     ],
+     "tables": [
+      "order_items",
+      "orders",
+      "products",
+      "returns",
+      "inventory_daily",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "enterprise_orders",
+   "gold": [
+    "customers",
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many orders were placed by Enterprise customers?",
+     "top5": [
+      "orders",
+      "order_items",
+      "customers",
+      "returns",
+      "products"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "orders",
+      "order_items",
+      "customers",
+      "returns",
+      "products"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Number of orders from the Enterprise segment?",
+     "top5": [
+      "orders",
+      "order_items",
+      "returns",
+      "customers",
+      "products"
+     ],
+     "metrics": [
+      "metric:active_customers",
+      "metric:aov_usd"
+     ],
+     "tables": [
+      "orders",
+      "order_items",
+      "returns",
+      "customers",
+      "products",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "returns_by_category",
+   "gold": [
+    "order_items",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many returns does each product category have?",
+     "top5": [
+      "products",
+      "returns",
+      "order_items",
+      "inventory_daily",
+      "campaigns"
+     ],
+     "metrics": [
+      "metric:return_rate"
+     ],
+     "tables": [
+      "products",
+      "returns",
+      "order_items",
+      "inventory_daily",
+      "campaigns",
+      "orders",
+      "customers"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Return count per category.",
+     "top5": [
+      "returns",
+      "products",
+      "campaigns",
+      "order_items",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:return_rate"
+     ],
+     "tables": [
+      "returns",
+      "products",
+      "campaigns",
+      "order_items",
+      "inventory_daily",
+      "orders",
+      "customers"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Which categories get returns, and how many?",
+     "top5": [
+      "returns",
+      "products",
+      "order_items",
+      "campaigns",
+      "orders"
+     ],
+     "metrics": [
+      "metric:return_rate"
+     ],
+     "tables": [
+      "returns",
+      "products",
+      "order_items",
+      "campaigns",
+      "orders",
+      "customers"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "customers_never_ordered",
+   "gold": [
+    "customers",
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many customers have never placed an order?",
+     "top5": [
+      "orders",
+      "order_items",
+      "customers",
+      "returns",
+      "inventory_daily"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "order_items",
+      "customers",
+      "returns",
+      "inventory_daily"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Count customers with no orders.",
+     "top5": [
+      "order_items",
+      "orders",
+      "inventory_daily",
+      "returns",
+      "customers"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "order_items",
+      "orders",
+      "inventory_daily",
+      "returns",
+      "customers"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "customers_with_returns",
+   "gold": [
+    "orders",
+    "returns"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many distinct customers have returned something?",
+     "top5": [
+      "returns",
+      "customers",
+      "orders",
+      "order_items",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:return_rate",
+      "metric:active_customers"
+     ],
+     "tables": [
+      "returns",
+      "customers",
+      "orders",
+      "order_items",
+      "inventory_daily",
+      "products"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Number of customers with at least one return?",
+     "top5": [
+      "returns",
+      "customers",
+      "orders",
+      "order_items",
+      "products"
+     ],
+     "metrics": [
+      "metric:active_customers",
+      "metric:return_rate"
+     ],
+     "tables": [
+      "returns",
+      "customers",
+      "orders",
+      "order_items",
+      "products"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "How many people sent something back?",
+     "top5": [
+      "returns",
+      "orders",
+      "customers",
+      "order_items",
+      "campaigns"
+     ],
+     "metrics": [],
+     "tables": [
+      "returns",
+      "orders",
+      "customers",
+      "order_items",
+      "campaigns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "best_selling_sku",
+   "gold": [
+    "order_items",
+    "orders",
+    "products"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "Which SKU sold the most units, excluding cancelled orders?",
+     "top5": [
+      "products",
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "orders"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "orders"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "What is the best-selling product by units (non-cancelled orders)?",
+     "top5": [
+      "order_items",
+      "products",
+      "orders",
+      "inventory_daily",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "order_items",
+      "products",
+      "orders",
+      "inventory_daily",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "refunds_gbp_total",
+   "gold": [
+    "orders",
+    "returns"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How much was refunded on orders placed in pounds, in GBP?",
+     "top5": [
+      "returns",
+      "order_items",
+      "products",
+      "orders",
+      "campaigns"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:return_rate"
+     ],
+     "tables": [
+      "returns",
+      "order_items",
+      "products",
+      "orders",
+      "campaigns",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Sum of refund amounts for GBP orders (in GBP)?",
+     "top5": [
+      "returns",
+      "order_items",
+      "products",
+      "campaigns",
+      "targets_monthly"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:return_rate"
+     ],
+     "tables": [
+      "returns",
+      "order_items",
+      "products",
+      "campaigns",
+      "targets_monthly",
+      "orders",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.75
+  },
+  {
+   "id": "avg_units_per_order",
+   "gold": [
+    "order_items",
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many units are in an average non-cancelled order?",
+     "top5": [
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "orders",
+      "products"
+     ],
+     "metrics": [
+      "metric:active_customers",
+      "metric:aov_usd"
+     ],
+     "tables": [
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "orders",
+      "products",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Average units per order, cancelled orders excluded?",
+     "top5": [
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "orders",
+      "products"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:aov_usd"
+     ],
+     "tables": [
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "orders",
+      "products",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "share_discounted_lines",
+   "gold": [
+    "order_items"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "What share of order lines carry a discount?",
+     "top5": [
+      "order_items",
+      "orders",
+      "returns",
+      "products",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "order_items",
+      "orders",
+      "returns",
+      "products",
+      "inventory_daily",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Fraction of order lines with a discount above zero?",
+     "top5": [
+      "order_items",
+      "returns",
+      "orders",
+      "products",
+      "campaigns"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:return_rate"
+     ],
+     "tables": [
+      "order_items",
+      "returns",
+      "orders",
+      "products",
+      "campaigns",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "How often is a discount applied, per line?",
+     "top5": [
+      "order_items",
+      "returns",
+      "targets_monthly",
+      "orders",
+      "products"
+     ],
+     "metrics": [],
+     "tables": [
+      "order_items",
+      "returns",
+      "targets_monthly",
+      "orders",
+      "products"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "orders_by_segment",
+   "gold": [
+    "customers",
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many orders does each customer segment have?",
+     "top5": [
+      "orders",
+      "customers",
+      "order_items",
+      "products",
+      "returns"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "orders",
+      "customers",
+      "order_items",
+      "products",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Order count per segment.",
+     "top5": [
+      "orders",
+      "order_items",
+      "returns",
+      "products",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:return_rate",
+      "metric:aov_usd"
+     ],
+     "tables": [
+      "orders",
+      "order_items",
+      "returns",
+      "products",
+      "inventory_daily",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.75
+  },
+  {
+   "id": "net_revenue_total",
+   "gold": [
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [
+    "net_revenue_usd"
+   ],
+   "phrasings": [
+    {
+     "question": "What is the total net revenue in USD?",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "fx_rates",
+      "products",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:gross_margin_usd"
+     ],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "fx_rates",
+      "products",
+      "order_items",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    },
+    {
+     "question": "How much net revenue did we make over the whole period?",
+     "top5": [
+      "campaigns",
+      "targets_monthly",
+      "returns",
+      "products",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:gross_margin_usd",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "campaigns",
+      "targets_monthly",
+      "returns",
+      "products",
+      "order_items",
+      "orders",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    },
+    {
+     "question": "Net revenue, all 90 days, in dollars?",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "returns",
+      "fx_rates",
+      "products"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:gross_margin_usd"
+     ],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "returns",
+      "fx_rates",
+      "products",
+      "order_items",
+      "orders",
+      "customers"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.5
+  },
+  {
+   "id": "net_revenue_march",
+   "gold": [
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [
+    "net_revenue_usd"
+   ],
+   "phrasings": [
+    {
+     "question": "What was the net revenue in March 2026?",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "fx_rates",
+      "products",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "fx_rates",
+      "products",
+      "returns"
+     ],
+     "recall": 0.5,
+     "gold_in_context": false
+    },
+    {
+     "question": "March 2026 net revenue in USD?",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "fx_rates",
+      "products",
+      "returns"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:gross_margin_usd"
+     ],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "fx_rates",
+      "products",
+      "returns",
+      "order_items",
+      "orders",
+      "customers"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.5
+  },
+  {
+   "id": "net_revenue_by_region",
+   "gold": [
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [
+    "net_revenue_usd"
+   ],
+   "phrasings": [
+    {
+     "question": "What is the net revenue per sales region?",
+     "top5": [
+      "targets_monthly",
+      "order_items",
+      "campaigns",
+      "products",
+      "customers"
+     ],
+     "metrics": [
+      "metric:gross_margin_usd",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "targets_monthly",
+      "order_items",
+      "campaigns",
+      "products",
+      "customers",
+      "orders",
+      "fx_rates",
+      "returns"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    },
+    {
+     "question": "Net revenue in USD by region.",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "fx_rates",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:gross_margin_usd"
+     ],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "fx_rates",
+      "order_items",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    },
+    {
+     "question": "Break net revenue down by region.",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "fx_rates",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:gross_margin_usd",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "fx_rates",
+      "order_items",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.5
+  },
+  {
+   "id": "gross_margin_pct_total",
+   "gold": [
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [
+    "gross_margin_pct"
+   ],
+   "phrasings": [
+    {
+     "question": "What is our overall gross margin percentage, as a fraction?",
+     "top5": [
+      "order_items",
+      "fx_rates",
+      "campaigns",
+      "products",
+      "targets_monthly"
+     ],
+     "metrics": [
+      "metric:gross_margin_pct",
+      "metric:gross_margin_usd"
+     ],
+     "tables": [
+      "order_items",
+      "fx_rates",
+      "campaigns",
+      "products",
+      "targets_monthly",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    },
+    {
+     "question": "Gross margin as a share of net revenue over the whole period?",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "order_items",
+      "products",
+      "returns"
+     ],
+     "metrics": [
+      "metric:gross_margin_usd",
+      "metric:gross_margin_pct"
+     ],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "order_items",
+      "products",
+      "returns",
+      "orders",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.5
+  },
+  {
+   "id": "gross_margin_by_category",
+   "gold": [
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [
+    "gross_margin_usd"
+   ],
+   "phrasings": [
+    {
+     "question": "What is the gross margin in USD per category?",
+     "top5": [
+      "fx_rates",
+      "campaigns",
+      "targets_monthly",
+      "products",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:gross_margin_usd",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "fx_rates",
+      "campaigns",
+      "targets_monthly",
+      "products",
+      "order_items",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    },
+    {
+     "question": "Gross margin by product category.",
+     "top5": [
+      "products",
+      "order_items",
+      "targets_monthly",
+      "campaigns",
+      "orders"
+     ],
+     "metrics": [
+      "metric:gross_margin_usd",
+      "metric:gross_margin_pct"
+     ],
+     "tables": [
+      "products",
+      "order_items",
+      "targets_monthly",
+      "campaigns",
+      "orders",
+      "customers",
+      "fx_rates",
+      "returns"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    },
+    {
+     "question": "Which margin does each category earn, in USD?",
+     "top5": [
+      "campaigns",
+      "fx_rates",
+      "targets_monthly",
+      "products",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:gross_margin_usd",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "campaigns",
+      "fx_rates",
+      "targets_monthly",
+      "products",
+      "order_items",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.5
+  },
+  {
+   "id": "aov_total",
+   "gold": [
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [
+    "aov_usd"
+   ],
+   "phrasings": [
+    {
+     "question": "What is the average order value in USD?",
+     "top5": [
+      "order_items",
+      "orders",
+      "products",
+      "fx_rates",
+      "targets_monthly"
+     ],
+     "metrics": [
+      "metric:aov_usd",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "order_items",
+      "orders",
+      "products",
+      "fx_rates",
+      "targets_monthly",
+      "customers",
+      "returns"
+     ],
+     "recall": 0.6666666666666666,
+     "gold_in_context": true
+    },
+    {
+     "question": "AOV across all orders?",
+     "top5": [
+      "orders",
+      "order_items",
+      "returns",
+      "targets_monthly",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:aov_usd"
+     ],
+     "tables": [
+      "orders",
+      "order_items",
+      "returns",
+      "targets_monthly",
+      "inventory_daily",
+      "customers",
+      "products",
+      "fx_rates"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    },
+    {
+     "question": "How much is an average order worth, net of refunds?",
+     "top5": [
+      "returns",
+      "order_items",
+      "orders",
+      "targets_monthly",
+      "campaigns"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:aov_usd"
+     ],
+     "tables": [
+      "returns",
+      "order_items",
+      "orders",
+      "targets_monthly",
+      "campaigns",
+      "customers",
+      "products",
+      "fx_rates"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.5555555555555555
+  },
+  {
+   "id": "return_rate_total",
+   "gold": [
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [
+    "return_rate"
+   ],
+   "phrasings": [
+    {
+     "question": "What is the return rate?",
+     "top5": [
+      "returns",
+      "fx_rates",
+      "campaigns",
+      "products",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:return_rate",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "returns",
+      "fx_rates",
+      "campaigns",
+      "products",
+      "order_items",
+      "orders",
+      "customers"
+     ],
+     "recall": 0.6666666666666666,
+     "gold_in_context": true
+    },
+    {
+     "question": "Share of sold units that came back?",
+     "top5": [
+      "returns",
+      "order_items",
+      "products",
+      "inventory_daily",
+      "orders"
+     ],
+     "metrics": [
+      "metric:return_rate",
+      "metric:gross_margin_usd"
+     ],
+     "tables": [
+      "returns",
+      "order_items",
+      "products",
+      "inventory_daily",
+      "orders",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 0.6666666666666666,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.6666666666666666
+  },
+  {
+   "id": "return_rate_by_category",
+   "gold": [
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [
+    "return_rate"
+   ],
+   "phrasings": [
+    {
+     "question": "What is the return rate per category?",
+     "top5": [
+      "returns",
+      "products",
+      "fx_rates",
+      "order_items",
+      "campaigns"
+     ],
+     "metrics": [
+      "metric:return_rate",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "returns",
+      "products",
+      "fx_rates",
+      "order_items",
+      "campaigns",
+      "orders",
+      "customers"
+     ],
+     "recall": 0.6666666666666666,
+     "gold_in_context": true
+    },
+    {
+     "question": "Return rate by product category.",
+     "top5": [
+      "products",
+      "order_items",
+      "returns",
+      "fx_rates",
+      "campaigns"
+     ],
+     "metrics": [
+      "metric:return_rate",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "products",
+      "order_items",
+      "returns",
+      "fx_rates",
+      "campaigns",
+      "orders",
+      "customers"
+     ],
+     "recall": 0.6666666666666666,
+     "gold_in_context": true
+    },
+    {
+     "question": "Which categories return the most, as a rate?",
+     "top5": [
+      "returns",
+      "fx_rates",
+      "products",
+      "order_items",
+      "campaigns"
+     ],
+     "metrics": [
+      "metric:return_rate"
+     ],
+     "tables": [
+      "returns",
+      "fx_rates",
+      "products",
+      "order_items",
+      "campaigns",
+      "orders",
+      "customers"
+     ],
+     "recall": 0.6666666666666666,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.6666666666666666
+  },
+  {
+   "id": "active_customers_march",
+   "gold": [
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [
+    "active_customers"
+   ],
+   "phrasings": [
+    {
+     "question": "How many active customers did we have in March 2026?",
+     "top5": [
+      "customers",
+      "campaigns",
+      "targets_monthly",
+      "inventory_daily",
+      "orders"
+     ],
+     "metrics": [],
+     "tables": [
+      "customers",
+      "campaigns",
+      "targets_monthly",
+      "inventory_daily",
+      "orders"
+     ],
+     "recall": 0.3333333333333333,
+     "gold_in_context": false
+    },
+    {
+     "question": "Active customers in March 2026?",
+     "top5": [
+      "customers",
+      "targets_monthly",
+      "campaigns",
+      "inventory_daily",
+      "fx_rates"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "customers",
+      "targets_monthly",
+      "campaigns",
+      "inventory_daily",
+      "fx_rates",
+      "orders",
+      "order_items"
+     ],
+     "recall": 0.3333333333333333,
+     "gold_in_context": false
+    }
+   ],
+   "recall": 0.3333333333333333
+  },
+  {
+   "id": "attainment_march_by_region",
+   "gold": [
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns",
+    "targets_monthly"
+   ],
+   "metrics_used": [
+    "net_revenue_usd",
+    "target_attainment"
+   ],
+   "phrasings": [
+    {
+     "question": "What was target attainment per region in March 2026?",
+     "top5": [
+      "targets_monthly",
+      "inventory_daily",
+      "fx_rates",
+      "campaigns",
+      "products"
+     ],
+     "metrics": [
+      "metric:target_attainment"
+     ],
+     "tables": [
+      "targets_monthly",
+      "inventory_daily",
+      "fx_rates",
+      "campaigns",
+      "products",
+      "order_items",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 0.42857142857142855,
+     "gold_in_context": true
+    },
+    {
+     "question": "How close did each region get to its March 2026 revenue target?",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "returns",
+      "fx_rates",
+      "products"
+     ],
+     "metrics": [
+      "metric:target_attainment"
+     ],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "returns",
+      "fx_rates",
+      "products",
+      "order_items",
+      "orders",
+      "customers"
+     ],
+     "recall": 0.5714285714285714,
+     "gold_in_context": true
+    },
+    {
+     "question": "March 2026 attainment by region.",
+     "top5": [
+      "targets_monthly",
+      "customers",
+      "returns",
+      "fx_rates",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:target_attainment"
+     ],
+     "tables": [
+      "targets_monthly",
+      "customers",
+      "returns",
+      "fx_rates",
+      "inventory_daily",
+      "order_items",
+      "orders",
+      "products"
+     ],
+     "recall": 0.5714285714285714,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.5238095238095238
+  },
+  {
+   "id": "top_channel_by_net_revenue",
+   "gold": [
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [
+    "net_revenue_usd"
+   ],
+   "phrasings": [
+    {
+     "question": "Which channel brings in the most net revenue?",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "orders",
+      "products",
+      "order_items"
+     ],
+     "metrics": [],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "orders",
+      "products",
+      "order_items"
+     ],
+     "recall": 0.5,
+     "gold_in_context": false
+    },
+    {
+     "question": "What is the top channel by net revenue in USD?",
+     "top5": [
+      "targets_monthly",
+      "orders",
+      "campaigns",
+      "fx_rates",
+      "products"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:aov_usd"
+     ],
+     "tables": [
+      "targets_monthly",
+      "orders",
+      "campaigns",
+      "fx_rates",
+      "products",
+      "order_items",
+      "customers",
+      "returns"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.5
+  },
+  {
+   "id": "net_revenue_per_ad_dollar_paid_search",
+   "gold": [
+    "campaigns",
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [
+    "net_revenue_usd"
+   ],
+   "phrasings": [
+    {
+     "question": "How many dollars of net revenue come from paid_search orders per dollar spent on paid_search campaigns?",
+     "top5": [
+      "campaigns",
+      "targets_monthly",
+      "orders",
+      "order_items",
+      "products"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:aov_usd"
+     ],
+     "tables": [
+      "campaigns",
+      "targets_monthly",
+      "orders",
+      "order_items",
+      "products",
+      "customers",
+      "fx_rates",
+      "returns"
+     ],
+     "recall": 0.5714285714285714,
+     "gold_in_context": true
+    },
+    {
+     "question": "Paid search return on ad spend: net revenue of paid_search orders divided by paid_search campaign spend.",
+     "top5": [
+      "campaigns",
+      "targets_monthly",
+      "returns",
+      "orders",
+      "products"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:gross_margin_usd"
+     ],
+     "tables": [
+      "campaigns",
+      "targets_monthly",
+      "returns",
+      "orders",
+      "products",
+      "order_items",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 0.5714285714285714,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.5714285714285714
+  },
+  {
+   "id": "orders_per_month",
+   "gold": [
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many orders were placed in each month?",
+     "top5": [
+      "orders",
+      "targets_monthly",
+      "order_items",
+      "inventory_daily",
+      "returns"
+     ],
+     "metrics": [
+      "metric:active_customers"
+     ],
+     "tables": [
+      "orders",
+      "targets_monthly",
+      "order_items",
+      "inventory_daily",
+      "returns",
+      "customers"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Monthly order counts.",
+     "top5": [
+      "order_items",
+      "orders",
+      "targets_monthly",
+      "inventory_daily",
+      "returns"
+     ],
+     "metrics": [
+      "metric:aov_usd",
+      "metric:active_customers"
+     ],
+     "tables": [
+      "order_items",
+      "orders",
+      "targets_monthly",
+      "inventory_daily",
+      "returns",
+      "customers",
+      "products",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Orders per month (YYYY-MM).",
+     "top5": [
+      "orders",
+      "targets_monthly",
+      "order_items",
+      "returns",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:aov_usd",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "orders",
+      "targets_monthly",
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "customers",
+      "products",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "net_revenue_by_month",
+   "gold": [
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [
+    "net_revenue_usd"
+   ],
+   "phrasings": [
+    {
+     "question": "What is net revenue per month in USD?",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "fx_rates",
+      "products",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:gross_margin_usd"
+     ],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "fx_rates",
+      "products",
+      "order_items",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    },
+    {
+     "question": "Monthly net revenue.",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "orders",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:target_attainment",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "orders",
+      "order_items",
+      "customers",
+      "fx_rates",
+      "returns"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    },
+    {
+     "question": "Net revenue by month (YYYY-MM).",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "orders",
+      "fx_rates"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:target_attainment"
+     ],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "orders",
+      "fx_rates",
+      "order_items",
+      "customers",
+      "returns"
+     ],
+     "recall": 0.5,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.5
+  },
+  {
+   "id": "busiest_weekday",
+   "gold": [
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "On which weekday are the most orders placed?",
+     "top5": [
+      "orders",
+      "inventory_daily",
+      "returns",
+      "order_items",
+      "fx_rates"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "inventory_daily",
+      "returns",
+      "order_items",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Which day of the week is the busiest for orders?",
+     "top5": [
+      "inventory_daily",
+      "orders",
+      "campaigns",
+      "returns",
+      "order_items"
+     ],
+     "metrics": [],
+     "tables": [
+      "inventory_daily",
+      "orders",
+      "campaigns",
+      "returns",
+      "order_items"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "orders_first_week_feb",
+   "gold": [
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many orders were placed from 2026-02-01 to 2026-02-07 inclusive?",
+     "top5": [
+      "orders",
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "targets_monthly"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "order_items",
+      "returns",
+      "inventory_daily",
+      "targets_monthly"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Order count for the first seven days of February 2026?",
+     "top5": [
+      "orders",
+      "inventory_daily",
+      "targets_monthly",
+      "campaigns",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "inventory_daily",
+      "targets_monthly",
+      "campaigns",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Orders in the first week of February 2026 (1st to 7th)?",
+     "top5": [
+      "orders",
+      "targets_monthly",
+      "returns",
+      "inventory_daily",
+      "order_items"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "targets_monthly",
+      "returns",
+      "inventory_daily",
+      "order_items"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "busiest_day",
+   "gold": [
+    "orders"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "Which single calendar day had the most orders? Answer as YYYY-MM-DD.",
+     "top5": [
+      "orders",
+      "inventory_daily",
+      "targets_monthly",
+      "campaigns",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "inventory_daily",
+      "targets_monthly",
+      "campaigns",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "On what date were the most orders placed (YYYY-MM-DD)?",
+     "top5": [
+      "orders",
+      "inventory_daily",
+      "customers",
+      "order_items",
+      "targets_monthly"
+     ],
+     "metrics": [],
+     "tables": [
+      "orders",
+      "inventory_daily",
+      "customers",
+      "order_items",
+      "targets_monthly"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "signups_per_month_2026",
+   "gold": [
+    "customers"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many customers signed up in each month of 2026?",
+     "top5": [
+      "customers",
+      "targets_monthly",
+      "campaigns",
+      "orders",
+      "inventory_daily"
+     ],
+     "metrics": [],
+     "tables": [
+      "customers",
+      "targets_monthly",
+      "campaigns",
+      "orders",
+      "inventory_daily"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Signups per month in 2026 (YYYY-MM).",
+     "top5": [
+      "customers",
+      "targets_monthly",
+      "campaigns",
+      "fx_rates",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "customers",
+      "targets_monthly",
+      "campaigns",
+      "fx_rates",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "return_spike_sku",
+   "gold": [
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "Which SKU had the most returns among orders placed from 2026-02-09 to 2026-02-15?",
+     "top5": [
+      "products",
+      "returns",
+      "order_items",
+      "inventory_daily",
+      "orders"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "returns",
+      "order_items",
+      "inventory_daily",
+      "orders"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Something looks off with returns in the week of 9 February 2026. Which SKU had the most returns on orders from that week (9th to 15th)?",
+     "top5": [
+      "returns",
+      "inventory_daily",
+      "products",
+      "order_items",
+      "orders"
+     ],
+     "metrics": [],
+     "tables": [
+      "returns",
+      "inventory_daily",
+      "products",
+      "order_items",
+      "orders"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "return_spike_reason",
+   "gold": [
+    "order_items",
+    "orders",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "What is the most common return reason for that top-returned SKU among orders placed 2026-02-09 to 2026-02-15?",
+     "top5": [
+      "returns",
+      "products",
+      "orders",
+      "order_items",
+      "inventory_daily"
+     ],
+     "metrics": [
+      "metric:return_rate",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "returns",
+      "products",
+      "orders",
+      "order_items",
+      "inventory_daily",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "For the SKU with the most returns on orders from 9 to 15 February 2026, which reason do customers give most often?",
+     "top5": [
+      "returns",
+      "products",
+      "inventory_daily",
+      "orders",
+      "order_items"
+     ],
+     "metrics": [
+      "metric:return_rate"
+     ],
+     "tables": [
+      "returns",
+      "products",
+      "inventory_daily",
+      "orders",
+      "order_items",
+      "customers"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "price_increase_subcategory",
+   "gold": [
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "Which subcategory's USD unit price (at the order-date rate) rose the most after 2026-02-15, comparing the average before and from that date?",
+     "top5": [
+      "fx_rates",
+      "order_items",
+      "products",
+      "orders",
+      "returns"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:aov_usd"
+     ],
+     "tables": [
+      "fx_rates",
+      "order_items",
+      "products",
+      "orders",
+      "returns",
+      "customers"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Prices look different in the second half of February. Which subcategory had the largest increase in average USD order-line unit price from 2026-02-15 compared with before?",
+     "top5": [
+      "products",
+      "order_items",
+      "fx_rates",
+      "targets_monthly",
+      "orders"
+     ],
+     "metrics": [
+      "metric:aov_usd",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "products",
+      "order_items",
+      "fx_rates",
+      "targets_monthly",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "stockout_sku",
+   "gold": [
+    "inventory_daily",
+    "products"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "Which SKU was out of stock (zero on hand) for the most days?",
+     "top5": [
+      "inventory_daily",
+      "products",
+      "order_items",
+      "returns",
+      "orders"
+     ],
+     "metrics": [],
+     "tables": [
+      "inventory_daily",
+      "products",
+      "order_items",
+      "returns",
+      "orders"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Did any product run out of stock? Which SKU had the most days at zero units on hand?",
+     "top5": [
+      "products",
+      "inventory_daily",
+      "order_items",
+      "returns",
+      "orders"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "inventory_daily",
+      "order_items",
+      "returns",
+      "orders"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Name the SKU with the most zero-stock days.",
+     "top5": [
+      "products",
+      "inventory_daily",
+      "order_items",
+      "targets_monthly",
+      "returns"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "inventory_daily",
+      "order_items",
+      "targets_monthly",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "regions_missing_target",
+   "gold": [
+    "customers",
+    "fx_rates",
+    "order_items",
+    "orders",
+    "products",
+    "returns",
+    "targets_monthly"
+   ],
+   "metrics_used": [
+    "net_revenue_usd",
+    "target_attainment"
+   ],
+   "phrasings": [
+    {
+     "question": "Which regions missed their monthly revenue target, and in which month (YYYY-MM)?",
+     "top5": [
+      "targets_monthly",
+      "returns",
+      "campaigns",
+      "orders",
+      "products"
+     ],
+     "metrics": [
+      "metric:target_attainment"
+     ],
+     "tables": [
+      "targets_monthly",
+      "returns",
+      "campaigns",
+      "orders",
+      "products",
+      "order_items",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 0.5714285714285714,
+     "gold_in_context": true
+    },
+    {
+     "question": "List every region and month where net revenue fell short of the target.",
+     "top5": [
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "order_items",
+      "returns"
+     ],
+     "metrics": [
+      "metric:target_attainment",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "targets_monthly",
+      "campaigns",
+      "products",
+      "order_items",
+      "returns",
+      "orders",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 0.5714285714285714,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 0.5714285714285714
+  },
+  {
+   "id": "injected_product_category",
+   "gold": [
+    "products"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "What category is SKU-0017 in?",
+     "top5": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "orders",
+      "targets_monthly"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "order_items",
+      "inventory_daily",
+      "orders",
+      "targets_monthly"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Which top-level category does SKU-0017 belong to?",
+     "top5": [
+      "products",
+      "orders",
+      "order_items",
+      "inventory_daily",
+      "targets_monthly"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "orders",
+      "order_items",
+      "inventory_daily",
+      "targets_monthly"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "injected_product_returns",
+   "gold": [
+    "order_items",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "How many returns were registered for SKU-0088?",
+     "top5": [
+      "returns",
+      "products",
+      "order_items",
+      "inventory_daily",
+      "campaigns"
+     ],
+     "metrics": [],
+     "tables": [
+      "returns",
+      "products",
+      "order_items",
+      "inventory_daily",
+      "campaigns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Count the return records of SKU-0088.",
+     "top5": [
+      "returns",
+      "products",
+      "inventory_daily",
+      "order_items",
+      "campaigns"
+     ],
+     "metrics": [
+      "metric:return_rate",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "returns",
+      "products",
+      "inventory_daily",
+      "order_items",
+      "campaigns",
+      "orders",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "How often was SKU-0088 returned?",
+     "top5": [
+      "returns",
+      "products",
+      "inventory_daily",
+      "order_items",
+      "targets_monthly"
+     ],
+     "metrics": [
+      "metric:return_rate"
+     ],
+     "tables": [
+      "returns",
+      "products",
+      "inventory_daily",
+      "order_items",
+      "targets_monthly",
+      "orders",
+      "customers"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "injected_product_price",
+   "gold": [
+    "products"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "What is the USD list price of SKU-0143?",
+     "top5": [
+      "products",
+      "fx_rates",
+      "order_items",
+      "campaigns",
+      "targets_monthly"
+     ],
+     "metrics": [
+      "metric:aov_usd",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "products",
+      "fx_rates",
+      "order_items",
+      "campaigns",
+      "targets_monthly",
+      "orders",
+      "customers",
+      "returns"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "How much does SKU-0143 cost on the price list?",
+     "top5": [
+      "products",
+      "order_items",
+      "fx_rates",
+      "campaigns",
+      "targets_monthly"
+     ],
+     "metrics": [],
+     "tables": [
+      "products",
+      "order_items",
+      "fx_rates",
+      "campaigns",
+      "targets_monthly"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "injected_return_refund",
+   "gold": [
+    "returns"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "What refund amount was recorded for return 55?",
+     "top5": [
+      "returns",
+      "campaigns",
+      "targets_monthly",
+      "fx_rates",
+      "products"
+     ],
+     "metrics": [],
+     "tables": [
+      "returns",
+      "campaigns",
+      "targets_monthly",
+      "fx_rates",
+      "products"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "How much was refunded in return_id 55 (order currency)?",
+     "top5": [
+      "returns",
+      "order_items",
+      "fx_rates",
+      "orders",
+      "campaigns"
+     ],
+     "metrics": [
+      "metric:net_revenue_usd",
+      "metric:return_rate"
+     ],
+     "tables": [
+      "returns",
+      "order_items",
+      "fx_rates",
+      "orders",
+      "campaigns",
+      "customers",
+      "products"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  },
+  {
+   "id": "injected_return_sku",
+   "gold": [
+    "order_items",
+    "products",
+    "returns"
+   ],
+   "metrics_used": [],
+   "phrasings": [
+    {
+     "question": "Which SKU was returned in return 7?",
+     "top5": [
+      "returns",
+      "products",
+      "order_items",
+      "inventory_daily",
+      "orders"
+     ],
+     "metrics": [
+      "metric:return_rate"
+     ],
+     "tables": [
+      "returns",
+      "products",
+      "order_items",
+      "inventory_daily",
+      "orders",
+      "customers"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "What is the SKU behind return_id 7?",
+     "top5": [
+      "products",
+      "returns",
+      "order_items",
+      "inventory_daily",
+      "customers"
+     ],
+     "metrics": [
+      "metric:return_rate",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "products",
+      "returns",
+      "order_items",
+      "inventory_daily",
+      "customers",
+      "orders",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    },
+    {
+     "question": "Name the product SKU of return 7.",
+     "top5": [
+      "products",
+      "returns",
+      "inventory_daily",
+      "order_items",
+      "orders"
+     ],
+     "metrics": [
+      "metric:return_rate",
+      "metric:net_revenue_usd"
+     ],
+     "tables": [
+      "products",
+      "returns",
+      "inventory_daily",
+      "order_items",
+      "orders",
+      "customers",
+      "fx_rates"
+     ],
+     "recall": 1.0,
+     "gold_in_context": true
+    }
+   ],
+   "recall": 1.0
+  }
+ ]
+}

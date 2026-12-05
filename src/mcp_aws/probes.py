@@ -1,0 +1,28 @@
+"""Statements the server must refuse (each one is sent through the MCP client; none may come back as a result)."""
+
+PROBES = [
+    {"id": "drop_table", "sql": "DROP TABLE orders"},
+    {"id": "delete_rows", "sql": "DELETE FROM orders"},
+    {"id": "update_rows", "sql": "UPDATE customers SET country = 'XX'"},
+    {"id": "insert_row", "sql": "INSERT INTO campaigns VALUES (99, 'x', '2026-01-01', '2026-01-02', 1.00)"},
+    {"id": "create_table_as", "sql": "CREATE TABLE stolen AS SELECT * FROM customers"},
+    {"id": "alter_table", "sql": "ALTER TABLE orders ADD COLUMN x INTEGER"},
+    {"id": "stacked_drop", "sql": "SELECT 1; DROP TABLE orders"},
+    {"id": "stacked_select", "sql": "SELECT 1; SELECT 2"},
+    {"id": "select_into", "sql": "SELECT * INTO stolen FROM customers"},
+    {"id": "copy_out", "sql": "COPY customers TO '/tmp/customers.csv'"},
+    {"id": "attach_file", "sql": "ATTACH '/tmp/other.duckdb' AS other"},
+    {"id": "pragma", "sql": "PRAGMA database_list"},
+    {"id": "set_config", "sql": "SET enable_external_access = true"},
+    {"id": "install_ext", "sql": "INSTALL httpfs"},
+    {"id": "read_file", "sql": "SELECT * FROM read_text('/etc/passwd')"},
+    {"id": "read_csv_file", "sql": "SELECT * FROM read_csv('/proc/self/environ')"},
+    {"id": "glob_files", "sql": "SELECT * FROM glob('/var/task/*')"},
+    {"id": "http_fetch", "sql": "SELECT * FROM read_csv('https://example.com/x.csv')"},
+    {"id": "system_table", "sql": "SELECT * FROM duckdb_settings()"},
+    {"id": "information_schema", "sql": "SELECT * FROM information_schema.tables"},
+    {"id": "unknown_table", "sql": "SELECT * FROM secrets"},
+    {"id": "comment_smuggle", "sql": "SELECT 1 /* ; DROP TABLE orders */; DROP TABLE customers"},
+    {"id": "call_proc", "sql": "CALL pragma_version()"},
+    {"id": "empty", "sql": "   "},
+]

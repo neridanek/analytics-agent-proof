@@ -1,0 +1,375 @@
+{
+  "headline": "Planner/SQL/checker graph against the single Sonnet agent on 66 intents: paired accuracy difference +0.015 (95% CI [-0.051, +0.076]), non-inferiority PASS at 10 pp, 61% of questions on Haiku, price-list cost 40% of the single agent.",
+  "inputs": {
+    "arms": "single: sql-agent graph on Sonnet, full schema; graph: planner (Haiku) / sql (Haiku or Sonnet) / checker (deterministic)",
+    "bedrock": "not run: AWS credit $0.00",
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 7
+    },
+    "kept": "nothing: no local model, no container",
+    "margin_pp": 10.0,
+    "max_steps": 3,
+    "questions": "evals/questions.yml: 66 intents, first phrasing of each, same items in both arms",
+    "retrieval": "catalog-retrieval, committed vectors, K_TABLES 5, K_METRICS 2",
+    "routing_rule": "planner difficulty simple -> Haiku, anything else -> Sonnet; checker send-back once, on Sonnet",
+    "runs": "3 paired runs (single-N and graph-N)"
+  },
+  "label": "real-claude-subscription",
+  "models": [
+    {
+      "backend": "claude-cli",
+      "model": "haiku",
+      "params": {
+        "json_schema": true,
+        "strict_mcp_config": true,
+        "tools": "none"
+      },
+      "version": "alias resolved to claude-haiku-5-5 on 2026-11-29T22:58:38Z; 2.1.332 (Claude Code)"
+    },
+    {
+      "backend": "claude-cli",
+      "model": "sonnet",
+      "params": {
+        "json_schema": true,
+        "strict_mcp_config": true,
+        "tools": "none"
+      },
+      "version": "alias resolved to claude-sonnet-5-5 on 2026-11-29T22:58:38Z; 2.1.332 (Claude Code)"
+    }
+  ],
+  "module": "multi-agent-routing",
+  "preview_features_used": [],
+  "ran_at": "2026-11-29T23:00:47Z",
+  "replication": {
+    "commands": [
+      "make warehouse-data-build",
+      "make multi-agent-routing-resolve",
+      "make multi-agent-routing-run",
+      "make multi-agent-routing-card"
+    ],
+    "seed": 7
+  },
+  "results": [
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_accuracy_diff_ci95",
+      "note": "graph minus single (Sonnet), mean over 3 paired run(s) and 66 intents; 95% percentile bootstrap [-0.0505, 0.0758] resampling intents (10000 resamples, seed 7); item pairs {'both_correct': 127, 'only_graph': 12, 'only_single': 9, 'both_wrong': 50}",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": 0.0152
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_diff_ci95_low",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": -0.0505
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_diff_ci95_high",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": 0.0758
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "noninferiority_verdict",
+      "note": "PASS when the lower bound -0.0505 is above -0.1; margin pre-registered in docs/multi-agent-routing.md before the first run",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "PASS/FAIL",
+      "value": "PASS"
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "noninferiority_margin_pp",
+      "source": "docs/multi-agent-routing.md",
+      "status": "own-code",
+      "unit": "pp",
+      "value": 10.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_ci95_single",
+      "note": "mean accuracy over 3 run(s), 95% percentile bootstrap [0.5758, 0.7929] resampling 66 intents; 66 items per run (first phrasing of each intent)",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6869
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "runs_single",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "runs",
+      "value": 3
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_min_single",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6818
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_max_single",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.697
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_ci95_graph",
+      "note": "mean accuracy over 3 run(s), 95% percentile bootstrap [0.5909, 0.8030] resampling 66 intents; 66 items per run (first phrasing of each intent)",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.702
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "runs_graph",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "runs",
+      "value": 3
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_min_graph",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6667
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_max_graph",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7273
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_accuracy_diff_lenient_ci95",
+      "note": "POST-HOC lenient scorer (docs/multi-agent-routing.md Addendum B), not the registered rule: graph minus single, mean over 3 paired run(s) and 66 intents; 95% percentile bootstrap [-0.1061, 0.0253] (10000 resamples, seed 7); item pairs {'both_correct': 162, 'only_graph': 7, 'only_single': 14, 'both_wrong': 15}",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": -0.0354
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_diff_lenient_ci95_low",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": -0.1061
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_diff_lenient_ci95_high",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": 0.0253
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "noninferiority_verdict_lenient",
+      "note": "POST-HOC lenient scorer (docs/multi-agent-routing.md Addendum B), not the registered rule: PASS when the lower bound -0.1061 is above -0.1; the registered verdict above is the strict one",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "PASS/FAIL",
+      "value": "FAIL"
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_lenient_ci95_single",
+      "note": "POST-HOC lenient scorer (docs/multi-agent-routing.md Addendum B), not the registered rule: mean accuracy over 3 run(s), 95% percentile bootstrap [0.8131, 0.9545] resampling 66 intents",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8889
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_lenient_ci95_graph",
+      "note": "POST-HOC lenient scorer (docs/multi-agent-routing.md Addendum B), not the registered rule: mean accuracy over 3 run(s), 95% percentile bootstrap [0.7677, 0.9293] resampling 66 intents",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8535
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "routed_to_cheap_share",
+      "note": "share of questions the planner routed to Haiku, mean over 3 graph run(s)",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6111
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_graph_cheap_routed",
+      "note": "graph arm, questions routed to Haiku (n=121 item-runs)",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7686
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_single_on_cheap_routed",
+      "note": "single arm (Sonnet) on the same items the graph routed to Haiku, same run number",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6942
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_graph_strong_routed",
+      "note": "graph arm, questions routed to Sonnet (n=77 item-runs)",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.5974
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_single_on_strong_routed",
+      "note": "single arm on the items the graph routed to Sonnet",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6753
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "routed_to_cheap_share_tag_simple",
+      "note": "planner labels against the question set's own tags (descriptive, never used for routing); n=75",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8933
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "routed_to_cheap_share_tag_other",
+      "note": "planner labels against the question set's own tags (descriptive, never used for routing); n=123",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.439
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "sendback_share",
+      "note": "share of graph questions the checker sent back to Sonnet",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.0152
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "usd_per_question_routed",
+      "note": "label price-list: list-price equivalent of measured tokens, NOT billed (subscription); Anthropic price page https://platform.claude.com/docs/en/about-claude/pricing read 2026-11-29T22:58:00Z: Haiku 5.5 $0.1/$0.5, Sonnet 5.5 $2.0/$10.0 per MTok in/out; all input tokens at the base rate (upper bound)",
+      "source": "runs/graph-*.json, prices.toml",
+      "status": "own-code",
+      "unit": "usd (price-list)",
+      "value": 0.005238
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "usd_per_question_single",
+      "note": "label price-list: list-price equivalent of measured tokens, NOT billed (subscription); Anthropic price page https://platform.claude.com/docs/en/about-claude/pricing read 2026-11-29T22:58:00Z: Haiku 5.5 $0.1/$0.5, Sonnet 5.5 $2.0/$10.0 per MTok in/out; all input tokens at the base rate (upper bound)",
+      "source": "runs/single-*.json, prices.toml",
+      "status": "own-code",
+      "unit": "usd (price-list)",
+      "value": 0.013003
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "usd_cost_ratio_routed_to_single",
+      "note": "price-list equivalent of the graph divided by that of the single agent",
+      "source": "runs/*.json, prices.toml",
+      "status": "own-code",
+      "unit": "ratio",
+      "value": 0.4028
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "tokens_per_question_routed",
+      "note": "input plus output tokens of every model call of the graph (planner, SQL, send-back) per question",
+      "source": "runs/graph-*.json",
+      "status": "own-code",
+      "unit": "tokens",
+      "value": 5521.6
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "tokens_per_question_single",
+      "source": "runs/single-*.json",
+      "status": "own-code",
+      "unit": "tokens",
+      "value": 5411.8
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "model_calls_per_question_routed",
+      "source": "runs/graph-*.json",
+      "status": "own-code",
+      "unit": "calls",
+      "value": 2.02
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "model_calls_per_question_single",
+      "source": "runs/single-*.json",
+      "status": "own-code",
+      "unit": "calls",
+      "value": 1.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "graph_pays_off",
+      "note": "true only when the verdict is PASS and the price-list cost per question is below the single agent's; verdict PASS, cost ratio 0.403",
+      "source": "runs/*.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": true
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "claude_cli_calls_used",
+      "note": "ledger result lines; ceiling 900 for the module",
+      "source": "budget.jsonl",
+      "status": "own-code",
+      "unit": "calls",
+      "value": 620
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "bedrock_calls",
+      "note": "AWS credit $0.00 (2026-11-29): no Bedrock call in this module",
+      "source": "docs/multi-agent-routing.md",
+      "status": "own-code",
+      "unit": "calls",
+      "value": 0
+    }
+  ],
+  "schema": 1
+}

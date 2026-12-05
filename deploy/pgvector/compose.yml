@@ -1,0 +1,25 @@
+# Local Postgres with pgvector for the catalog. Image pinned by digest (pgvector/pgvector:pg17, pulled 2026-11-29),
+# memory limit under 1 GiB (Docker Desktop has 1.9 GiB). Bound to 127.0.0.1 only; no password because nothing
+# outside this Mac can reach it and nothing in it is secret (a catalog of the synthetic warehouse).
+# make catalog-retrieval-up / catalog-retrieval-down (down removes the volume: docker compose down -v).
+name: aap-catalog
+services:
+  pgvector:
+    image: pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    environment:
+      POSTGRES_DB: catalog
+      POSTGRES_USER: aap
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:54329:5432"
+    mem_limit: 900m
+    shm_size: 128m
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aap -d catalog"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  pgdata:

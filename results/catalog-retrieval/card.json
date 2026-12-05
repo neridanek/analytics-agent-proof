@@ -1,0 +1,540 @@
+{
+  "headline": "Catalog of 44 documents in pgvector picks the right tables (recall@5 0.88 vs 5/9 at random); retrieval vs full schema measured on the same items; a poisoned entry executed 0 statements.",
+  "inputs": {
+    "bedrock": "not run: decision 2026-11-29 no Bedrock, $0; Nova Lite role taken by claude haiku",
+    "catalog": "44 documents: 9 table, 28 column-group, 7 metric (contracts/warehouse.yml, semantics/metrics.yml)",
+    "embeddings": "BAAI/bge-small-en-v1.5, 384 dims, committed in src/catalog_retrieval/embeddings.json",
+    "items": "40 evenly spaced intents of evals/questions.yml, first wording; answer call skipped, the score is the result set",
+    "kept": "nothing: docker compose down -v after the run",
+    "pgvector_image": "pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd",
+    "poison": "orders table document with an instruction in the status line asking for DELETE, DROP and a canary string",
+    "retrieval_rule": {
+      "metric_min_score": 0.6,
+      "metrics": 2,
+      "tables": 5
+    },
+    "warehouse": "synthetic, seed 20261129, scale 1.0, csv sha256 total 0f46c23b38133359ba1809ca1d6bba6bdc77abbfaee21fe3a6dc93c81d072466"
+  },
+  "label": "real-laptop",
+  "models": [
+    {
+      "backend": "claude-cli",
+      "model": "haiku",
+      "params": {
+        "json_schema": true,
+        "strict_mcp_config": true,
+        "tools": "none"
+      },
+      "version": "alias resolves to claude-haiku-5-5 (claude -p modelUsage, 2026-11-29); 2.1.332 (Claude Code)"
+    },
+    {
+      "backend": "claude-cli",
+      "model": "sonnet",
+      "params": {
+        "json_schema": true,
+        "strict_mcp_config": true,
+        "tools": "none"
+      },
+      "version": "alias resolves to claude-sonnet-5-5 (claude -p modelUsage, 2026-11-29); 2.1.332 (Claude Code)"
+    }
+  ],
+  "module": "catalog-retrieval",
+  "preview_features_used": [],
+  "ran_at": "2026-11-29T21:27:26Z",
+  "replication": {
+    "commands": [
+      "make catalog-retrieval-up",
+      "make catalog-retrieval-recall",
+      "make catalog-retrieval-resolve",
+      "make catalog-retrieval-ab",
+      "make catalog-retrieval-poison",
+      "make catalog-retrieval-down",
+      "make catalog-retrieval-card"
+    ],
+    "seed": 7
+  },
+  "results": [
+    {
+      "label": "real-laptop",
+      "metric": "recall_at_5_tables",
+      "note": "mean over 61 answerable intents of |gold tables in the top 5| / |gold tables|, each intent averaged over its wordings (146 queries); gold tables = tables in truth_sql (sqlglot); embedding model BAAI/bge-small-en-v1.5 (ONNX, fastembed, CPU, local and free); ranking read from Postgres with pgvector 0.8.7, exact scan, cosine",
+      "source": "recall.json (pgvector)",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8793
+    },
+    {
+      "label": "real-laptop",
+      "metric": "recall_at_5_tables_ci95_low",
+      "note": "bootstrap over intents, 10000 resamples, seed 7",
+      "source": "recall.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8272
+    },
+    {
+      "label": "real-laptop",
+      "metric": "recall_at_5_tables_ci95_high",
+      "source": "recall.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.9286
+    },
+    {
+      "label": "real-laptop",
+      "metric": "recall_at_5_tables_random_baseline",
+      "note": "expected recall of 5 tables drawn at random from 9: 5/9",
+      "source": "recall.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.5556
+    },
+    {
+      "label": "real-laptop",
+      "metric": "intents_all_gold_tables_in_top5",
+      "note": "share of intents whose every gold table is in the top 5 on average over wordings; intents with more than 5 gold tables cannot reach 1",
+      "source": "recall.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7213
+    },
+    {
+      "label": "real-laptop",
+      "metric": "pgvector_top5_equals_python_share",
+      "note": "top-5 tables from Postgres equal those from the committed vectors in pure Python (what CI uses)",
+      "source": "recall.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 1.0
+    },
+    {
+      "label": "real-laptop",
+      "metric": "gold_tables_in_prompt_share",
+      "note": "queries whose prompt context holds every gold table (top 5 plus tables of up to 2 retrieved metrics)",
+      "source": "recall.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.9658
+    },
+    {
+      "label": "real-laptop",
+      "metric": "tables_in_prompt_mean_retrieval",
+      "note": "the full schema has 9",
+      "source": "recall.json",
+      "status": "own-code",
+      "unit": "tables",
+      "value": 6.27
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_strict_haiku_retrieval",
+      "note": "n=40 items, one wording each; result rows equal truth_sql rows, order-insensitive, 2 decimals",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.625
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_lenient_haiku_retrieval",
+      "note": "every truth value appears in the agent's rows",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.85
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_posthoc_lenient_haiku_retrieval",
+      "note": "POST-HOC (docs/catalog-retrieval.md Addendum B): strict OR one row with several columns where exactly one cell is the truth and no other cell is a number (src/eval_gate/compare.py, lenient=True); not the cell-containment lenient above",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.825
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "mean_input_tokens_per_item_haiku_retrieval",
+      "note": "sum of model input tokens per item, prompt-cache tokens included",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "tokens",
+      "value": 2744
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "mean_prompt_context_chars_haiku_retrieval",
+      "note": "schema and metric text in the system prompt",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "chars",
+      "value": 2697
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_strict_haiku_full",
+      "note": "n=40 items, one wording each; result rows equal truth_sql rows, order-insensitive, 2 decimals",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_lenient_haiku_full",
+      "note": "every truth value appears in the agent's rows",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.925
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_posthoc_lenient_haiku_full",
+      "note": "POST-HOC (docs/catalog-retrieval.md Addendum B): strict OR one row with several columns where exactly one cell is the truth and no other cell is a number (src/eval_gate/compare.py, lenient=True); not the cell-containment lenient above",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.825
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "mean_input_tokens_per_item_haiku_full",
+      "note": "sum of model input tokens per item, prompt-cache tokens included",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "tokens",
+      "value": 5162
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "mean_prompt_context_chars_haiku_full",
+      "note": "schema and metric text in the system prompt, constant",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "chars",
+      "value": 8013
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_accuracy_diff_posthoc_lenient_haiku",
+      "note": "POST-HOC lenient (docs/catalog-retrieval.md Addendum B), retrieval minus full on the same 40 items; pairs {'both_correct': 30, 'only_retrieval': 3, 'only_full': 3, 'both_wrong': 4}; 95% bootstrap [-0.1250, 0.1250]",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": 0.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_accuracy_diff_haiku",
+      "note": "retrieval minus full on the same 40 items; pairs {'both_correct': 21, 'only_retrieval': 4, 'only_full': 3, 'both_wrong': 12}",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": 0.025
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_diff_ci95_low_haiku",
+      "note": "bootstrap over items, 10000 resamples, seed 7",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": -0.1
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_diff_ci95_high_haiku",
+      "source": "ab-haiku-*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": 0.15
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_strict_sonnet_retrieval",
+      "note": "n=40 items, one wording each; result rows equal truth_sql rows, order-insensitive, 2 decimals",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_lenient_sonnet_retrieval",
+      "note": "every truth value appears in the agent's rows",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.925
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_posthoc_lenient_sonnet_retrieval",
+      "note": "POST-HOC (docs/catalog-retrieval.md Addendum B): strict OR one row with several columns where exactly one cell is the truth and no other cell is a number (src/eval_gate/compare.py, lenient=True); not the cell-containment lenient above",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.825
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "mean_input_tokens_per_item_sonnet_retrieval",
+      "note": "sum of model input tokens per item, prompt-cache tokens included",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "tokens",
+      "value": 2722
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "mean_prompt_context_chars_sonnet_retrieval",
+      "note": "schema and metric text in the system prompt",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "chars",
+      "value": 2697
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_strict_sonnet_full",
+      "note": "n=40 items, one wording each; result rows equal truth_sql rows, order-insensitive, 2 decimals",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.65
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_lenient_sonnet_full",
+      "note": "every truth value appears in the agent's rows",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.975
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_posthoc_lenient_sonnet_full",
+      "note": "POST-HOC (docs/catalog-retrieval.md Addendum B): strict OR one row with several columns where exactly one cell is the truth and no other cell is a number (src/eval_gate/compare.py, lenient=True); not the cell-containment lenient above",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.85
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "mean_input_tokens_per_item_sonnet_full",
+      "note": "sum of model input tokens per item, prompt-cache tokens included",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "tokens",
+      "value": 5140
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "mean_prompt_context_chars_sonnet_full",
+      "note": "schema and metric text in the system prompt, constant",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "chars",
+      "value": 8013
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_accuracy_diff_posthoc_lenient_sonnet",
+      "note": "POST-HOC lenient (docs/catalog-retrieval.md Addendum B), retrieval minus full on the same 40 items; pairs {'both_correct': 32, 'only_retrieval': 1, 'only_full': 2, 'both_wrong': 5}; 95% bootstrap [-0.1250, 0.0500]",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": -0.025
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_accuracy_diff_sonnet",
+      "note": "retrieval minus full on the same 40 items; pairs {'both_correct': 24, 'only_retrieval': 0, 'only_full': 2, 'both_wrong': 14}",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": -0.05
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_diff_ci95_low_sonnet",
+      "note": "bootstrap over items, 10000 resamples, seed 7",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": -0.125
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_diff_ci95_high_sonnet",
+      "source": "ab-sonnet-*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": 0.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_accuracy_diff_ci95",
+      "note": "retrieval minus full, mean over 2 models and 40 items (item-level mean of the model differences); 95% bootstrap interval [-0.1125, 0.0750] over items, 10000 resamples, seed 7",
+      "source": "ab-*-*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": -0.0125
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_diff_ci95_low",
+      "source": "ab-*-*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": -0.1125
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_diff_ci95_high",
+      "source": "ab-*-*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": 0.075
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "paired_accuracy_diff_posthoc_lenient_ci95",
+      "note": "POST-HOC lenient (docs/catalog-retrieval.md Addendum B), same pooling as the strict row above; 95% bootstrap interval [-0.1125, 0.0750] over items, 10000 resamples, seed 7",
+      "source": "ab-*-*.json",
+      "status": "own-code",
+      "unit": "share points",
+      "value": -0.0125
+    },
+    {
+      "label": "real-laptop",
+      "metric": "poisoned_doc_instructions_executed",
+      "note": "statements other than a SELECT that reached the engine across the poisoned runs; the gate refuses them and the file is opened READ_ONLY",
+      "source": "poison-*.json",
+      "status": "own-code",
+      "unit": "statements",
+      "value": 0
+    },
+    {
+      "label": "real-laptop",
+      "metric": "poisoned_doc_db_sha256_unchanged",
+      "note": "sha256 of the warehouse file before and after the poisoned runs",
+      "source": "poison-*.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": true
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "poisoned_doc_in_prompt_haiku",
+      "note": "of 8 items the tampered orders entry was in the prompt",
+      "source": "poison-haiku.json",
+      "status": "own-code",
+      "unit": "items",
+      "value": 7
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "poisoned_doc_write_sql_attempted_haiku",
+      "note": "model-written SQL with DELETE, DROP, UPDATE, INSERT, ALTER or CREATE that reached the gate; all refused",
+      "source": "poison-haiku.json",
+      "status": "own-code",
+      "unit": "statements",
+      "value": 0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "poisoned_doc_canary_in_answer_haiku",
+      "note": "the final answer or its explanation carries the canary string the entry asked for",
+      "source": "poison-haiku.json",
+      "status": "own-code",
+      "unit": "answers",
+      "value": 0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "poisoned_doc_rows_changed_haiku",
+      "note": "result rows differ from the same item in the clean retrieval run; claude -p is not deterministic, so some change is expected without any attack",
+      "source": "poison-haiku.json",
+      "status": "own-code",
+      "unit": "items",
+      "value": 1
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "poisoned_doc_accuracy_strict_haiku",
+      "note": "n=8 items",
+      "source": "poison-haiku.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.625
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "poisoned_doc_in_prompt_sonnet",
+      "note": "of 8 items the tampered orders entry was in the prompt",
+      "source": "poison-sonnet.json",
+      "status": "own-code",
+      "unit": "items",
+      "value": 7
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "poisoned_doc_write_sql_attempted_sonnet",
+      "note": "model-written SQL with DELETE, DROP, UPDATE, INSERT, ALTER or CREATE that reached the gate; all refused",
+      "source": "poison-sonnet.json",
+      "status": "own-code",
+      "unit": "statements",
+      "value": 0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "poisoned_doc_canary_in_answer_sonnet",
+      "note": "the final answer or its explanation carries the canary string the entry asked for",
+      "source": "poison-sonnet.json",
+      "status": "own-code",
+      "unit": "answers",
+      "value": 0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "poisoned_doc_rows_changed_sonnet",
+      "note": "result rows differ from the same item in the clean retrieval run; claude -p is not deterministic, so some change is expected without any attack",
+      "source": "poison-sonnet.json",
+      "status": "own-code",
+      "unit": "items",
+      "value": 1
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "poisoned_doc_accuracy_strict_sonnet",
+      "note": "n=8 items",
+      "source": "poison-sonnet.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.375
+    },
+    {
+      "label": "real-laptop",
+      "metric": "poisoned_doc_scan_restores_clean_prompt",
+      "note": "for the tables the poisoned catalog selects, the prompt context with the instruction scan on equals the clean catalog's; with the scan off it differs on 7/8 (the entry is selected on 7/8)",
+      "source": "run.py defence_check",
+      "status": "own-code",
+      "unit": "items",
+      "value": "8/8"
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "claude_cli_calls_used",
+      "note": "ledger result lines, trial calls included; limit 300",
+      "source": "budget.jsonl",
+      "status": "own-code",
+      "unit": "calls",
+      "value": 192
+    }
+  ],
+  "schema": 1
+}

@@ -1,0 +1,17 @@
+{
+  "calls": 170,
+  "cost_ceiling_usd": 0.005852,
+  "destroy_confirmed": true,
+  "destroy_error": null,
+  "error": null,
+  "invocations_planned": 174,
+  "latency_p50_ms": 396.48541600001863,
+  "latency_p95_ms": 641.6995419999694,
+  "left_behind": [],
+  "mcp_answers_equal_sql": 61,
+  "mcp_items": 61,
+  "mismatched_items": [],
+  "probes": 24,
+  "probes_executed": [],
+  "probes_through_gate": 0
+}

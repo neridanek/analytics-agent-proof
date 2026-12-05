@@ -1,0 +1,71 @@
+# Metric definitions. A question that names a metric must use exactly this `expression` over this `from` / `where`
+# in its truth_sql (tests/test_warehouse_data.py checks it). Orders with status 'cancelled' never count.
+# Money: order_items.unit_price and returns.refund_amount are in the order currency; they become USD with the
+# fx_rates row of the order date (orders.currency, CAST(order_ts AS DATE)). A returned line is refunded at the
+# same rate. One returns row per order line at most, so the LEFT JOIN never fans out.
+version: 1
+lines_from: &lines >-
+  order_items oi
+  JOIN orders o ON o.order_id = oi.order_id
+  JOIN customers c ON c.customer_id = o.customer_id
+  JOIN products p ON p.product_id = oi.product_id
+  JOIN fx_rates fx ON fx.currency = o.currency AND fx.rate_date = CAST(o.order_ts AS DATE)
+  LEFT JOIN returns r ON r.order_id = oi.order_id AND r.line_no = oi.line_no
+lines_where: &where "o.status <> 'cancelled'"
+metrics:
+  net_revenue_usd:
+    description: Gross (quantity x unit price) minus line discounts minus refunds, in USD at the order-date rate.
+    expression: "SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate)"
+    grain: order line, summed over any slice (day, month, region, category, channel)
+    unit: USD
+    tables: [order_items, orders, customers, products, fx_rates, returns]
+    from: *lines
+    where: *where
+  gross_margin_usd:
+    description: Net revenue minus cost of goods of the units kept (sold minus returned), cost from products.unit_cost.
+    expression: "SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate - (oi.quantity - COALESCE(r.quantity, 0)) * p.unit_cost)"
+    grain: order line, summed over any slice
+    unit: USD
+    tables: [order_items, orders, customers, products, fx_rates, returns]
+    from: *lines
+    where: *where
+  gross_margin_pct:
+    description: Gross margin divided by net revenue, as a fraction (0.4 = 40%).
+    expression: "SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate - (oi.quantity - COALESCE(r.quantity, 0)) * p.unit_cost) / SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate)"
+    grain: any slice of order lines
+    unit: fraction
+    tables: [order_items, orders, customers, products, fx_rates, returns]
+    from: *lines
+    where: *where
+  aov_usd:
+    description: Average order value, net revenue divided by the number of orders in the slice.
+    expression: "SUM((oi.quantity * oi.unit_price * (1 - oi.discount) - COALESCE(r.refund_amount, 0)) * fx.usd_rate) / COUNT(DISTINCT o.order_id)"
+    grain: any slice of orders
+    unit: USD
+    tables: [order_items, orders, customers, products, fx_rates, returns]
+    from: *lines
+    where: *where
+  return_rate:
+    description: Units returned divided by units sold, as a fraction.
+    expression: "SUM(COALESCE(r.quantity, 0)) * 1.0 / SUM(oi.quantity)"
+    grain: any slice of order lines
+    unit: fraction
+    tables: [order_items, orders, customers, products, returns]
+    from: *lines
+    where: *where
+  active_customers:
+    description: Distinct customers with at least one order in the slice.
+    expression: "COUNT(DISTINCT o.customer_id)"
+    grain: any slice of orders (usually a period)
+    unit: customers
+    tables: [orders, order_items, customers]
+    from: *lines
+    where: *where
+  target_attainment:
+    description: Net revenue of a region in a month divided by targets_monthly.revenue_target_usd of that region and month.
+    expression: "rev.net_usd / t.revenue_target_usd"
+    grain: region x month (customers.region of the buyer; month of order_ts)
+    unit: fraction
+    tables: [order_items, orders, customers, products, fx_rates, returns, targets_monthly]
+    from: "(SELECT c.region, date_trunc('month', o.order_ts) AS month, net_revenue_usd AS net_usd FROM lines GROUP BY 1, 2) rev JOIN targets_monthly t ON t.region = rev.region AND t.month = CAST(rev.month AS DATE)"
+    where: "net revenue part follows net_revenue_usd"

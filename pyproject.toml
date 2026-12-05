@@ -1,0 +1,20 @@
+[project]
+name = "analytics-agent-proof"
+version = "0.1.0"
+description = "An LLM agent over a company data warehouse, with the harness around it: a question set with SQL truth, repeated runs with confidence intervals, a CI quality gate, cost and latency per question, agent permissions and attack tests."
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []  # pinned in requirements.txt
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # long strings stay whole

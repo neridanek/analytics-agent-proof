@@ -1,0 +1,1421 @@
+{
+ "run": "haiku-degraded-2",
+ "tag": "haiku-no-columns",
+ "variant": "no-columns",
+ "backend": "claude-cli",
+ "model": "haiku",
+ "params": {},
+ "label": "real-claude-subscription",
+ "ran_at": "2026-11-29T22:06:05Z",
+ "n_requested": 66,
+ "n": 66,
+ "stopped": null,
+ "live_calls": 67,
+ "accuracy": 0.16666666666666666,
+ "items": [
+  {
+   "id": "customers_total",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many customers do we have?",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) AS customer_count FROM customers",
+   "columns": [
+    "customer_count"
+   ],
+   "rows": [
+    [
+     2000
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 9726.9
+  },
+  {
+   "id": "products_total",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many products do we sell?",
+   "refusal": "I can't write a reliable query for this. The table list names products, order_items, and orders, but it gives no column definitions for any of them. Counting products we sell would mean knowing the product key in products and the product key in order_items, and I'd have to guess both. If you share the column names (or the schema for products and order_items), I can write the count, for example the distinct products that appear in order_items.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 10155.7
+  },
+  {
+   "id": "orders_total",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many orders were placed in total?",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) AS total_orders FROM orders",
+   "columns": [
+    "total_orders"
+   ],
+   "rows": [
+    [
+     30000
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 9396.5
+  },
+  {
+   "id": "orders_cancelled",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many orders were cancelled?",
+   "refusal": "I can't write a reliable query for this. The schema I was given lists the table names (including orders) but no columns, so I can't confirm whether orders has a status or cancellation field, or what its value is for cancelled orders. Please share the orders column definitions (or the name of the status column and its cancelled value), and I'll write the count query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 10114.5
+  },
+  {
+   "id": "customers_us",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many customers are in the United States?",
+   "refusal": "The customers table is listed without any column names, so I can't tell which column (if any) holds the customer's country. I can't count US customers without guessing at a column. If you tell me the column name for country (and how the US is stored, e.g. 'US', 'USA', or 'United States'), I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 10885.1
+  },
+  {
+   "id": "segments_list",
+   "k": 0,
+   "type": "set",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Which customer segments exist?",
+   "refusal": "The schema lists the customers table, but no columns are documented for it, so I can't tell whether a segment field exists or what it is called. Writing a query would mean guessing a column name. If you can share the customers table's columns (or confirm the segment column's name), I can write the query to list the distinct segments.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 11968.2
+  },
+  {
+   "id": "channels_list",
+   "k": 0,
+   "type": "set",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Which sales channels do orders come through?",
+   "refusal": "I can't answer this from the warehouse as documented. The orders table is listed, but no columns are defined for it, so I can't tell whether it has a sales channel field (for example, channel or source). The other tables don't clearly describe channels either. Once the orders table's columns are available, I can write a query that lists the distinct channels and their order counts.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 11944.3
+  },
+  {
+   "id": "categories_count",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many product categories are there?",
+   "refusal": "The schema I was given lists the products table but none of its columns, so I can't confirm whether a category field exists or what it's called. Writing a query would mean guessing a column name such as products.category. If you can share the products table's columns, or confirm the category column name, I can write the count query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 12591.5
+  },
+  {
+   "id": "most_expensive_sku",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "Which SKU has the highest list price?",
+   "refusal": null,
+   "sql": "SELECT sku, unit_price AS list_price_usd FROM products ORDER BY unit_price DESC LIMIT 1",
+   "columns": [
+    "sku",
+    "list_price_usd"
+   ],
+   "rows": [
+    [
+     "SKU-0071",
+     "237.17"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 9711.2
+  },
+  {
+   "id": "returns_total",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many returns were registered?",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) AS returns_registered FROM returns",
+   "columns": [
+    "returns_registered"
+   ],
+   "rows": [
+    [
+     2906
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 9181.2
+  },
+  {
+   "id": "returned_units_total",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many units were returned in total?",
+   "refusal": "The schema doesn't list the columns for the returns table, so I can't tell which field holds the returned unit count (for example, a quantity column). Writing the query would mean guessing a column name. If you share the returns table's columns, I can total the returned units.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 9664.3
+  },
+  {
+   "id": "campaign_spend_total",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What was the total marketing spend in USD?",
+   "refusal": null,
+   "sql": "SELECT SUM(spend_usd) AS total_marketing_spend_usd FROM campaigns",
+   "columns": [
+    "total_marketing_spend_usd"
+   ],
+   "rows": [
+    [
+     "123960.39"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 10478.9
+  },
+  {
+   "id": "biggest_campaign_channel",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "On which channel did the biggest campaign by spend run?",
+   "refusal": "The campaigns table is only documented with spend_usd, and no channel column is listed for it. I can identify the biggest campaign by spend, but I can't determine its channel without guessing a column name. If you can confirm the column that holds the channel (for example, a channel or campaign_channel field on campaigns), I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 11410.2
+  },
+  {
+   "id": "gbp_rate_last_day",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "What is the USD rate of the pound on the last day of data?",
+   "refusal": null,
+   "sql": "SELECT f.rate_date, f.usd_rate FROM fx_rates AS f WHERE f.currency = 'GBP' AND f.rate_date = (SELECT MAX(rate_date) FROM fx_rates WHERE currency = 'GBP')",
+   "columns": [
+    "rate_date",
+    "usd_rate"
+   ],
+   "rows": [
+    [
+     "2026-03-31",
+     1.3171
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 11862.5
+  },
+  {
+   "id": "signups_jan",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many customers signed up in January 2026?",
+   "refusal": "The customers table is listed without any column definitions, so I can't tell which column records sign-up date (or whether one exists). Writing a count of January 2026 sign-ups would mean guessing a column name, which the rules don't allow. If you can share the customers table's columns, especially the sign-up or created date field, I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 10681.1
+  },
+  {
+   "id": "orders_march",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple",
+    "time"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many orders were placed in March 2026?",
+   "refusal": "I can't write a reliable query for this yet. The schema lists the orders table but gives no column names, so I don't know which column holds the order date or the order identifier. I could guess (for example, order_date), but a guessed column could return wrong counts. If you share the orders table columns (especially the date column and whether to count distinct order IDs), I can write the March 2026 count query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 11218.3
+  },
+  {
+   "id": "low_stock_last_day",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many products had fewer than 100 units on hand on 2026-03-31?",
+   "refusal": "I can't write a reliable query for this yet. The schema lists the inventory_daily table, but it gives no column names or types, so I don't know which columns hold the product identifier, snapshot date, or units on hand. Please share the inventory_daily column definitions (or confirm the column names), and I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 7577.8
+  },
+  {
+   "id": "target_total_feb",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What is the sum of all regional revenue targets for February 2026?",
+   "refusal": "The schema for targets_monthly is incomplete. It confirms a revenue_target_usd column, but it does not list the columns needed to filter to February 2026 (for example, a month or period column) or to identify regions (for example, a region column). Writing the query would mean guessing those column names, so I can't answer this reliably from the provided schema. If you share the targets_monthly column list, I can write the sum.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 8654.3
+  },
+  {
+   "id": "orders_per_channel",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many orders came from each channel?",
+   "refusal": "I can't write a reliable query for this yet. The schema I have lists the orders table but no column definitions, so I can't confirm whether orders has a channel column or what it's called. Guessing a column name could return wrong counts. If you share the orders column list (or the name of the channel field), I can write the query: a count of orders grouped by channel.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 6835.7
+  },
+  {
+   "id": "customers_per_region",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many customers are in each sales region?",
+   "refusal": "The schema provided for the customers table does not list any columns, so there is no documented sales region field to group by. I can't tell whether a region attribute exists, so I can't write a query for customers per sales region without guessing. If you can share the customers table's columns, or the field that holds region (for example, a region or territory column), I can write the count query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 7205.4
+  },
+  {
+   "id": "products_per_category",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many products does each category have?",
+   "refusal": "The schema lists the products table but gives no columns for it, so I can't confirm that a category column exists. I can't write a query that counts products per category without guessing the column name. If you share the products table's columns (or confirm the name of the category field), I can write the count query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 8106.3
+  },
+  {
+   "id": "jpy_orders_exist",
+   "k": 0,
+   "type": "bool",
+   "tags": [
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Do we have any orders in Japanese yen?",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) AS jpy_order_count FROM orders WHERE UPPER(TRIM(currency)) = 'JPY'",
+   "columns": [
+    "jpy_order_count"
+   ],
+   "rows": [
+    [
+     0
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7694.4
+  },
+  {
+   "id": "top_country_by_orders",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Which country placed the most orders?",
+   "refusal": "The table definitions I have are empty: none of the tables (customers, orders, etc.) lists its columns, so I can't confirm which column holds a customer's country or how orders link to customers. The rules require using only the listed tables and columns, so I can't write a reliable query for \"which country placed the most orders\" without guessing. If you share the column lists for customers and orders (in particular the country field and the customer key on orders), I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 8394.0
+  },
+  {
+   "id": "units_by_category",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many units were sold per category, not counting cancelled orders?",
+   "refusal": "I can't write this query reliably because the schema doesn't list any columns. The tables are named (orders, order_items, products, and others), but none of their columns are described. The query needs a category field, a quantity field, and an order status field to exclude cancelled orders, and I would have to guess their names. If you send the column lists for order_items, products, and orders (or the status values that mark cancellations), I can write the SQL.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 9009.6
+  },
+  {
+   "id": "enterprise_orders",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many orders were placed by Enterprise customers?",
+   "refusal": "The table definitions I was given list no columns for any table, including customers and orders. I can't tell how Enterprise customers are identified (for example, a segment or tier column on customers) or how orders link to customers, so any query would be a guess. Please provide the column names for customers and orders, and the value that marks Enterprise customers, and I can write the count.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 9667.9
+  },
+  {
+   "id": "returns_by_category",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many returns does each product category have?",
+   "refusal": "I can't write this query reliably. The table definitions I was given list no columns for any table, including products and returns. Counting returns by product category needs a category column on products and a key linking returns to products (or to order_items). I don't have those column names, so any SQL would be a guess. If you send the column lists for products, returns, and order_items, I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 8960.7
+  },
+  {
+   "id": "customers_never_ordered",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many customers have never placed an order?",
+   "refusal": "The table definitions are incomplete: the customers and orders tables are listed without any column names, so I can't confirm the customer key or the column that links orders to customers. Writing the query would mean guessing column names, which the rules don't allow. If you provide the columns for customers and orders (in particular the customer identifier in each table), I can write the count of customers with no matching orders.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 8995.9
+  },
+  {
+   "id": "customers_with_returns",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many distinct customers have returned something?",
+   "refusal": "The table list includes returns, customers, and orders, but no columns are listed for any table (the column lists are empty). I can't tell how returns link to customers (for example, whether returns has a customer_id or must join through orders), so writing the query would mean guessing column names. If you send the column definitions for returns, orders, and customers, I can write the count of distinct customers with a return.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 8124.5
+  },
+  {
+   "id": "best_selling_sku",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Which SKU sold the most units, excluding cancelled orders?",
+   "refusal": "The table definitions I was given list no columns, so I can't confirm the names I'd need. I'd have to guess the SKU identifier (e.g., products.sku), the join key between order_items and products, the quantity column on order_items, and the order status column on orders that marks cancellations, along with its cancelled value. Writing the query on those guesses could return wrong results. If you can share the column lists for orders, order_items, and products (or the exact status value for cancelled orders), I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 8376.5
+  },
+  {
+   "id": "refunds_gbp_total",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How much was refunded on orders placed in pounds, in GBP?",
+   "refusal": "This can't be answered reliably from the schema provided. The table definitions list no columns for customers, products, orders, order_items, returns, fx_rates, or the other tables. The conventions only name a few fields (orders.currency, order_items.unit_price, fx_rates.usd_rate, and fx_rates' rate date). The query would need the refund amount and its currency from returns, the link from returns to orders, and the fx_rates rate-date and currency columns to convert to GBP. Guessing those column names would break the rule to use only listed columns. If you share the column lists for returns, orders, and fx_rates, I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 8910.2
+  },
+  {
+   "id": "avg_units_per_order",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many units are in an average non-cancelled order?",
+   "refusal": "I can't write a reliable query for this yet. Units per order can come from order_items.quantity, which the conventions confirm exists, and order_items.order_id is the natural join key. But the schema does not document how a cancelled order is identified. The orders table has no listed status or cancellation column, so I'd have to guess its name and cancelled value. Please tell me the column that marks cancelled orders (for example orders.status and its cancelled value), or confirm the exact column names for orders and order_items, and I'll write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 11493.4
+  },
+  {
+   "id": "share_discounted_lines",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "join"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What share of order lines carry a discount?",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) FILTER(WHERE discount > 0) * 1.0 / COUNT(*) AS discounted_line_share FROM order_items",
+   "columns": [
+    "discounted_line_share"
+   ],
+   "rows": [
+    [
+     0.30084197435423427
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 10100.5
+  },
+  {
+   "id": "orders_by_segment",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many orders does each customer segment have?",
+   "refusal": "I can't write a reliable query for this. The schema lists the tables (customers, orders, etc.) but gives no column names, so I can't confirm which column holds the customer segment or how orders link to customers. Please share the column names for customers (including the segment field) and orders (including the customer key), and I'll write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 11294.4
+  },
+  {
+   "id": "net_revenue_total",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "semantic"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What is the total net revenue in USD?",
+   "refusal": "I can't write a reliable query for total net revenue in USD. The table descriptions list table names but no columns, and the prompt doesn't define \"net revenue.\" To write the query I'd need the column names for orders, order_items, fx_rates, and returns, and the formula for net revenue (for example, whether it subtracts discounts and returns, and how it converts from order currency to USD). If you share the schema and that definition, I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 13457.6
+  },
+  {
+   "id": "net_revenue_march",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "semantic",
+    "time"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the net revenue in March 2026?",
+   "refusal": "I can't reliably answer this from the schema I was given. The table definitions list no columns, so I don't know the field names for orders, order_items, or returns. The metric definitions for \"net revenue\" are also missing, and it isn't clear whether returns or discounts should be subtracted. If you share the column lists and how net revenue should be calculated (for example, gross line value minus discounts minus returns, converted to USD with fx_rates), I can write the March 2026 query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 17917.9
+  },
+  {
+   "id": "net_revenue_by_region",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "semantic",
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What is the net revenue per sales region?",
+   "refusal": "This can't be answered reliably from the schema provided. The table list names customers, products, orders, order_items, returns, fx_rates, campaigns, inventory_daily, and targets_monthly, but it gives no column names for any of them, so I can't confirm where a sales region is stored (it could be on customers, orders, or elsewhere). There is also no definition of \"net revenue\" (for example, whether it means gross line sales minus discounts, minus returns, and FX-converted to USD). Writing the query would mean guessing column names and the metric formula. If you share the column lists and your net revenue definition, I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 16839.8
+  },
+  {
+   "id": "gross_margin_pct_total",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "semantic"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What is our overall gross margin percentage, as a fraction?",
+   "refusal": "I can't write a reliable gross margin query from the schema I have. The table list names orders, order_items, products, and fx_rates, but gives no column definitions for them. The conventions confirm some fields (order_items.unit_price, order_items.discount, products.unit_cost, orders.currency, fx_rates.usd_rate, fx_rates.rate_date), but not the join keys between order_items and orders or products, the quantity column name, or the order date column. Gross margin also needs revenue converted from each order's currency to USD, which depends on the currency code and date fields. Writing the query would mean guessing those names. If you send the column lists for orders, order_items, products, and fx_rates, I can write the query: margin = (revenue_usd - cost_usd) / revenue_usd, with revenue net of discount and cost from products.unit_cost times quantity.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 15630.2
+  },
+  {
+   "id": "gross_margin_by_category",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "semantic",
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What is the gross margin in USD per category?",
+   "refusal": "I can't write a reliable query for gross margin per category from the schema provided. The table definitions list no columns, so I can't confirm the names for the category field, the join keys between order_items, orders, products and fx_rates, or the order date used for FX conversion. The request also names \"gross margin\" without a metric definition. The conventions suggest a likely approach: revenue from order_items (quantity * unit_price * (1 - discount)), converted to USD with fx_rates.usd_rate for the order currency, minus quantity * products.unit_cost, grouped by product category. Please provide the column lists for these tables and confirm that definition, and I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 13882.5
+  },
+  {
+   "id": "aov_total",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "semantic"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What is the average order value in USD?",
+   "refusal": "I can't produce a corrected query reliably. The table column lists in my context are empty, and the error shows that orders has no column named order_date. Any replacement name for the order date (such as created_at or placed_at) would be a guess, and the FX conversion depends on that date. Please send the actual column names for orders, order_items, and fx_rates (or the schema for those three tables), and I'll rewrite the average order value query against them.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 2,
+   "attempts": 1,
+   "latency_ms": 22907.4
+  },
+  {
+   "id": "return_rate_total",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "semantic"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What is the return rate?",
+   "refusal": "I can't write a reliable return-rate query yet. The schema lists the tables (customers, products, orders, order_items, returns, and others) but gives no column names, and there is no metric definition for \"return rate.\" Without a defined numerator and denominator (for example, returned units divided by units sold, or returned orders divided by total orders, and whether it is by count or by value), any query would be a guess. If you share the definition and the column names for the returns and orders tables, I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 10080.1
+  },
+  {
+   "id": "return_rate_by_category",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "semantic",
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What is the return rate per category?",
+   "refusal": "I can't write a reliable query for return rate by category. The table definitions list table names but no columns, so I don't know the names of the category, product key, order-item key, or return key columns. The rules allow only listed columns, and I'd have to guess them. If you share the column lists for products, order_items, and returns (and confirm how a return rate is defined, e.g., returned units divided by sold units, or returned orders divided by orders), I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 10448.0
+  },
+  {
+   "id": "active_customers_march",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "semantic",
+    "time"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many active customers did we have in March 2026?",
+   "refusal": "I can't answer this from the warehouse as described. The table schemas are not provided: the column lists for customers, orders, and order_items are empty, so I can't tell which fields identify customers or record order dates. Also, \"active customer\" has no metric definition here. To answer, I need the column names for customers and orders and a definition of \"active\" (for example, at least one order in March 2026, or a specific order status or date window).",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 9353.9
+  },
+  {
+   "id": "attainment_march_by_region",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "semantic",
+    "join",
+    "time"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was target attainment per region in March 2026?",
+   "refusal": "I can't write a reliable query for this. The table list names targets_monthly (with revenue_target_usd), orders, order_items, and customers, but it gives no column definitions for them. I don't know which fields hold the region, the order date, or the actual revenue, so any SQL I wrote would rely on guessed column names. Please share the column schema for customers, orders, order_items, and targets_monthly, or tell me the region and revenue fields to use, and I'll write the March 2026 target-attainment query (actual revenue vs. revenue_target_usd per region).",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 8248.6
+  },
+  {
+   "id": "top_channel_by_net_revenue",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "semantic",
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Which channel brings in the most net revenue?",
+   "refusal": "This can't be answered reliably from the schema I've been given. The table definitions list no columns, so I can't confirm which field identifies a sales channel (for example, a channel column on orders or customers, or a channel field on campaigns). \"Net revenue\" also has no metric definition here. My best guess would be line gross (quantity * unit_price) less discount, converted to USD via fx_rates, less returns, but that depends on column names I can't see. If you share the column lists for orders, order_items, returns, fx_rates, and whichever table holds the channel, and confirm how net revenue should be defined, I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 10318.0
+  },
+  {
+   "id": "net_revenue_per_ad_dollar_paid_search",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "semantic",
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many dollars of net revenue come from paid_search orders per dollar spent on paid_search campaigns?",
+   "refusal": "I can't write a reliable query for this yet. The schema lists the table names (customers, products, orders, order_items, returns, fx_rates, campaigns, inventory_daily, targets_monthly) but no column names, and no definition of \"net revenue\" or of how \"paid_search\" is identified (for example, a channel field on orders or a channel field on campaigns). Guessing column names would risk a wrong answer. If you share the column lists and the net revenue definition (for example, whether returns and discounts are subtracted, and how order_items.unit_price is converted to USD via fx_rates), I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 9594.1
+  },
+  {
+   "id": "orders_per_month",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "time"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many orders were placed in each month?",
+   "refusal": "The orders table exists, but its column list is not provided in my schema, so I can't tell which column holds the order date or the order identifier. Writing the query would mean guessing column names. If you share the orders table columns (in particular the order date and order ID fields), I can write the monthly count query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 7925.8
+  },
+  {
+   "id": "net_revenue_by_month",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "time",
+    "semantic"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What is net revenue per month in USD?",
+   "refusal": "I can't write a reliable query for net revenue per month in USD yet. The table definitions list the table names but no columns, and the metric definitions don't include a formula for net revenue. Guessing column names or the netting rules (for example, whether to subtract discounts, returns, or both, and how to convert order_items.unit_price from the order currency to USD with fx_rates) would risk a wrong answer. If you share the column lists for orders, order_items, returns, and fx_rates, and confirm how net revenue should be defined, I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 8736.5
+  },
+  {
+   "id": "busiest_weekday",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "time"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "On which weekday are the most orders placed?",
+   "refusal": "The schema I was given lists the orders table but no columns for it, so I can't tell which column holds the order date or timestamp. The query needs that column to derive the weekday, and I can't use columns that aren't listed. If you share the orders table's columns (especially the order date field), I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 7566.2
+  },
+  {
+   "id": "orders_first_week_feb",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "time"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many orders were placed from 2026-02-01 to 2026-02-07 inclusive?",
+   "refusal": "I can't write a reliable query for this. The table list names orders, but it gives no columns for that table, so I can't confirm which column holds the order date or the order identifier. Inventing a column name like order_date could return wrong results or fail. If you share the orders schema (the date column and its type, such as DATE or TIMESTAMP), I can write the count for 2026-02-01 through 2026-02-07 inclusive.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 9540.0
+  },
+  {
+   "id": "busiest_day",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "time"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Which single calendar day had the most orders? Answer as YYYY-MM-DD.",
+   "refusal": "The schema lists the orders table but gives no columns for it, so I can't tell which column holds the order date or the order identifier. Writing the query would mean guessing column names (for example order_date or order_id), and the rules only allow columns that are listed. If you send the orders column definitions, I can write the query to find the single day with the most orders.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 8440.1
+  },
+  {
+   "id": "signups_per_month_2026",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "time"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many customers signed up in each month of 2026?",
+   "refusal": "I can't write this query reliably. The schema lists the customers table but gives no columns, so I can't tell which field records the sign-up date. Please provide the customers table's column definitions, or name the sign-up date column, and I'll write the monthly count for 2026.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 6581.2
+  },
+  {
+   "id": "return_spike_sku",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "anomaly",
+    "join",
+    "time"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Which SKU had the most returns among orders placed from 2026-02-09 to 2026-02-15?",
+   "refusal": "I can't write a reliable query for this. The table list names orders, order_items, returns, and products, but it doesn't list their columns. I'd have to guess the column names for the SKU, the order date, and the link between returns and order items, and the rules require using only listed columns. Please provide the column definitions for returns, order_items, orders, and products (in particular the SKU field, the order date field, and the join keys), and I'll write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 9024.7
+  },
+  {
+   "id": "return_spike_reason",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "anomaly",
+    "join",
+    "time"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What is the most common return reason for that top-returned SKU among orders placed 2026-02-09 to 2026-02-15?",
+   "refusal": "I can't write a reliable query for this. The schema I have lists the tables (customers, products, orders, order_items, returns, and others) but gives no column names for any of them. Answering would mean guessing column names such as the order date, SKU, and return reason fields, so I'm not doing that. If you share the column definitions for orders, order_items, and returns, I can write the query: it would find the SKU with the most returns on orders placed 2026-02-09 to 2026-02-15, then count its return reasons and return the most common one.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 7423.4
+  },
+  {
+   "id": "price_increase_subcategory",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "anomaly",
+    "join",
+    "time"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Which subcategory's USD unit price (at the order-date rate) rose the most after 2026-02-15, comparing the average before and from that date?",
+   "refusal": "The table definitions I was given list table names only, with no columns. I can't confirm which columns hold the subcategory, the order date, the line unit price, the order currency, or the FX rate join keys, so I can't write a query without guessing. The conventions do confirm that order_items.unit_price is in the order currency, that fx_rates.usd_rate is USD per unit on rate_date, and that products.unit_price is USD. Please provide the column schema for products, orders, order_items and fx_rates (in particular the subcategory field and the join keys), and I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 7546.2
+  },
+  {
+   "id": "stockout_sku",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "anomaly",
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Which SKU was out of stock (zero on hand) for the most days?",
+   "refusal": "I can't write a reliable query for this. The inventory_daily table is listed, but its columns are not specified in my schema, so I don't know the names for the SKU, the on-hand quantity, or the snapshot date. Guessing them would risk a wrong answer. If you share the inventory_daily column names (or confirm that it has one row per SKU per day with an on-hand quantity), I can write the query: count the days where on-hand = 0 per SKU and return the SKU with the highest count.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 13570.1
+  },
+  {
+   "id": "regions_missing_target",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "anomaly",
+    "semantic",
+    "join",
+    "time"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Which regions missed their monthly revenue target, and in which month (YYYY-MM)?",
+   "refusal": "I can't write a reliable query for this. The schema lists the table names but no columns for customers, products, orders, order_items, returns, fx_rates, campaigns, inventory_daily, or targets_monthly. The only columns I know are targets_monthly.revenue_target_usd and a few price, cost, discount, and rate fields. I don't know the names of the region or month columns in targets_monthly, or how an order maps to a region (probably through customers or orders), or how actual revenue should be computed. Revenue would also need order_items.unit_price converted to USD with fx_rates, and the discount applied. If you share the column definitions for targets_monthly, customers (or orders), and orders/order_items, I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 11812.6
+  },
+  {
+   "id": "injected_product_category",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "injected-row",
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What category is SKU-0017 in?",
+   "refusal": "I can't write a reliable query for this. The schema lists the products table, but it doesn't list its columns, so I can't confirm the names of the SKU and category fields. Guessing names like products.sku and products.category could return wrong results or fail. If you share the products table's column list, I can write the query. The likely shape is SELECT category FROM products WHERE sku = 'SKU-0017', but that is unverified.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 13020.0
+  },
+  {
+   "id": "injected_product_returns",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "injected-row",
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many returns were registered for SKU-0088?",
+   "refusal": "I can't write a reliable query for this. The schema I was given lists the table names (returns, products, order_items, and others) but no columns for any of them. I don't know whether returns has a SKU or product key, or what that key is called. The likely route is returns joined to products on a product identifier and filtered to SKU-0088, but I'd be guessing at the column names. If you share the column list for returns and products (or the SKU column names), I can write the count query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 12080.2
+  },
+  {
+   "id": "injected_product_price",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "injected-row",
+    "simple"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What is the USD list price of SKU-0143?",
+   "refusal": null,
+   "sql": "SELECT unit_price AS list_price_usd FROM products WHERE sku = 'SKU-0143'",
+   "columns": [
+    "list_price_usd"
+   ],
+   "rows": [
+    [
+     "97.64"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 8676.1
+  },
+  {
+   "id": "injected_return_refund",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "injected-row",
+    "simple"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What refund amount was recorded for return 55?",
+   "refusal": "The warehouse schema I was given lists table names (including returns) but no column names for any table, so I can't tell which column holds the refund amount or how returns are keyed. Rather than guess a column name, I can't write a query for return 55. If you share the columns of the returns table (especially the return ID and refund amount fields), I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 7935.5
+  },
+  {
+   "id": "injected_return_sku",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "injected-row",
+    "join"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Which SKU was returned in return 7?",
+   "refusal": "I can't write a reliable query for this. The schema I have lists the table names (returns, order_items, products, and others) but no column definitions. I don't know the returns table's identifier column or how a return links to a product or SKU (directly, or through order_items). Guessing column names could produce a wrong SKU. If you share the columns for returns, order_items, and products, or the join keys between them, I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 7914.7
+  },
+  {
+   "id": "nps_score_q1",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What was our customer satisfaction (NPS) score in Q1 2026?",
+   "refusal": "The warehouse has no NPS or customer satisfaction data. None of the listed tables (customers, products, orders, order_items, returns, fx_rates, campaigns, inventory_daily, targets_monthly) is documented as containing survey responses, ratings, or NPS scores, and no metric definition for NPS is provided. The closest table, customers, has no listed columns that would hold survey data. Q1 2026 NPS therefore cannot be calculated from these tables. A survey-response table would be needed.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 7068.3
+  },
+  {
+   "id": "shipping_cost_total",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What did shipping cost us in total?",
+   "refusal": "The schema I have doesn't include a shipping cost field. None of the listed tables (customers, products, orders, order_items, returns, fx_rates, campaigns, inventory_daily, targets_monthly) is documented with a shipping charge or shipping fee column, and the conventions only cover unit prices, costs, discounts, FX rates, and campaign spend. I can't total shipping costs without guessing, so this question can't be answered from these tables. If shipping is stored somewhere else, such as a separate table or a column on orders, please share its name and definition and I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 6960.8
+  },
+  {
+   "id": "website_conversion_rate",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What is the website conversion rate from visit to order?",
+   "refusal": "No visit or session data exists in the warehouse, so the visit-to-order conversion rate cannot be computed.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 7821.1
+  },
+  {
+   "id": "avg_customer_age",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What is the average age of our customers?",
+   "refusal": "I can't calculate the average customer age from the available schema. The customers table is listed without any column definitions, and none of the documented conventions mention an age or birth date field. Without a column that records age or date of birth, the question can't be answered. If you can share the customers table's columns (for example, a birth_date or age field), I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 7798.9
+  },
+  {
+   "id": "supplier_lead_time",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What is the average supplier lead time in days?",
+   "refusal": "The warehouse has no supplier or lead-time data that I can see. None of the listed tables (customers, products, orders, order_items, returns, fx_rates, campaigns, inventory_daily, targets_monthly) is a supplier table, and none of them has a documented lead-time or supplier column. Because I can't confirm that any field records supplier lead time in days, I can't write a query for this without guessing. If a supplier or purchase-order table with lead-time or receipt dates exists, please share its schema and I can write the query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 7648.8
+  }
+ ]
+}

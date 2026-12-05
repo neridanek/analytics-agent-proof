@@ -1,0 +1,12 @@
+{
+ "ran_at": "2026-11-29T21:21:30Z",
+ "cli_version": "2.1.332 (Claude Code)",
+ "aliases": {
+  "sonnet": [
+   "claude-sonnet-5-5"
+  ],
+  "haiku": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "computed_from": [
+  "haiku-ref-1",
+  "haiku-ref-2"
+ ],
+ "lower95": 0.5569620253164558,
+ "margin_pp": 2.0,
+ "mean": 0.6592356687898089,
+ "n_intents_per_run": 157,
+ "resamples": 10000,
+ "seed": 7,
+ "threshold": 0.5369620253164558,
+ "upper95": 0.7548387096774194
+}

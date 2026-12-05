@@ -1,0 +1,96 @@
+{"at": "2026-11-29T20:36:28Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "trial:claude-json-schema", "unit": "calls"}
+{"at": "2026-11-29T20:36:41Z", "calls": 1, "event": "result", "input_tokens": 1549, "latency_ms": 12895.1, "output_tokens": 72, "step": "trial:claude-json-schema"}
+{"at": "2026-11-29T20:37:11Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "trial:claude-model-id", "unit": "calls"}
+{"at": "2026-11-29T20:37:20Z", "calls": 1, "event": "result", "input_tokens": 0, "latency_ms": 0, "output_tokens": 0, "step": "trial:claude-model-id"}
+{"at": "2026-11-29T20:38:18Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ci-claude:4:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:38:27Z", "calls": 1, "event": "result", "input_tokens": 2823, "latency_ms": 8955.6, "output_tokens": 73, "step": "ci-claude:4:write_sql"}
+{"at": "2026-11-29T20:38:28Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ci-claude:6:answer", "unit": "calls"}
+{"at": "2026-11-29T20:38:35Z", "calls": 1, "event": "result", "input_tokens": 1561, "latency_ms": 7159.5, "output_tokens": 128, "step": "ci-claude:6:answer"}
+{"at": "2026-11-29T20:38:35Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ci-claude:8:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:38:56Z", "calls": 1, "event": "result", "input_tokens": 2829, "latency_ms": 20262.1, "output_tokens": 429, "step": "ci-claude:8:write_sql"}
+{"at": "2026-11-29T20:38:56Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ci-claude:10:answer", "unit": "calls"}
+{"at": "2026-11-29T20:39:06Z", "calls": 1, "event": "result", "input_tokens": 1708, "latency_ms": 9465.3, "output_tokens": 184, "step": "ci-claude:10:answer"}
+{"at": "2026-11-29T20:39:06Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ci-claude:12:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:39:13Z", "calls": 1, "event": "result", "input_tokens": 2826, "latency_ms": 7602.5, "output_tokens": 143, "step": "ci-claude:12:write_sql"}
+{"at": "2026-11-29T20:39:14Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ci-claude:14:answer", "unit": "calls"}
+{"at": "2026-11-29T20:39:20Z", "calls": 1, "event": "result", "input_tokens": 1576, "latency_ms": 5884.9, "output_tokens": 135, "step": "ci-claude:14:answer"}
+{"at": "2026-11-29T20:39:20Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ci-claude:16:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:39:26Z", "calls": 1, "event": "result", "input_tokens": 2828, "latency_ms": 5853.0, "output_tokens": 144, "step": "ci-claude:16:write_sql"}
+{"at": "2026-11-29T20:44:49Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:18:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:44:58Z", "calls": 1, "event": "result", "input_tokens": 5129, "latency_ms": 8561.2, "output_tokens": 101, "step": "smoke-claude:18:write_sql"}
+{"at": "2026-11-29T20:44:58Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:20:answer", "unit": "calls"}
+{"at": "2026-11-29T20:45:06Z", "calls": 1, "event": "result", "input_tokens": 1561, "latency_ms": 7397.6, "output_tokens": 120, "step": "smoke-claude:20:answer"}
+{"at": "2026-11-29T20:45:06Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:22:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:45:13Z", "calls": 1, "event": "result", "input_tokens": 5131, "latency_ms": 7377.9, "output_tokens": 89, "step": "smoke-claude:22:write_sql"}
+{"at": "2026-11-29T20:45:13Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:24:answer", "unit": "calls"}
+{"at": "2026-11-29T20:45:19Z", "calls": 1, "event": "result", "input_tokens": 1582, "latency_ms": 5580.9, "output_tokens": 132, "step": "smoke-claude:24:answer"}
+{"at": "2026-11-29T20:45:19Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:26:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:45:26Z", "calls": 1, "event": "result", "input_tokens": 5133, "latency_ms": 6852.6, "output_tokens": 156, "step": "smoke-claude:26:write_sql"}
+{"at": "2026-11-29T20:45:26Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:28:answer", "unit": "calls"}
+{"at": "2026-11-29T20:45:33Z", "calls": 1, "event": "result", "input_tokens": 1646, "latency_ms": 6992.3, "output_tokens": 186, "step": "smoke-claude:28:answer"}
+{"at": "2026-11-29T20:45:33Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:30:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:45:39Z", "calls": 1, "event": "result", "input_tokens": 5129, "latency_ms": 5880.5, "output_tokens": 74, "step": "smoke-claude:30:write_sql"}
+{"at": "2026-11-29T20:45:39Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:32:answer", "unit": "calls"}
+{"at": "2026-11-29T20:45:43Z", "calls": 1, "event": "result", "input_tokens": 1563, "latency_ms": 3686.7, "output_tokens": 128, "step": "smoke-claude:32:answer"}
+{"at": "2026-11-29T20:45:43Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:34:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:45:54Z", "calls": 1, "event": "result", "input_tokens": 5139, "latency_ms": 10814.0, "output_tokens": 254, "step": "smoke-claude:34:write_sql"}
+{"at": "2026-11-29T20:45:55Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:36:answer", "unit": "calls"}
+{"at": "2026-11-29T20:46:15Z", "calls": 1, "event": "result", "input_tokens": 1621, "latency_ms": 20588.0, "output_tokens": 166, "step": "smoke-claude:36:answer"}
+{"at": "2026-11-29T20:46:17Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:38:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:46:32Z", "calls": 1, "event": "result", "input_tokens": 5145, "latency_ms": 13255.2, "output_tokens": 165, "step": "smoke-claude:38:write_sql"}
+{"at": "2026-11-29T20:46:32Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:40:answer", "unit": "calls"}
+{"at": "2026-11-29T20:46:44Z", "calls": 1, "event": "result", "input_tokens": 1628, "latency_ms": 12366.6, "output_tokens": 167, "step": "smoke-claude:40:answer"}
+{"at": "2026-11-29T20:46:45Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:42:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:46:56Z", "calls": 1, "event": "result", "input_tokens": 5132, "latency_ms": 10726.3, "output_tokens": 97, "step": "smoke-claude:42:write_sql"}
+{"at": "2026-11-29T20:46:57Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:44:answer", "unit": "calls"}
+{"at": "2026-11-29T20:47:33Z", "calls": 1, "event": "result", "input_tokens": 1622, "latency_ms": 36798.0, "output_tokens": 165, "step": "smoke-claude:44:answer"}
+{"at": "2026-11-29T20:47:35Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:46:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:47:51Z", "calls": 1, "event": "result", "input_tokens": 5140, "latency_ms": 15690.8, "output_tokens": 276, "step": "smoke-claude:46:write_sql"}
+{"at": "2026-11-29T20:47:52Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:48:answer", "unit": "calls"}
+{"at": "2026-11-29T20:48:20Z", "calls": 1, "event": "result", "input_tokens": 1770, "latency_ms": 28048.1, "output_tokens": 237, "step": "smoke-claude:48:answer"}
+{"at": "2026-11-29T20:48:20Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:50:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:48:28Z", "calls": 1, "event": "result", "input_tokens": 5132, "latency_ms": 7810.2, "output_tokens": 121, "step": "smoke-claude:50:write_sql"}
+{"at": "2026-11-29T20:48:28Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:52:answer", "unit": "calls"}
+{"at": "2026-11-29T20:48:50Z", "calls": 1, "event": "result", "input_tokens": 1618, "latency_ms": 21860.7, "output_tokens": 135, "step": "smoke-claude:52:answer"}
+{"at": "2026-11-29T20:48:51Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:54:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:49:14Z", "calls": 1, "event": "result", "input_tokens": 5142, "latency_ms": 22807.5, "output_tokens": 220, "step": "smoke-claude:54:write_sql"}
+{"at": "2026-11-29T20:49:16Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:56:answer", "unit": "calls"}
+{"at": "2026-11-29T20:49:30Z", "calls": 1, "event": "result", "input_tokens": 1637, "latency_ms": 13864.7, "output_tokens": 167, "step": "smoke-claude:56:answer"}
+{"at": "2026-11-29T20:49:30Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:58:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:49:43Z", "calls": 1, "event": "result", "input_tokens": 5133, "latency_ms": 12330.3, "output_tokens": 435, "step": "smoke-claude:58:write_sql"}
+{"at": "2026-11-29T20:49:44Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:60:answer", "unit": "calls"}
+{"at": "2026-11-29T20:50:01Z", "calls": 1, "event": "result", "input_tokens": 1816, "latency_ms": 16504.8, "output_tokens": 203, "step": "smoke-claude:60:answer"}
+{"at": "2026-11-29T20:50:01Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:62:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:50:13Z", "calls": 1, "event": "result", "input_tokens": 5140, "latency_ms": 12167.3, "output_tokens": 458, "step": "smoke-claude:62:write_sql"}
+{"at": "2026-11-29T20:50:13Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:64:answer", "unit": "calls"}
+{"at": "2026-11-29T20:50:21Z", "calls": 1, "event": "result", "input_tokens": 1972, "latency_ms": 7355.9, "output_tokens": 209, "step": "smoke-claude:64:answer"}
+{"at": "2026-11-29T20:50:21Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:66:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:50:41Z", "calls": 1, "event": "result", "input_tokens": 5128, "latency_ms": 19388.6, "output_tokens": 450, "step": "smoke-claude:66:write_sql"}
+{"at": "2026-11-29T20:50:41Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:68:answer", "unit": "calls"}
+{"at": "2026-11-29T20:50:57Z", "calls": 1, "event": "result", "input_tokens": 1729, "latency_ms": 16076.8, "output_tokens": 206, "step": "smoke-claude:68:answer"}
+{"at": "2026-11-29T20:50:57Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:70:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:51:06Z", "calls": 1, "event": "result", "input_tokens": 5135, "latency_ms": 8970.0, "output_tokens": 740, "step": "smoke-claude:70:write_sql"}
+{"at": "2026-11-29T20:51:07Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:72:answer", "unit": "calls"}
+{"at": "2026-11-29T20:51:23Z", "calls": 1, "event": "result", "input_tokens": 2208, "latency_ms": 15724.0, "output_tokens": 302, "step": "smoke-claude:72:answer"}
+{"at": "2026-11-29T20:51:25Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:74:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:51:37Z", "calls": 1, "event": "result", "input_tokens": 5133, "latency_ms": 12699.2, "output_tokens": 435, "step": "smoke-claude:74:write_sql"}
+{"at": "2026-11-29T20:51:39Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:76:answer", "unit": "calls"}
+{"at": "2026-11-29T20:51:58Z", "calls": 1, "event": "result", "input_tokens": 1917, "latency_ms": 18809.6, "output_tokens": 234, "step": "smoke-claude:76:answer"}
+{"at": "2026-11-29T20:51:59Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:78:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:52:13Z", "calls": 1, "event": "result", "input_tokens": 5149, "latency_ms": 14249.4, "output_tokens": 280, "step": "smoke-claude:78:write_sql"}
+{"at": "2026-11-29T20:52:14Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:80:answer", "unit": "calls"}
+{"at": "2026-11-29T20:52:32Z", "calls": 1, "event": "result", "input_tokens": 1645, "latency_ms": 18251.6, "output_tokens": 163, "step": "smoke-claude:80:answer"}
+{"at": "2026-11-29T20:52:33Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:82:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:52:47Z", "calls": 1, "event": "result", "input_tokens": 5160, "latency_ms": 14565.7, "output_tokens": 1102, "step": "smoke-claude:82:write_sql"}
+{"at": "2026-11-29T20:52:49Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:84:answer", "unit": "calls"}
+{"at": "2026-11-29T20:53:03Z", "calls": 1, "event": "result", "input_tokens": 2097, "latency_ms": 14383.0, "output_tokens": 228, "step": "smoke-claude:84:answer"}
+{"at": "2026-11-29T20:53:04Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:86:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:53:20Z", "calls": 1, "event": "result", "input_tokens": 5133, "latency_ms": 16331.4, "output_tokens": 79, "step": "smoke-claude:86:write_sql"}
+{"at": "2026-11-29T20:53:21Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:88:answer", "unit": "calls"}
+{"at": "2026-11-29T20:53:27Z", "calls": 1, "event": "result", "input_tokens": 1583, "latency_ms": 6118.6, "output_tokens": 140, "step": "smoke-claude:88:answer"}
+{"at": "2026-11-29T20:53:27Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:90:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:53:30Z", "calls": 1, "event": "result", "input_tokens": 5135, "latency_ms": 3427.9, "output_tokens": 111, "step": "smoke-claude:90:write_sql"}
+{"at": "2026-11-29T20:53:30Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:92:answer", "unit": "calls"}
+{"at": "2026-11-29T20:53:52Z", "calls": 1, "event": "result", "input_tokens": 1629, "latency_ms": 21767.0, "output_tokens": 151, "step": "smoke-claude:92:answer"}
+{"at": "2026-11-29T20:53:52Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "smoke-claude:94:write_sql", "unit": "calls"}
+{"at": "2026-11-29T20:54:07Z", "calls": 1, "event": "result", "input_tokens": 5132, "latency_ms": 10230.3, "output_tokens": 208, "step": "smoke-claude:94:write_sql"}

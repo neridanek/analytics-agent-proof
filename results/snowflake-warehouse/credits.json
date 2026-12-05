@@ -1,0 +1,37 @@
+{
+ "aap_wh_credits": 2.3569,
+ "after": {
+  "aap_wh_credits_cloud_services": 0.127877204,
+  "aap_wh_credits_compute": 2.229,
+  "balance_date": "2026-11-30",
+  "balance_usd": 375.4,
+  "metering_first": "2026-11-30 08:00:00+00:00",
+  "metering_last": "2026-11-30 17:00:00+00:00",
+  "monitor": {
+   "credit_quota": 18.0,
+   "level": "WAREHOUSE",
+   "used_credits": 2.36
+  },
+  "read_at": "2026-11-30T20:07:03Z",
+  "warehouse": {
+   "auto_suspend": 60,
+   "resource_monitor": "AAP_RM",
+   "size": "X-Small",
+   "state": "STARTED"
+  }
+ },
+ "balance_after": {
+  "balance_date": "2026-11-30",
+  "balance_usd": 375.4
+ },
+ "balance_before": {
+  "balance_date": "2026-11-30",
+  "balance_usd": 384.16,
+  "read_at": "2026-11-30",
+  "source": "SNOWFLAKE.ORGANIZATION_USAGE.REMAINING_BALANCE_DAILY, read before the first AAP_WH query"
+ },
+ "balance_before_credits_estimate": 98.5,
+ "note": "aap_wh_credits = compute + cloud services of AAP_WH from WAREHOUSE_METERING_HISTORY (lags up to 3 h); read_at is null until a final read (--final, 3 h after the last query, warehouse suspended); balance_after lags to the next daily row; credit counts of the balance are estimates (USD / price)",
+ "price_usd_per_credit": 3.9,
+ "read_at": "2026-11-30T20:07:03Z"
+}

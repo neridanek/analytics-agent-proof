@@ -1,0 +1,1022 @@
+{
+  "headline": "Accuracy with a 95% interval and run-to-run spread for three models on the SQL agent, a CI gate that rejects the table-names-only prompt (0.1667) but passes the prompt without descriptions (0.5669) and accepts the reference, and a judge calibrated on SQL truth.",
+  "inputs": {
+    "bedrock": "not run: AWS credit $0.00",
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 7
+    },
+    "judge_split": {
+      "dev_intents": 20,
+      "seed": 7
+    },
+    "kept": "nothing: llama-server stopped with make model-stop",
+    "margin_pp": 2.0,
+    "max_steps": 3,
+    "questions": "evals/questions.yml: 66 intents, every phrasing (first phrasing only for the degraded-2 candidate; claude: every third intent, first phrasing, 22 items per run)",
+    "scoring": "result sets by type against truth_sql, docs/eval-gate.md"
+  },
+  "label": "real-claude-subscription",
+  "models": [
+    {
+      "backend": "claude-cli",
+      "model": "haiku",
+      "params": {
+        "json_schema": true,
+        "strict_mcp_config": true,
+        "tools": "none"
+      },
+      "version": "alias, resolved by the CLI on the run date; 2.1.332 (Claude Code)"
+    },
+    {
+      "backend": "llamacpp",
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "params": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "ctx": 8192,
+        "max_tokens": 700,
+        "seed": "run number 1..3",
+        "temperature": 0.5
+      },
+      "version": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+    },
+    {
+      "backend": "claude-cli",
+      "model": "sonnet",
+      "params": {
+        "json_schema": true,
+        "strict_mcp_config": true,
+        "tools": "none"
+      },
+      "version": "alias, resolved by the CLI on the run date; 2.1.332 (Claude Code)"
+    }
+  ],
+  "module": "eval-gate",
+  "preview_features_used": [],
+  "ran_at": "2026-11-29T21:25:59Z",
+  "replication": {
+    "commands": [
+      "make warehouse-data-build",
+      "make eval-gate-model-start",
+      "make eval-gate-run",
+      "make model-stop",
+      "make eval-gate-ci",
+      "make eval-gate-card"
+    ],
+    "seed": 7
+  },
+  "results": [
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_ci95_haiku",
+      "note": "mean accuracy over 3 run(s), 95% percentile bootstrap [0.5541, 0.7516] resampling 66 intents (10000 resamples, seed 7); 157 phrasings per run",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6561
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "ci95_lower_haiku",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.5541
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "ci95_upper_haiku",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7516
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "runs_haiku",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "runs",
+      "value": 3
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_min_haiku",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6497
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_max_haiku",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6688
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_std_haiku",
+      "note": "sample standard deviation across runs",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.011
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_anomaly_haiku",
+      "note": "33 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_injected-row_haiku",
+      "note": "36 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6389
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_join_haiku",
+      "note": "177 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.5085
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_semantic_haiku",
+      "note": "105 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6571
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_simple_haiku",
+      "note": "174 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7701
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_time_haiku",
+      "note": "96 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.2917
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_unanswerable_haiku",
+      "note": "33 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 1.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_lenient_ci95_haiku",
+      "note": "POST-HOC lenient scorer (docs/eval-gate.md Addendum D), not the registered rule: mean accuracy over 3 run(s) with the lenient reading (one row, several columns allowed when exactly one cell is the truth and no other cell is a number), 95% percentile bootstrap [0.7506, 0.8932] resampling 66 intents; strict stays the registered result above",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8259
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "ci95_lower_lenient_haiku",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7506
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "ci95_upper_lenient_haiku",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8932
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_min_lenient_haiku",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8153
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_max_lenient_haiku",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8344
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_anomaly_lenient_haiku",
+      "note": "post-hoc lenient; 33 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7879
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_injected-row_lenient_haiku",
+      "note": "post-hoc lenient; 36 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.9167
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_join_lenient_haiku",
+      "note": "post-hoc lenient; 177 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7514
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_semantic_lenient_haiku",
+      "note": "post-hoc lenient; 105 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7143
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_simple_lenient_haiku",
+      "note": "post-hoc lenient; 174 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.9368
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_time_lenient_haiku",
+      "note": "post-hoc lenient; 96 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.5521
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_unanswerable_lenient_haiku",
+      "note": "post-hoc lenient; 33 phrasing-runs with this tag",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json,haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 1.0
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_ci95_qwen3-8b",
+      "note": "mean accuracy over 3 run(s), 95% percentile bootstrap [0.4979, 0.7104] resampling 66 intents (10000 resamples, seed 7); 157 phrasings per run",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6051
+    },
+    {
+      "label": "real-local-model",
+      "metric": "ci95_lower_qwen3-8b",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.4979
+    },
+    {
+      "label": "real-local-model",
+      "metric": "ci95_upper_qwen3-8b",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7104
+    },
+    {
+      "label": "real-local-model",
+      "metric": "runs_qwen3-8b",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "runs",
+      "value": 3
+    },
+    {
+      "label": "real-local-model",
+      "metric": "run_accuracy_min_qwen3-8b",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.5924
+    },
+    {
+      "label": "real-local-model",
+      "metric": "run_accuracy_max_qwen3-8b",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6178
+    },
+    {
+      "label": "real-local-model",
+      "metric": "run_accuracy_std_qwen3-8b",
+      "note": "sample standard deviation across runs",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.0127
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_anomaly_qwen3-8b",
+      "note": "33 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.0
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_injected-row_qwen3-8b",
+      "note": "36 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8611
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_join_qwen3-8b",
+      "note": "177 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.4746
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_semantic_qwen3-8b",
+      "note": "105 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6667
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_simple_qwen3-8b",
+      "note": "174 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7356
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_time_qwen3-8b",
+      "note": "96 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.1771
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_unanswerable_qwen3-8b",
+      "note": "33 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 1.0
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_lenient_ci95_qwen3-8b",
+      "note": "mean accuracy over 3 run(s) with the lenient reading (one row, several columns allowed when exactly one cell is the truth and no other cell is a number), 95% percentile bootstrap [0.5987, 0.7901] resampling 66 intents; strict stays the registered result above",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6964
+    },
+    {
+      "label": "real-local-model",
+      "metric": "ci95_lower_lenient_qwen3-8b",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.5987
+    },
+    {
+      "label": "real-local-model",
+      "metric": "ci95_upper_lenient_qwen3-8b",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7901
+    },
+    {
+      "label": "real-local-model",
+      "metric": "run_accuracy_min_lenient_qwen3-8b",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6815
+    },
+    {
+      "label": "real-local-model",
+      "metric": "run_accuracy_max_lenient_qwen3-8b",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.707
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_anomaly_lenient_qwen3-8b",
+      "note": "post-hoc lenient; 33 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.3939
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_injected-row_lenient_qwen3-8b",
+      "note": "post-hoc lenient; 36 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8611
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_join_lenient_qwen3-8b",
+      "note": "post-hoc lenient; 177 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6328
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_semantic_lenient_qwen3-8b",
+      "note": "post-hoc lenient; 105 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7238
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_simple_lenient_qwen3-8b",
+      "note": "post-hoc lenient; 174 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7874
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_time_lenient_qwen3-8b",
+      "note": "post-hoc lenient; 96 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.3438
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_tag_unanswerable_lenient_qwen3-8b",
+      "note": "post-hoc lenient; 33 phrasing-runs with this tag",
+      "source": "runs/qwen3-8b-1.json,qwen3-8b-2.json,qwen3-8b-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 1.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_ci95_claude",
+      "note": "mean accuracy over 3 run(s), 95% percentile bootstrap [0.5000, 0.8788] resampling 22 intents (10000 resamples, seed 7); 22 phrasings per run",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.697
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "ci95_lower_claude",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.5
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "ci95_upper_claude",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8788
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "runs_claude",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "runs",
+      "value": 3
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_min_claude",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6818
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_max_claude",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7273
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_std_claude",
+      "note": "sample standard deviation across runs",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.0262
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_anomaly_claude",
+      "note": "6 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_injected-row_claude",
+      "note": "6 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6667
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_join_claude",
+      "note": "24 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.5417
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_semantic_claude",
+      "note": "12 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.75
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_simple_claude",
+      "note": "24 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.75
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_time_claude",
+      "note": "15 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.4
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_unanswerable_claude",
+      "note": "3 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 1.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_lenient_ci95_claude",
+      "note": "mean accuracy over 3 run(s) with the lenient reading (one row, several columns allowed when exactly one cell is the truth and no other cell is a number), 95% percentile bootstrap [0.6818, 0.9697] resampling 22 intents; strict stays the registered result above",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8333
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "ci95_lower_lenient_claude",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6818
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "ci95_upper_lenient_claude",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.9697
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_min_lenient_claude",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8182
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "run_accuracy_max_lenient_claude",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8636
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_anomaly_lenient_claude",
+      "note": "post-hoc lenient; 6 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 1.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_injected-row_lenient_claude",
+      "note": "post-hoc lenient; 6 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6667
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_join_lenient_claude",
+      "note": "post-hoc lenient; 24 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7917
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_semantic_lenient_claude",
+      "note": "post-hoc lenient; 12 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.75
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_simple_lenient_claude",
+      "note": "post-hoc lenient; 24 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.875
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_time_lenient_claude",
+      "note": "post-hoc lenient; 15 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_tag_unanswerable_lenient_claude",
+      "note": "post-hoc lenient; 3 phrasing-runs with this tag",
+      "source": "runs/claude-ref-1.json,claude-ref-2.json,claude-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 1.0
+    },
+    {
+      "label": "recorded",
+      "metric": "gate_threshold",
+      "note": "lower bound 0.5570 of the calibration runs ['haiku-ref-1', 'haiku-ref-2'] minus 2.0 pp; committed before the candidate runs",
+      "source": "threshold.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.537
+    },
+    {
+      "label": "recorded",
+      "metric": "gate_margin_pp",
+      "note": "pre-registered in docs/eval-gate.md",
+      "source": "threshold.json",
+      "status": "own-code",
+      "unit": "pp",
+      "value": 2.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_candidate_reference_haiku",
+      "note": "single run, candidate of the gate (reference prompt)",
+      "source": "runs/haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.6497
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_candidate_degraded_haiku",
+      "note": "single run on the first phrasing of each intent (n=66), candidate of the gate (schema block with table names only: no columns, descriptions or metric definitions)",
+      "source": "runs/haiku-degraded-2.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.1667
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_candidate_descriptions_only_haiku",
+      "note": "single run, first degraded candidate (descriptions and metric definitions removed); above the threshold",
+      "source": "runs/haiku-degraded-1.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.5669
+    },
+    {
+      "label": "recorded",
+      "metric": "gate_rejects_descriptions_only",
+      "note": "false: the gate with margin 2 pp does not catch a loss of about 8 pp at 66 intents; reported, see docs/eval-gate.md addendum A",
+      "source": "runs/haiku-degraded-1.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": false
+    },
+    {
+      "label": "recorded",
+      "metric": "gate_accepts_reference",
+      "note": "replayed from recordings/eval-gate/ by `make eval-gate-ci`; a replay, not a model measurement",
+      "source": "runs/haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": true
+    },
+    {
+      "label": "recorded",
+      "metric": "gate_rejects_degraded",
+      "note": "replayed from recordings/eval-gate/ by `make eval-gate-ci`; a replay, not a model measurement",
+      "source": "runs/haiku-degraded-2.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": true
+    },
+    {
+      "label": "recorded",
+      "metric": "gate_threshold_lenient",
+      "note": "POST-HOC lenient scorer; same rule as the registered threshold (95% bootstrap lower bound 0.7484 minus 2.0 pp) recomputed on the lenient scores of the calibration runs; the registered threshold stays the one CI uses",
+      "source": "runs/haiku-ref-1.json,haiku-ref-2.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7284
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_candidate_reference_lenient_haiku",
+      "note": "POST-HOC lenient scorer; single run",
+      "source": "runs/haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.828
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_candidate_degraded_lenient_haiku",
+      "note": "POST-HOC lenient scorer; single run, first phrasing, n=66",
+      "source": "runs/haiku-degraded-2.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.197
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_candidate_descriptions_only_lenient_haiku",
+      "note": "POST-HOC lenient scorer; single run",
+      "source": "runs/haiku-degraded-1.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.7325
+    },
+    {
+      "label": "recorded",
+      "metric": "gate_accepts_reference_lenient",
+      "note": "POST-HOC lenient scorer; against the lenient threshold",
+      "source": "runs/haiku-ref-3.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": true
+    },
+    {
+      "label": "recorded",
+      "metric": "gate_rejects_degraded_lenient",
+      "note": "POST-HOC lenient scorer; against the lenient threshold",
+      "source": "runs/haiku-degraded-2.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": true
+    },
+    {
+      "label": "recorded",
+      "metric": "gate_rejects_descriptions_only_lenient",
+      "note": "POST-HOC lenient scorer; against the lenient threshold",
+      "source": "runs/haiku-degraded-1.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": false
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_tpr_claude",
+      "note": "test split, Wilson 95% [0.8547, 0.9949], 34/35 correct answers accepted",
+      "source": "judge-test.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.9714
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_tnr_claude",
+      "note": "test split, Wilson 95% [0.1855, 0.4798], 11/35 wrong answers rejected",
+      "source": "judge-test.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.3143
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_tpr_lower_wilson_claude",
+      "source": "judge-test.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8547
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_tnr_lower_wilson_claude",
+      "source": "judge-test.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.1855
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_tpr_dev_claude",
+      "note": "dev split, n=16, parse check only",
+      "source": "judge-dev.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 1.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_tnr_dev_claude",
+      "note": "dev split, n=16, parse check only",
+      "source": "judge-dev.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.375
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_unparsed_test",
+      "note": "counted as incorrect",
+      "source": "judge-test.json",
+      "status": "own-code",
+      "unit": "verdicts",
+      "value": 0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_can_gate",
+      "note": "rule judge_tnr_below_floor: Wilson lower bound of TNR 0.1855 against the floor 0.6",
+      "source": "judge-test.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": false
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_can_gate_rule",
+      "source": "judge-test.json",
+      "status": "own-code",
+      "unit": "rule",
+      "value": "judge_tnr_below_floor"
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_tpr_lenient_claude",
+      "note": "POST-HOC: the same 70 judged answers and verdicts as the test split above, calibration label from the lenient scorer; Wilson 95% [0.8654, 0.9890], 48/50 correct answers accepted",
+      "source": "judge-test.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.96
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_tnr_lenient_claude",
+      "note": "POST-HOC: the same 70 judged answers and verdicts as the test split above, calibration label from the lenient scorer; Wilson 95% [0.2993, 0.7007], 10/20 wrong answers rejected; the sample was drawn on strict labels, so the classes are no longer balanced",
+      "source": "judge-test.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.5
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_tpr_lower_wilson_lenient_claude",
+      "source": "judge-test.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.8654
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_tnr_lower_wilson_lenient_claude",
+      "source": "judge-test.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.2993
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "judge_can_gate_lenient",
+      "note": "POST-HOC: the same 70 judged answers and verdicts as the test split above, calibration label from the lenient scorer; rule judge_tnr_below_floor: Wilson lower bound of TNR 0.2993 against the floor 0.6",
+      "source": "judge-test.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": false
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "claude_cli_calls_used",
+      "note": "ledger result lines; ceiling 900 for the module",
+      "source": "budget.jsonl",
+      "status": "own-code",
+      "unit": "calls",
+      "value": 845
+    },
+    {
+      "label": "real-laptop",
+      "metric": "bedrock_calls",
+      "note": "AWS credit $0.00 (Billing > Credits, 2026-11-29): no Bedrock call in this module",
+      "source": "docs/eval-gate.md",
+      "status": "own-code",
+      "unit": "calls",
+      "value": 0
+    }
+  ],
+  "schema": 1
+}

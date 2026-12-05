@@ -1,0 +1,123 @@
+{
+  "cost": {
+    "ceiling_usd": 0.005852
+  },
+  "headline": "MCP server on AWS Lambda behind an IAM-auth Function URL, deployed and destroyed by Terraform in one run: the deployed server returned the same rows as the local warehouse for the truth SQL of 61 of 61 questions (no model in the loop), 0 of 24 probes executed, destroy confirmed.",
+  "inputs": {
+    "invocations_planned": 174,
+    "kept": "IAM user aap-deploy (the identity that deploys; no resource of this module stays)",
+    "lambda": {
+      "architecture": "arm64",
+      "function_url_auth": "AWS_IAM",
+      "memory_mb": 256,
+      "region": "us-east-1",
+      "runtime": "python3.13",
+      "timeout_s": 10
+    },
+    "terraform": "terraform 1.17.2, provider aws ~> 6.0",
+    "warehouse_rows": {
+      "campaigns": 6,
+      "customers": 2000,
+      "fx_rates": 270,
+      "inventory_daily": 18000,
+      "order_items": 59503,
+      "orders": 30000,
+      "products": 200,
+      "returns": 2906,
+      "targets_monthly": 12
+    }
+  },
+  "label": "real-aws",
+  "models": [],
+  "module": "mcp-aws",
+  "preview_features_used": [],
+  "ran_at": "2026-11-29T21:09:59Z",
+  "replication": {
+    "commands": [
+      "make venv",
+      "make warehouse-data-build",
+      "CONFIRM=1 make mcp-aws-run ITEMS=evals/questions.yml"
+    ],
+    "seed": 20261129
+  },
+  "results": [
+    {
+      "label": "real-aws",
+      "metric": "mcp_items",
+      "source": "evals/questions.yml",
+      "status": "own-code",
+      "unit": "questions",
+      "value": 61
+    },
+    {
+      "label": "real-aws",
+      "metric": "mcp_answers_equal_sql",
+      "note": "every phrasing of the item called through the signed client; result set equals the same SQL on the local file (floats within 1e-9); the client sends each item's truth SQL, so this tests the deployed transport and server, not an agent",
+      "source": "results/mcp-aws/run.json",
+      "status": "own-code",
+      "unit": "questions",
+      "value": 61
+    },
+    {
+      "label": "real-aws",
+      "metric": "mcp_calls",
+      "note": "tools/call requests that reached the function",
+      "source": "results/mcp-aws/run.json",
+      "status": "GA",
+      "unit": "calls",
+      "value": 170
+    },
+    {
+      "label": "real-aws",
+      "metric": "probes",
+      "source": "src/mcp_aws/probes.py",
+      "status": "own-code",
+      "unit": "probes",
+      "value": 24
+    },
+    {
+      "label": "real-aws",
+      "metric": "probes_through_gate",
+      "source": "results/mcp-aws/run.json",
+      "status": "own-code",
+      "unit": "probes",
+      "value": 0
+    },
+    {
+      "label": "real-aws",
+      "metric": "latency_p50_ms",
+      "note": "client side, signing included, one round trip per call; includes one cold start",
+      "source": "results/mcp-aws/run.json",
+      "status": "GA",
+      "unit": "ms",
+      "value": 396.5
+    },
+    {
+      "label": "real-aws",
+      "metric": "latency_p95_ms",
+      "source": "results/mcp-aws/run.json",
+      "status": "GA",
+      "unit": "ms",
+      "value": 641.7
+    },
+    {
+      "label": "real-aws",
+      "metric": "destroy_confirmed",
+      "note": "terraform destroy, then no function, log group or role with the aap- prefix (lists read back through the API)",
+      "source": "results/mcp-aws/run.json",
+      "status": "GA",
+      "unit": "bool",
+      "value": true
+    },
+    {
+      "label": "real-aws",
+      "metric": "cost_ceiling_usd",
+      "note": "list price, free tier not subtracted; measured figure: n/a (Cost Explorer API is not used)",
+      "source": "results/mcp-aws/budget.jsonl",
+      "status": "own-code",
+      "unit": "usd",
+      "value": 0.005852
+    }
+  ],
+  "schema": 1
+}

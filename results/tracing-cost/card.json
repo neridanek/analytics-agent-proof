@@ -1,0 +1,189 @@
+{
+  "headline": "40 real sql-agent question traces sent to Langfuse Cloud (cloud.langfuse.com EU), read back through the API and equal to the JSONL; cost and p50/p95 latency per question per model.",
+  "inputs": {
+    "bedrock": "not run: AWS credit $0.00",
+    "caps": {
+      "max_tokens_per_question": 12000,
+      "max_usd_per_question": 0.05
+    },
+    "kept": "Langfuse project kept (Hobby, 30-day retention) so a reviewer can open the traces; after 30 days the data expires",
+    "new_model_calls": 0,
+    "price_list_read_at": "2026-11-29T20:17:10Z",
+    "traces": "results/sql-agent/traces/smoke-claude.jsonl and smoke-qwen3-8b.jsonl (live runs on the synthetic warehouse, 20 questions each)"
+  },
+  "label": "real-langfuse-cloud",
+  "models": [
+    {
+      "backend": "claude-cli",
+      "model": "sonnet",
+      "params": {
+        "tools": "none"
+      },
+      "version": "alias as recorded in results/sql-agent/smoke-claude.json"
+    },
+    {
+      "backend": "llamacpp",
+      "model": "qwen3-8b-q4_k_m",
+      "params": {
+        "max_tokens": 700,
+        "temperature": 0.0
+      },
+      "version": "see results/sql-agent/card.json"
+    }
+  ],
+  "module": "tracing-cost",
+  "preview_features_used": [],
+  "ran_at": "2026-11-29T21:15:21Z",
+  "replication": {
+    "commands": [
+      "make tracing-cost-run",
+      "make tracing-cost-card"
+    ],
+    "seed": 0
+  },
+  "results": [
+    {
+      "label": "real-langfuse-cloud",
+      "metric": "langfuse_traces_equal_jsonl",
+      "note": "read back through the public API (cloud.langfuse.com EU) at 2026-11-29T21:17:06Z: per trace the number of observations and the sums of input and output tokens equal the JSONL",
+      "source": "readback.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": true
+    },
+    {
+      "label": "real-langfuse-cloud",
+      "metric": "langfuse_traces_sent",
+      "note": "one trace per question",
+      "source": "export.json",
+      "status": "own-code",
+      "unit": "traces",
+      "value": 40
+    },
+    {
+      "label": "real-langfuse-cloud",
+      "metric": "langfuse_traces_read_back",
+      "note": "traces with equal counts and token sums",
+      "source": "readback.json",
+      "status": "own-code",
+      "unit": "traces",
+      "value": 40
+    },
+    {
+      "label": "real-langfuse-cloud",
+      "metric": "langfuse_observations_sent",
+      "source": "export.json",
+      "status": "own-code",
+      "unit": "observations",
+      "value": 279
+    },
+    {
+      "label": "real-langfuse-cloud",
+      "metric": "langfuse_observations_read_back",
+      "source": "readback.json",
+      "status": "own-code",
+      "unit": "observations",
+      "value": 279
+    },
+    {
+      "label": "real-langfuse-cloud",
+      "metric": "langfuse_scores_sent",
+      "note": "result_match_strict per question",
+      "source": "export.json",
+      "status": "own-code",
+      "unit": "scores",
+      "value": 40
+    },
+    {
+      "label": "real-langfuse-cloud",
+      "metric": "langfuse_units_used",
+      "note": "counted before sending as spans + traces + scores (Hobby: 50 000 units a month, 30-day retention, read on the pricing page 2026-11-29); the account's own usage meter was not read",
+      "source": "export.json",
+      "status": "own-code",
+      "unit": "units",
+      "value": 359
+    },
+    {
+      "label": "real-local-model",
+      "metric": "usd_per_question_qwen3_8b_q4_k_m",
+      "note": "qwen3-8b-q4_k_m, n=20; local model, mean tokens in/out 2593/145; no price: electricity not counted",
+      "source": "spans.jsonl",
+      "status": "own-code",
+      "unit": "usd",
+      "value": "n/a"
+    },
+    {
+      "label": "real-local-model",
+      "metric": "latency_p50_ms_qwen3_8b_q4_k_m",
+      "note": "qwen3-8b-q4_k_m, n=20, duration of the invoke_agent span per question",
+      "source": "spans.jsonl",
+      "status": "own-code",
+      "unit": "ms",
+      "value": 33220.0
+    },
+    {
+      "label": "real-local-model",
+      "metric": "latency_p95_ms_qwen3_8b_q4_k_m",
+      "note": "qwen3-8b-q4_k_m, n=20, duration of the invoke_agent span per question",
+      "source": "spans.jsonl",
+      "status": "own-code",
+      "unit": "ms",
+      "value": 58338.7
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "usd_per_question_claude",
+      "note": "sonnet via claude -p, n=20; mean tokens in/out 6779/464; subscription, not billed",
+      "source": "spans.jsonl",
+      "status": "own-code",
+      "unit": "usd",
+      "value": "not applicable: subscription"
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "latency_p50_ms_claude",
+      "note": "sonnet, n=20, duration of the invoke_agent span per question; Claude went through the `claude -p` CLI on a subscription, so this includes CLI start-up and overhead, is not API latency and is not a production path",
+      "source": "spans.jsonl",
+      "status": "own-code",
+      "unit": "ms",
+      "value": 28899.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "latency_p95_ms_claude",
+      "note": "sonnet, n=20, duration of the invoke_agent span per question; Claude went through the `claude -p` CLI on a subscription, so this includes CLI start-up and overhead, is not API latency and is not a production path",
+      "source": "spans.jsonl",
+      "status": "own-code",
+      "unit": "ms",
+      "value": 45664.1
+    },
+    {
+      "label": "real-local-model",
+      "metric": "usd_per_question_nova_lite_estimate",
+      "note": "COUNTERFACTUAL list-price estimate, not a measurement: the mean qwen3-8b-q4_k_m tokens per question times amazon.nova-lite-v1:0 price read 2026-11-29T20:17:10Z; Bedrock was never called (AWS credit $0.00)",
+      "source": "spans.jsonl + aap/prices.toml",
+      "status": "own-code",
+      "unit": "usd",
+      "value": 0.00019028
+    },
+    {
+      "label": "real-local-model",
+      "metric": "usd_per_question_nova_micro_estimate",
+      "note": "COUNTERFACTUAL list-price estimate, not a measurement: the mean qwen3-8b-q4_k_m tokens per question times amazon.nova-micro-v1:0 price read 2026-11-29T20:17:10Z; Bedrock was never called (AWS credit $0.00)",
+      "source": "spans.jsonl + aap/prices.toml",
+      "status": "own-code",
+      "unit": "usd",
+      "value": 0.000111
+    },
+    {
+      "label": "real-laptop",
+      "metric": "question_limit_breaches",
+      "note": "replay of max_tokens_per_question=12000 and max_usd_per_question=0.05 over 40 recorded questions (tokens summed per question); the same caps are enforced in the live sql-agent graph (aap/limits.py, sql_agent/agent.py), after each model call",
+      "source": "spans.jsonl",
+      "status": "own-code",
+      "unit": "breaches",
+      "value": 0
+    }
+  ],
+  "schema": 1
+}

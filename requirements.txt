@@ -1,0 +1,13 @@
+langgraph==1.2.24
+duckdb==2.0.1
+pytest==9.2.0
+ruff==0.17.6
+PyYAML==6.0.4
+jsonschema==4.26.0
+boto3==1.44.13
+sqlglot==30.35.0
+mcp==2.3.0
+langfuse==5.2.0
+psycopg[binary]==3.3.9
+pgvector==0.5.1
+snowflake-connector-python==5.2.0

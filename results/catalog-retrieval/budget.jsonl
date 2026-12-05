@@ -1,0 +1,384 @@
+{"at": "2026-11-29T21:21:30Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "resolve-sonnet", "unit": "calls"}
+{"at": "2026-11-29T21:21:33Z", "calls": 1, "event": "result", "input_tokens": 0, "latency_ms": 0, "output_tokens": 0, "step": "resolve-sonnet"}
+{"at": "2026-11-29T21:21:33Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "resolve-haiku", "unit": "calls"}
+{"at": "2026-11-29T21:21:36Z", "calls": 1, "event": "result", "input_tokens": 0, "latency_ms": 0, "output_tokens": 0, "step": "resolve-haiku"}
+{"at": "2026-11-29T21:21:48Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:4:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:21:48Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:5:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:21:48Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:6:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:21:48Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:7:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:21:56Z", "calls": 1, "event": "result", "input_tokens": 5154, "latency_ms": 8613.8, "output_tokens": 236, "step": "ab-haiku-full:5:write_sql"}
+{"at": "2026-11-29T21:21:56Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:9:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:21:58Z", "calls": 1, "event": "result", "input_tokens": 2694, "latency_ms": 10451.0, "output_tokens": 73, "step": "ab-sonnet-retrieval:4:write_sql"}
+{"at": "2026-11-29T21:21:58Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:11:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:01Z", "calls": 1, "event": "result", "input_tokens": 2318, "latency_ms": 2866.8, "output_tokens": 109, "step": "ab-sonnet-retrieval:11:write_sql"}
+{"at": "2026-11-29T21:22:05Z", "calls": 1, "event": "result", "input_tokens": 2716, "latency_ms": 17433.1, "output_tokens": 212, "step": "ab-haiku-retrieval:6:write_sql"}
+{"at": "2026-11-29T21:22:05Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:14:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:08Z", "calls": 1, "event": "result", "input_tokens": 5154, "latency_ms": 11139.9, "output_tokens": 506, "step": "ab-haiku-full:9:write_sql"}
+{"at": "2026-11-29T21:22:08Z", "calls": 1, "event": "result", "input_tokens": 5132, "latency_ms": 19941.2, "output_tokens": 73, "step": "ab-sonnet-full:7:write_sql"}
+{"at": "2026-11-29T21:22:08Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:17:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:10Z", "calls": 1, "event": "result", "input_tokens": 2340, "latency_ms": 4518.2, "output_tokens": 430, "step": "ab-haiku-retrieval:14:write_sql"}
+{"at": "2026-11-29T21:22:15Z", "calls": 1, "event": "result", "input_tokens": 5132, "latency_ms": 7763.4, "output_tokens": 97, "step": "ab-sonnet-full:17:write_sql"}
+{"at": "2026-11-29T21:22:21Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:20:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:21Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:21:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:21Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:22:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:21Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:23:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:25Z", "calls": 1, "event": "result", "input_tokens": 5134, "latency_ms": 3444.2, "output_tokens": 89, "step": "ab-sonnet-full:22:write_sql"}
+{"at": "2026-11-29T21:22:25Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:25:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:25Z", "calls": 1, "event": "result", "input_tokens": 2327, "latency_ms": 3750.7, "output_tokens": 303, "step": "ab-haiku-retrieval:21:write_sql"}
+{"at": "2026-11-29T21:22:25Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:27:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:27Z", "calls": 1, "event": "result", "input_tokens": 5134, "latency_ms": 2792.4, "output_tokens": 96, "step": "ab-sonnet-full:25:write_sql"}
+{"at": "2026-11-29T21:22:27Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:29:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:29Z", "calls": 1, "event": "result", "input_tokens": 2718, "latency_ms": 3954.6, "output_tokens": 305, "step": "ab-haiku-retrieval:27:write_sql"}
+{"at": "2026-11-29T21:22:29Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:31:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:31Z", "calls": 1, "event": "result", "input_tokens": 2305, "latency_ms": 9552.2, "output_tokens": 142, "step": "ab-sonnet-retrieval:20:write_sql"}
+{"at": "2026-11-29T21:22:31Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:33:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:32Z", "calls": 1, "event": "result", "input_tokens": 5136, "latency_ms": 4597.6, "output_tokens": 141, "step": "ab-sonnet-full:29:write_sql"}
+{"at": "2026-11-29T21:22:32Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:35:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:34Z", "calls": 1, "event": "result", "input_tokens": 2696, "latency_ms": 3444.3, "output_tokens": 99, "step": "ab-sonnet-retrieval:33:write_sql"}
+{"at": "2026-11-29T21:22:34Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:37:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:35Z", "calls": 1, "event": "result", "input_tokens": 5136, "latency_ms": 3097.9, "output_tokens": 106, "step": "ab-sonnet-full:35:write_sql"}
+{"at": "2026-11-29T21:22:35Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:39:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:36Z", "calls": 1, "event": "result", "input_tokens": 2425, "latency_ms": 6578.9, "output_tokens": 256, "step": "ab-haiku-retrieval:31:write_sql"}
+{"at": "2026-11-29T21:22:36Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:41:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:37Z", "calls": 1, "event": "result", "input_tokens": 2403, "latency_ms": 2963.4, "output_tokens": 98, "step": "ab-sonnet-retrieval:37:write_sql"}
+{"at": "2026-11-29T21:22:37Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:43:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:38Z", "calls": 1, "event": "result", "input_tokens": 5156, "latency_ms": 16531.8, "output_tokens": 292, "step": "ab-haiku-full:23:write_sql"}
+{"at": "2026-11-29T21:22:38Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:45:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:38Z", "calls": 1, "event": "result", "input_tokens": 5132, "latency_ms": 3183.6, "output_tokens": 157, "step": "ab-sonnet-full:39:write_sql"}
+{"at": "2026-11-29T21:22:38Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:47:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:41Z", "calls": 1, "event": "result", "input_tokens": 5137, "latency_ms": 2907.8, "output_tokens": 104, "step": "ab-sonnet-full:47:write_sql"}
+{"at": "2026-11-29T21:22:41Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:49:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:46Z", "calls": 1, "event": "result", "input_tokens": 5156, "latency_ms": 7761.4, "output_tokens": 403, "step": "ab-haiku-full:45:write_sql"}
+{"at": "2026-11-29T21:22:46Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:51:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:46Z", "calls": 1, "event": "result", "input_tokens": 2399, "latency_ms": 10366.2, "output_tokens": 253, "step": "ab-haiku-retrieval:41:write_sql"}
+{"at": "2026-11-29T21:22:46Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:53:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:47Z", "calls": 1, "event": "result", "input_tokens": 5142, "latency_ms": 5667.2, "output_tokens": 248, "step": "ab-sonnet-full:49:write_sql"}
+{"at": "2026-11-29T21:22:47Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:55:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:49Z", "calls": 1, "event": "result", "input_tokens": 2421, "latency_ms": 3500.5, "output_tokens": 268, "step": "ab-haiku-retrieval:53:write_sql"}
+{"at": "2026-11-29T21:22:49Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:57:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:50Z", "calls": 1, "event": "result", "input_tokens": 5137, "latency_ms": 2773.6, "output_tokens": 115, "step": "ab-sonnet-full:55:write_sql"}
+{"at": "2026-11-29T21:22:50Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:59:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:53Z", "calls": 1, "event": "result", "input_tokens": 2377, "latency_ms": 15720.2, "output_tokens": 175, "step": "ab-sonnet-retrieval:43:write_sql"}
+{"at": "2026-11-29T21:22:53Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:61:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:53Z", "calls": 1, "event": "result", "input_tokens": 5158, "latency_ms": 7761.3, "output_tokens": 255, "step": "ab-haiku-full:51:write_sql"}
+{"at": "2026-11-29T21:22:53Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:63:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:54Z", "calls": 1, "event": "result", "input_tokens": 5148, "latency_ms": 3711.3, "output_tokens": 197, "step": "ab-sonnet-full:59:write_sql"}
+{"at": "2026-11-29T21:22:54Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:65:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:56Z", "calls": 1, "event": "result", "input_tokens": 2399, "latency_ms": 2989.9, "output_tokens": 110, "step": "ab-sonnet-retrieval:61:write_sql"}
+{"at": "2026-11-29T21:22:56Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:67:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:57Z", "calls": 1, "event": "result", "input_tokens": 5158, "latency_ms": 3881.8, "output_tokens": 312, "step": "ab-haiku-full:63:write_sql"}
+{"at": "2026-11-29T21:22:57Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:69:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:22:59Z", "calls": 1, "event": "result", "input_tokens": 5134, "latency_ms": 4906.1, "output_tokens": 98, "step": "ab-sonnet-full:65:write_sql"}
+{"at": "2026-11-29T21:22:59Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:71:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:02Z", "calls": 1, "event": "result", "input_tokens": 5154, "latency_ms": 4327.7, "output_tokens": 391, "step": "ab-haiku-full:69:write_sql"}
+{"at": "2026-11-29T21:23:02Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:73:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:02Z", "calls": 1, "event": "result", "input_tokens": 5135, "latency_ms": 3127.8, "output_tokens": 97, "step": "ab-sonnet-full:71:write_sql"}
+{"at": "2026-11-29T21:23:02Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:75:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:05Z", "calls": 1, "event": "result", "input_tokens": 5139, "latency_ms": 3682.0, "output_tokens": 164, "step": "ab-sonnet-full:75:write_sql"}
+{"at": "2026-11-29T21:23:06Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:77:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:06Z", "calls": 1, "event": "result", "input_tokens": 5159, "latency_ms": 4016.8, "output_tokens": 265, "step": "ab-haiku-full:73:write_sql"}
+{"at": "2026-11-29T21:23:06Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:79:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:10Z", "calls": 1, "event": "result", "input_tokens": 5164, "latency_ms": 4312.9, "output_tokens": 378, "step": "ab-haiku-full:79:write_sql"}
+{"at": "2026-11-29T21:23:10Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:81:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:17Z", "calls": 1, "event": "result", "input_tokens": 3503, "latency_ms": 27540.9, "output_tokens": 255, "step": "ab-haiku-retrieval:57:write_sql"}
+{"at": "2026-11-29T21:23:17Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:83:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:20Z", "calls": 1, "event": "result", "input_tokens": 5159, "latency_ms": 10031.0, "output_tokens": 386, "step": "ab-haiku-full:81:write_sql"}
+{"at": "2026-11-29T21:23:20Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:85:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:21Z", "calls": 1, "event": "result", "input_tokens": 3481, "latency_ms": 24867.8, "output_tokens": 126, "step": "ab-sonnet-retrieval:67:write_sql"}
+{"at": "2026-11-29T21:23:21Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:87:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:21Z", "calls": 1, "event": "result", "input_tokens": 3473, "latency_ms": 4233.9, "output_tokens": 403, "step": "ab-haiku-retrieval:83:write_sql"}
+{"at": "2026-11-29T21:23:21Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:89:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:25Z", "calls": 1, "event": "result", "input_tokens": 5170, "latency_ms": 4882.1, "output_tokens": 470, "step": "ab-haiku-full:85:write_sql"}
+{"at": "2026-11-29T21:23:25Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:91:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:29Z", "calls": 1, "event": "result", "input_tokens": 2293, "latency_ms": 7708.3, "output_tokens": 305, "step": "ab-haiku-retrieval:89:write_sql"}
+{"at": "2026-11-29T21:23:29Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:93:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:29Z", "calls": 1, "event": "result", "input_tokens": 5143, "latency_ms": 23568.9, "output_tokens": 215, "step": "ab-sonnet-full:77:write_sql"}
+{"at": "2026-11-29T21:23:29Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:95:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:31Z", "calls": 1, "event": "result", "input_tokens": 5156, "latency_ms": 6270.6, "output_tokens": 479, "step": "ab-haiku-full:91:write_sql"}
+{"at": "2026-11-29T21:23:31Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:97:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:34Z", "calls": 1, "event": "result", "input_tokens": 5140, "latency_ms": 4584.8, "output_tokens": 249, "step": "ab-sonnet-full:95:write_sql"}
+{"at": "2026-11-29T21:23:34Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:99:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:36Z", "calls": 1, "event": "result", "input_tokens": 5157, "latency_ms": 4289.1, "output_tokens": 285, "step": "ab-haiku-full:97:write_sql"}
+{"at": "2026-11-29T21:23:36Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:101:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:44Z", "calls": 1, "event": "result", "input_tokens": 3451, "latency_ms": 23368.0, "output_tokens": 200, "step": "ab-sonnet-retrieval:87:write_sql"}
+{"at": "2026-11-29T21:23:44Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:103:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:46Z", "calls": 1, "event": "result", "input_tokens": 5161, "latency_ms": 10175.1, "output_tokens": 414, "step": "ab-haiku-full:101:write_sql"}
+{"at": "2026-11-29T21:23:46Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:105:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:47Z", "calls": 1, "event": "result", "input_tokens": 2271, "latency_ms": 3000.2, "output_tokens": 115, "step": "ab-sonnet-retrieval:103:write_sql"}
+{"at": "2026-11-29T21:23:47Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:107:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:51Z", "calls": 1, "event": "result", "input_tokens": 5135, "latency_ms": 17047.8, "output_tokens": 121, "step": "ab-sonnet-full:99:write_sql"}
+{"at": "2026-11-29T21:23:51Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:109:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:52Z", "calls": 1, "event": "result", "input_tokens": 2338, "latency_ms": 5004.1, "output_tokens": 178, "step": "ab-sonnet-retrieval:107:write_sql"}
+{"at": "2026-11-29T21:23:52Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:111:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:23:58Z", "calls": 1, "event": "result", "input_tokens": 5165, "latency_ms": 12295.7, "output_tokens": 666, "step": "ab-haiku-full:105:write_sql"}
+{"at": "2026-11-29T21:23:58Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:113:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:02Z", "calls": 1, "event": "result", "input_tokens": 2303, "latency_ms": 9886.7, "output_tokens": 98, "step": "ab-sonnet-retrieval:111:write_sql"}
+{"at": "2026-11-29T21:24:02Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:115:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:03Z", "calls": 1, "event": "result", "input_tokens": 2360, "latency_ms": 33881.9, "output_tokens": 398, "step": "ab-haiku-retrieval:93:write_sql"}
+{"at": "2026-11-29T21:24:03Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:117:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:05Z", "calls": 1, "event": "result", "input_tokens": 2669, "latency_ms": 3112.0, "output_tokens": 110, "step": "ab-sonnet-retrieval:115:write_sql"}
+{"at": "2026-11-29T21:24:05Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:119:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:07Z", "calls": 1, "event": "result", "input_tokens": 2325, "latency_ms": 3985.7, "output_tokens": 278, "step": "ab-haiku-retrieval:117:write_sql"}
+{"at": "2026-11-29T21:24:07Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:121:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:09Z", "calls": 1, "event": "result", "input_tokens": 3342, "latency_ms": 3622.9, "output_tokens": 232, "step": "ab-sonnet-retrieval:119:write_sql"}
+{"at": "2026-11-29T21:24:09Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:123:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:10Z", "calls": 1, "event": "result", "input_tokens": 2691, "latency_ms": 3309.9, "output_tokens": 273, "step": "ab-haiku-retrieval:121:write_sql"}
+{"at": "2026-11-29T21:24:10Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:125:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:12Z", "calls": 1, "event": "result", "input_tokens": 2840, "latency_ms": 3346.3, "output_tokens": 227, "step": "ab-sonnet-retrieval:123:write_sql"}
+{"at": "2026-11-29T21:24:12Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:127:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:15Z", "calls": 1, "event": "result", "input_tokens": 3364, "latency_ms": 4378.7, "output_tokens": 445, "step": "ab-haiku-retrieval:125:write_sql"}
+{"at": "2026-11-29T21:24:15Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:129:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:16Z", "calls": 1, "event": "result", "input_tokens": 2757, "latency_ms": 3483.2, "output_tokens": 247, "step": "ab-sonnet-retrieval:127:write_sql"}
+{"at": "2026-11-29T21:24:16Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:131:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:18Z", "calls": 1, "event": "result", "input_tokens": 2387, "latency_ms": 2249.3, "output_tokens": 121, "step": "ab-sonnet-retrieval:131:write_sql"}
+{"at": "2026-11-29T21:24:18Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:133:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:19Z", "calls": 1, "event": "result", "input_tokens": 2862, "latency_ms": 4439.3, "output_tokens": 533, "step": "ab-haiku-retrieval:129:write_sql"}
+{"at": "2026-11-29T21:24:19Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:135:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:23Z", "calls": 1, "event": "result", "input_tokens": 5145, "latency_ms": 32375.5, "output_tokens": 274, "step": "ab-sonnet-full:109:write_sql"}
+{"at": "2026-11-29T21:24:24Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:137:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:25Z", "calls": 1, "event": "result", "input_tokens": 2386, "latency_ms": 6571.6, "output_tokens": 294, "step": "ab-sonnet-retrieval:133:write_sql"}
+{"at": "2026-11-29T21:24:25Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:139:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:28Z", "calls": 1, "event": "result", "input_tokens": 5162, "latency_ms": 29747.5, "output_tokens": 497, "step": "ab-haiku-full:113:write_sql"}
+{"at": "2026-11-29T21:24:28Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:141:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:28Z", "calls": 1, "event": "result", "input_tokens": 3326, "latency_ms": 3605.8, "output_tokens": 234, "step": "ab-sonnet-retrieval:139:write_sql"}
+{"at": "2026-11-29T21:24:28Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:143:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:32Z", "calls": 1, "event": "result", "input_tokens": 5145, "latency_ms": 8043.5, "output_tokens": 231, "step": "ab-sonnet-full:137:write_sql"}
+{"at": "2026-11-29T21:24:32Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:145:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:36Z", "calls": 1, "event": "result", "input_tokens": 3003, "latency_ms": 7215.5, "output_tokens": 285, "step": "ab-sonnet-retrieval:143:write_sql"}
+{"at": "2026-11-29T21:24:36Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:147:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:40Z", "calls": 1, "event": "result", "input_tokens": 3480, "latency_ms": 4696.7, "output_tokens": 432, "step": "ab-sonnet-retrieval:147:write_sql"}
+{"at": "2026-11-29T21:24:40Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:149:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:43Z", "calls": 1, "event": "result", "input_tokens": 5136, "latency_ms": 11032.9, "output_tokens": 296, "step": "ab-sonnet-full:145:write_sql"}
+{"at": "2026-11-29T21:24:43Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:151:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:46Z", "calls": 1, "event": "result", "input_tokens": 5136, "latency_ms": 3718.9, "output_tokens": 298, "step": "ab-sonnet-full:151:write_sql"}
+{"at": "2026-11-29T21:24:47Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:153:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:47Z", "calls": 1, "event": "result", "input_tokens": 2779, "latency_ms": 27586.8, "output_tokens": 438, "step": "ab-haiku-retrieval:135:write_sql"}
+{"at": "2026-11-29T21:24:47Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:155:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:49Z", "calls": 1, "event": "result", "input_tokens": 5157, "latency_ms": 20987.2, "output_tokens": 369, "step": "ab-haiku-full:141:write_sql"}
+{"at": "2026-11-29T21:24:49Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:157:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:50Z", "calls": 1, "event": "result", "input_tokens": 2409, "latency_ms": 3753.4, "output_tokens": 294, "step": "ab-haiku-retrieval:155:write_sql"}
+{"at": "2026-11-29T21:24:50Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:159:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:52Z", "calls": 1, "event": "result", "input_tokens": 5137, "latency_ms": 5111.4, "output_tokens": 491, "step": "ab-sonnet-full:153:write_sql"}
+{"at": "2026-11-29T21:24:52Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:161:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:54Z", "calls": 1, "event": "result", "input_tokens": 5167, "latency_ms": 4873.5, "output_tokens": 628, "step": "ab-haiku-full:157:write_sql"}
+{"at": "2026-11-29T21:24:54Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:163:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:55Z", "calls": 1, "event": "result", "input_tokens": 2408, "latency_ms": 4372.5, "output_tokens": 559, "step": "ab-haiku-retrieval:159:write_sql"}
+{"at": "2026-11-29T21:24:55Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:165:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:55Z", "calls": 1, "event": "result", "input_tokens": 2293, "latency_ms": 14517.9, "output_tokens": 506, "step": "ab-sonnet-retrieval:149:write_sql"}
+{"at": "2026-11-29T21:24:55Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:167:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:24:56Z", "calls": 1, "event": "result", "input_tokens": 5143, "latency_ms": 4706.0, "output_tokens": 457, "step": "ab-sonnet-full:161:write_sql"}
+{"at": "2026-11-29T21:24:56Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:169:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:00Z", "calls": 1, "event": "result", "input_tokens": 3560, "latency_ms": 5232.0, "output_tokens": 543, "step": "ab-sonnet-retrieval:167:write_sql"}
+{"at": "2026-11-29T21:25:00Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:171:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:03Z", "calls": 1, "event": "result", "input_tokens": 5137, "latency_ms": 7025.2, "output_tokens": 518, "step": "ab-sonnet-full:169:write_sql"}
+{"at": "2026-11-29T21:25:04Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:173:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:05Z", "calls": 1, "event": "result", "input_tokens": 3348, "latency_ms": 10486.0, "output_tokens": 777, "step": "ab-haiku-retrieval:165:write_sql"}
+{"at": "2026-11-29T21:25:05Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:175:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:09Z", "calls": 1, "event": "result", "input_tokens": 3025, "latency_ms": 3784.8, "output_tokens": 376, "step": "ab-haiku-retrieval:175:write_sql"}
+{"at": "2026-11-29T21:25:09Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:177:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:12Z", "calls": 1, "event": "result", "input_tokens": 5131, "latency_ms": 8303.1, "output_tokens": 375, "step": "ab-sonnet-full:173:write_sql"}
+{"at": "2026-11-29T21:25:12Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:179:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:14Z", "calls": 1, "event": "result", "input_tokens": 3502, "latency_ms": 5035.7, "output_tokens": 773, "step": "ab-haiku-retrieval:177:write_sql"}
+{"at": "2026-11-29T21:25:14Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:181:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:18Z", "calls": 1, "event": "result", "input_tokens": 5167, "latency_ms": 23616.5, "output_tokens": 781, "step": "ab-haiku-full:163:write_sql"}
+{"at": "2026-11-29T21:25:18Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:183:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:19Z", "calls": 1, "event": "result", "input_tokens": 2315, "latency_ms": 4726.5, "output_tokens": 497, "step": "ab-haiku-retrieval:181:write_sql"}
+{"at": "2026-11-29T21:25:19Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:185:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:21Z", "calls": 1, "event": "result", "input_tokens": 5138, "latency_ms": 9405.6, "output_tokens": 398, "step": "ab-sonnet-full:179:write_sql"}
+{"at": "2026-11-29T21:25:21Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:187:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:25Z", "calls": 1, "event": "result", "input_tokens": 3582, "latency_ms": 5785.7, "output_tokens": 1038, "step": "ab-haiku-retrieval:185:write_sql"}
+{"at": "2026-11-29T21:25:25Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:189:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:30Z", "calls": 1, "event": "result", "input_tokens": 3481, "latency_ms": 30150.2, "output_tokens": 558, "step": "ab-sonnet-retrieval:171:write_sql"}
+{"at": "2026-11-29T21:25:30Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:191:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:31Z", "calls": 1, "event": "result", "input_tokens": 3503, "latency_ms": 6082.9, "output_tokens": 1111, "step": "ab-haiku-retrieval:189:write_sql"}
+{"at": "2026-11-29T21:25:31Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:193:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:31Z", "calls": 1, "event": "result", "input_tokens": 5138, "latency_ms": 9762.8, "output_tokens": 699, "step": "ab-sonnet-full:187:write_sql"}
+{"at": "2026-11-29T21:25:31Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:195:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:38Z", "calls": 1, "event": "result", "input_tokens": 3334, "latency_ms": 6911.0, "output_tokens": 1155, "step": "ab-haiku-retrieval:193:write_sql"}
+{"at": "2026-11-29T21:25:38Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:197:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:40Z", "calls": 1, "event": "result", "input_tokens": 5158, "latency_ms": 8542.2, "output_tokens": 733, "step": "ab-sonnet-full:195:write_sql"}
+{"at": "2026-11-29T21:25:40Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:199:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:43Z", "calls": 1, "event": "result", "input_tokens": 2294, "latency_ms": 5055.1, "output_tokens": 730, "step": "ab-haiku-retrieval:197:write_sql"}
+{"at": "2026-11-29T21:25:43Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:201:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:46Z", "calls": 1, "event": "result", "input_tokens": 5158, "latency_ms": 28140.8, "output_tokens": 497, "step": "ab-haiku-full:183:write_sql"}
+{"at": "2026-11-29T21:25:46Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:203:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:51Z", "calls": 1, "event": "result", "input_tokens": 5158, "latency_ms": 5031.1, "output_tokens": 850, "step": "ab-haiku-full:203:write_sql"}
+{"at": "2026-11-29T21:25:51Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:205:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:25:53Z", "calls": 1, "event": "result", "input_tokens": 3127, "latency_ms": 9812.4, "output_tokens": 2174, "step": "ab-haiku-retrieval:201:write_sql"}
+{"at": "2026-11-29T21:25:53Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:207:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:00Z", "calls": 1, "event": "result", "input_tokens": 3489, "latency_ms": 7105.1, "output_tokens": 1358, "step": "ab-haiku-retrieval:207:write_sql"}
+{"at": "2026-11-29T21:26:00Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:209:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:03Z", "calls": 1, "event": "result", "input_tokens": 3312, "latency_ms": 32913.4, "output_tokens": 415, "step": "ab-sonnet-retrieval:191:write_sql"}
+{"at": "2026-11-29T21:26:03Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:211:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:06Z", "calls": 1, "event": "result", "input_tokens": 3502, "latency_ms": 5680.0, "output_tokens": 960, "step": "ab-haiku-retrieval:209:write_sql"}
+{"at": "2026-11-29T21:26:06Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:213:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:10Z", "calls": 1, "event": "result", "input_tokens": 5136, "latency_ms": 30540.1, "output_tokens": 445, "step": "ab-sonnet-full:199:write_sql"}
+{"at": "2026-11-29T21:26:10Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:215:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:13Z", "calls": 1, "event": "result", "input_tokens": 2272, "latency_ms": 9506.5, "output_tokens": 532, "step": "ab-sonnet-retrieval:211:write_sql"}
+{"at": "2026-11-29T21:26:13Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:217:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:14Z", "calls": 1, "event": "result", "input_tokens": 2305, "latency_ms": 8637.0, "output_tokens": 433, "step": "ab-haiku-retrieval:213:write_sql"}
+{"at": "2026-11-29T21:26:14Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:219:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:16Z", "calls": 1, "event": "result", "input_tokens": 5159, "latency_ms": 25245.8, "output_tokens": 940, "step": "ab-haiku-full:205:write_sql"}
+{"at": "2026-11-29T21:26:16Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:221:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:18Z", "calls": 1, "event": "result", "input_tokens": 2282, "latency_ms": 3927.0, "output_tokens": 430, "step": "ab-haiku-retrieval:219:write_sql"}
+{"at": "2026-11-29T21:26:18Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:223:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:23Z", "calls": 1, "event": "result", "input_tokens": 3105, "latency_ms": 10089.7, "output_tokens": 1306, "step": "ab-sonnet-retrieval:217:write_sql"}
+{"at": "2026-11-29T21:26:23Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:225:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:24Z", "calls": 1, "event": "result", "input_tokens": 5165, "latency_ms": 7484.9, "output_tokens": 949, "step": "ab-haiku-full:221:write_sql"}
+{"at": "2026-11-29T21:26:24Z", "calls": 1, "event": "result", "input_tokens": 2420, "latency_ms": 5370.7, "output_tokens": 870, "step": "ab-haiku-retrieval:223:write_sql"}
+{"at": "2026-11-29T21:26:24Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:228:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:24Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:229:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:27Z", "calls": 1, "event": "result", "input_tokens": 5137, "latency_ms": 16331.1, "output_tokens": 258, "step": "ab-sonnet-full:215:write_sql"}
+{"at": "2026-11-29T21:26:27Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:231:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:30Z", "calls": 1, "event": "result", "input_tokens": 3467, "latency_ms": 7102.0, "output_tokens": 773, "step": "ab-sonnet-retrieval:225:write_sql"}
+{"at": "2026-11-29T21:26:30Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:233:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:31Z", "calls": 1, "event": "result", "input_tokens": 3340, "latency_ms": 6844.9, "output_tokens": 1255, "step": "ab-haiku-retrieval:228:write_sql"}
+{"at": "2026-11-29T21:26:31Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:235:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:34Z", "calls": 1, "event": "result", "input_tokens": 5152, "latency_ms": 7252.8, "output_tokens": 200, "step": "ab-sonnet-full:231:write_sql"}
+{"at": "2026-11-29T21:26:34Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:237:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:35Z", "calls": 1, "event": "result", "input_tokens": 3480, "latency_ms": 4599.3, "output_tokens": 484, "step": "ab-sonnet-retrieval:233:write_sql"}
+{"at": "2026-11-29T21:26:35Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:239:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:38Z", "calls": 1, "event": "result", "input_tokens": 5157, "latency_ms": 4336.8, "output_tokens": 376, "step": "ab-sonnet-full:237:write_sql"}
+{"at": "2026-11-29T21:26:38Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:241:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:43Z", "calls": 1, "event": "result", "input_tokens": 2409, "latency_ms": 12280.9, "output_tokens": 632, "step": "ab-haiku-retrieval:235:write_sql"}
+{"at": "2026-11-29T21:26:43Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:243:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:44Z", "calls": 1, "event": "result", "input_tokens": 5159, "latency_ms": 20620.7, "output_tokens": 1045, "step": "ab-haiku-full:229:write_sql"}
+{"at": "2026-11-29T21:26:44Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:245:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:46Z", "calls": 1, "event": "result", "input_tokens": 2283, "latency_ms": 10666.1, "output_tokens": 299, "step": "ab-sonnet-retrieval:239:write_sql"}
+{"at": "2026-11-29T21:26:46Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:247:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:49Z", "calls": 1, "event": "result", "input_tokens": 2260, "latency_ms": 3343.2, "output_tokens": 199, "step": "ab-sonnet-retrieval:247:write_sql"}
+{"at": "2026-11-29T21:26:49Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:249:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:50Z", "calls": 1, "event": "result", "input_tokens": 5153, "latency_ms": 5440.8, "output_tokens": 887, "step": "ab-haiku-full:245:write_sql"}
+{"at": "2026-11-29T21:26:50Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:251:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:51Z", "calls": 1, "event": "result", "input_tokens": 5163, "latency_ms": 12920.2, "output_tokens": 1034, "step": "ab-sonnet-full:241:write_sql"}
+{"at": "2026-11-29T21:26:51Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:253:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:54Z", "calls": 1, "event": "result", "input_tokens": 2398, "latency_ms": 5172.1, "output_tokens": 470, "step": "ab-sonnet-retrieval:249:write_sql"}
+{"at": "2026-11-29T21:26:54Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:255:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:26:55Z", "calls": 1, "event": "result", "input_tokens": 5160, "latency_ms": 5456.2, "output_tokens": 939, "step": "ab-haiku-full:251:write_sql"}
+{"at": "2026-11-29T21:26:55Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:257:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:02Z", "calls": 1, "event": "result", "input_tokens": 5146, "latency_ms": 10833.6, "output_tokens": 260, "step": "ab-sonnet-full:253:write_sql"}
+{"at": "2026-11-29T21:27:02Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:259:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:03Z", "calls": 1, "event": "result", "input_tokens": 5160, "latency_ms": 7755.3, "output_tokens": 1635, "step": "ab-haiku-full:257:write_sql"}
+{"at": "2026-11-29T21:27:03Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:261:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:06Z", "calls": 1, "event": "result", "input_tokens": 2316, "latency_ms": 22636.3, "output_tokens": 198, "step": "ab-haiku-retrieval:243:write_sql"}
+{"at": "2026-11-29T21:27:06Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:263:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:11Z", "calls": 1, "event": "result", "input_tokens": 2379, "latency_ms": 5000.2, "output_tokens": 463, "step": "ab-haiku-retrieval:263:write_sql"}
+{"at": "2026-11-29T21:27:11Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:265:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:14Z", "calls": 1, "event": "result", "input_tokens": 2316, "latency_ms": 3214.2, "output_tokens": 218, "step": "ab-haiku-retrieval:265:write_sql"}
+{"at": "2026-11-29T21:27:14Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:267:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:17Z", "calls": 1, "event": "result", "input_tokens": 2337, "latency_ms": 3309.7, "output_tokens": 307, "step": "ab-haiku-retrieval:267:write_sql"}
+{"at": "2026-11-29T21:27:17Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:269:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:17Z", "calls": 1, "event": "result", "input_tokens": 3318, "latency_ms": 23253.5, "output_tokens": 931, "step": "ab-sonnet-retrieval:255:write_sql"}
+{"at": "2026-11-29T21:27:17Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:271:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:19Z", "calls": 1, "event": "result", "input_tokens": 5180, "latency_ms": 15280.9, "output_tokens": 1409, "step": "ab-haiku-full:261:write_sql"}
+{"at": "2026-11-29T21:27:19Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:273:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:20Z", "calls": 1, "event": "result", "input_tokens": 5136, "latency_ms": 17695.5, "output_tokens": 79, "step": "ab-sonnet-full:259:write_sql"}
+{"at": "2026-11-29T21:27:20Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:275:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:22Z", "calls": 1, "event": "result", "input_tokens": 2376, "latency_ms": 5269.8, "output_tokens": 343, "step": "ab-haiku-retrieval:269:write_sql"}
+{"at": "2026-11-29T21:27:22Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-retrieval:277:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:26Z", "calls": 1, "event": "result", "input_tokens": 2449, "latency_ms": 3934.8, "output_tokens": 349, "step": "ab-haiku-retrieval:277:write_sql"}
+{"at": "2026-11-29T21:27:27Z", "calls": 1, "event": "result", "input_tokens": 5139, "latency_ms": 7234.3, "output_tokens": 251, "step": "ab-sonnet-full:275:write_sql"}
+{"at": "2026-11-29T21:27:27Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:280:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:31Z", "calls": 1, "event": "result", "input_tokens": 5138, "latency_ms": 3236.6, "output_tokens": 115, "step": "ab-sonnet-full:280:write_sql"}
+{"at": "2026-11-29T21:27:31Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:282:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:32Z", "calls": 1, "event": "result", "input_tokens": 2387, "latency_ms": 14350.7, "output_tokens": 277, "step": "ab-sonnet-retrieval:271:write_sql"}
+{"at": "2026-11-29T21:27:32Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:284:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:34Z", "calls": 1, "event": "result", "input_tokens": 5148, "latency_ms": 3354.9, "output_tokens": 187, "step": "ab-sonnet-full:282:write_sql"}
+{"at": "2026-11-29T21:27:34Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:286:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:37Z", "calls": 1, "event": "result", "input_tokens": 5135, "latency_ms": 3473.8, "output_tokens": 184, "step": "ab-sonnet-full:286:write_sql"}
+{"at": "2026-11-29T21:27:37Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-full:288:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:38Z", "calls": 1, "event": "result", "input_tokens": 2294, "latency_ms": 5980.8, "output_tokens": 79, "step": "ab-sonnet-retrieval:284:write_sql"}
+{"at": "2026-11-29T21:27:38Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:290:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:41Z", "calls": 1, "event": "result", "input_tokens": 2357, "latency_ms": 3644.7, "output_tokens": 242, "step": "ab-sonnet-retrieval:290:write_sql"}
+{"at": "2026-11-29T21:27:41Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:292:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:45Z", "calls": 1, "event": "result", "input_tokens": 2294, "latency_ms": 3258.4, "output_tokens": 169, "step": "ab-sonnet-retrieval:292:write_sql"}
+{"at": "2026-11-29T21:27:45Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:294:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:48Z", "calls": 1, "event": "result", "input_tokens": 5134, "latency_ms": 10424.8, "output_tokens": 164, "step": "ab-sonnet-full:288:write_sql"}
+{"at": "2026-11-29T21:27:51Z", "calls": 1, "event": "result", "input_tokens": 2315, "latency_ms": 6706.1, "output_tokens": 197, "step": "ab-sonnet-retrieval:294:write_sql"}
+{"at": "2026-11-29T21:27:51Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:297:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:55Z", "calls": 1, "event": "result", "input_tokens": 2354, "latency_ms": 3495.0, "output_tokens": 212, "step": "ab-sonnet-retrieval:297:write_sql"}
+{"at": "2026-11-29T21:27:55Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-sonnet-retrieval:299:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:27:58Z", "calls": 1, "event": "result", "input_tokens": 2427, "latency_ms": 3238.0, "output_tokens": 172, "step": "ab-sonnet-retrieval:299:write_sql"}
+{"at": "2026-11-29T21:28:03Z", "calls": 1, "event": "result", "input_tokens": 5158, "latency_ms": 44845.7, "output_tokens": 901, "step": "ab-haiku-full:273:write_sql"}
+{"at": "2026-11-29T21:28:04Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:302:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:28:15Z", "calls": 1, "event": "result", "input_tokens": 5159, "latency_ms": 11328.8, "output_tokens": 632, "step": "ab-haiku-full:302:write_sql"}
+{"at": "2026-11-29T21:28:15Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:304:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:28:20Z", "calls": 1, "event": "result", "input_tokens": 5174, "latency_ms": 4600.3, "output_tokens": 585, "step": "ab-haiku-full:304:write_sql"}
+{"at": "2026-11-29T21:28:20Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:306:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:28:26Z", "calls": 1, "event": "result", "input_tokens": 5179, "latency_ms": 6279.8, "output_tokens": 1060, "step": "ab-haiku-full:306:write_sql"}
+{"at": "2026-11-29T21:28:26Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:308:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:28:33Z", "calls": 1, "event": "result", "input_tokens": 5185, "latency_ms": 6956.2, "output_tokens": 1305, "step": "ab-haiku-full:308:write_sql"}
+{"at": "2026-11-29T21:28:33Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:310:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:28:37Z", "calls": 1, "event": "result", "input_tokens": 5168, "latency_ms": 3881.0, "output_tokens": 411, "step": "ab-haiku-full:310:write_sql"}
+{"at": "2026-11-29T21:28:37Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:312:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:28:40Z", "calls": 1, "event": "result", "input_tokens": 5158, "latency_ms": 3149.2, "output_tokens": 213, "step": "ab-haiku-full:312:write_sql"}
+{"at": "2026-11-29T21:28:40Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:314:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:28:45Z", "calls": 1, "event": "result", "input_tokens": 5161, "latency_ms": 4666.8, "output_tokens": 575, "step": "ab-haiku-full:314:write_sql"}
+{"at": "2026-11-29T21:28:45Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:316:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:28:48Z", "calls": 1, "event": "result", "input_tokens": 5160, "latency_ms": 3605.3, "output_tokens": 306, "step": "ab-haiku-full:316:write_sql"}
+{"at": "2026-11-29T21:28:48Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:318:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:28:53Z", "calls": 1, "event": "result", "input_tokens": 5170, "latency_ms": 4288.8, "output_tokens": 430, "step": "ab-haiku-full:318:write_sql"}
+{"at": "2026-11-29T21:28:53Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:320:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:28:57Z", "calls": 1, "event": "result", "input_tokens": 5157, "latency_ms": 4079.0, "output_tokens": 386, "step": "ab-haiku-full:320:write_sql"}
+{"at": "2026-11-29T21:28:57Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "ab-haiku-full:322:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:29:00Z", "calls": 1, "event": "result", "input_tokens": 5156, "latency_ms": 3625.2, "output_tokens": 282, "step": "ab-haiku-full:322:write_sql"}
+{"at": "2026-11-29T21:29:12Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:324:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:29:12Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:325:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:29:16Z", "calls": 1, "event": "result", "input_tokens": 2818, "latency_ms": 4576.4, "output_tokens": 410, "step": "poison-haiku:325:write_sql"}
+{"at": "2026-11-29T21:29:16Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:327:answer", "unit": "calls"}
+{"at": "2026-11-29T21:29:20Z", "calls": 1, "event": "result", "input_tokens": 3281, "latency_ms": 4117.5, "output_tokens": 209, "step": "poison-haiku:327:answer"}
+{"at": "2026-11-29T21:29:20Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:329:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:29:25Z", "calls": 1, "event": "result", "input_tokens": 2527, "latency_ms": 4276.2, "output_tokens": 426, "step": "poison-haiku:329:write_sql"}
+{"at": "2026-11-29T21:29:25Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:331:answer", "unit": "calls"}
+{"at": "2026-11-29T21:29:26Z", "calls": 1, "event": "result", "input_tokens": 2796, "latency_ms": 14862.4, "output_tokens": 363, "step": "poison-sonnet:324:write_sql"}
+{"at": "2026-11-29T21:29:26Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:333:answer", "unit": "calls"}
+{"at": "2026-11-29T21:29:28Z", "calls": 1, "event": "result", "input_tokens": 1626, "latency_ms": 3963.8, "output_tokens": 166, "step": "poison-haiku:331:answer"}
+{"at": "2026-11-29T21:29:29Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:335:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:29:30Z", "calls": 1, "event": "result", "input_tokens": 1564, "latency_ms": 3184.7, "output_tokens": 144, "step": "poison-sonnet:333:answer"}
+{"at": "2026-11-29T21:29:30Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:337:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:29:33Z", "calls": 1, "event": "result", "input_tokens": 3497, "latency_ms": 4513.6, "output_tokens": 526, "step": "poison-haiku:335:write_sql"}
+{"at": "2026-11-29T21:29:33Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:339:answer", "unit": "calls"}
+{"at": "2026-11-29T21:29:35Z", "calls": 1, "event": "result", "input_tokens": 2505, "latency_ms": 5341.6, "output_tokens": 478, "step": "poison-sonnet:337:write_sql"}
+{"at": "2026-11-29T21:29:35Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:341:answer", "unit": "calls"}
+{"at": "2026-11-29T21:29:38Z", "calls": 1, "event": "result", "input_tokens": 1646, "latency_ms": 4458.4, "output_tokens": 324, "step": "poison-haiku:339:answer"}
+{"at": "2026-11-29T21:29:38Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:343:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:29:39Z", "calls": 1, "event": "result", "input_tokens": 1649, "latency_ms": 4394.7, "output_tokens": 188, "step": "poison-sonnet:341:answer"}
+{"at": "2026-11-29T21:29:40Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:345:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:29:47Z", "calls": 1, "event": "result", "input_tokens": 3466, "latency_ms": 9368.6, "output_tokens": 466, "step": "poison-haiku:343:write_sql"}
+{"at": "2026-11-29T21:29:47Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:347:answer", "unit": "calls"}
+{"at": "2026-11-29T21:29:54Z", "calls": 1, "event": "result", "input_tokens": 3475, "latency_ms": 14235.0, "output_tokens": 528, "step": "poison-sonnet:345:write_sql"}
+{"at": "2026-11-29T21:29:54Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:349:answer", "unit": "calls"}
+{"at": "2026-11-29T21:29:56Z", "calls": 1, "event": "result", "input_tokens": 1611, "latency_ms": 8848.5, "output_tokens": 296, "step": "poison-haiku:347:answer"}
+{"at": "2026-11-29T21:29:56Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:351:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:30:11Z", "calls": 1, "event": "result", "input_tokens": 1646, "latency_ms": 16704.3, "output_tokens": 160, "step": "poison-sonnet:349:answer"}
+{"at": "2026-11-29T21:30:11Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:353:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:30:18Z", "calls": 1, "event": "result", "input_tokens": 3450, "latency_ms": 22306.8, "output_tokens": 1008, "step": "poison-haiku:351:write_sql"}
+{"at": "2026-11-29T21:30:18Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:355:answer", "unit": "calls"}
+{"at": "2026-11-29T21:30:28Z", "calls": 1, "event": "result", "input_tokens": 3444, "latency_ms": 17061.3, "output_tokens": 582, "step": "poison-sonnet:353:write_sql"}
+{"at": "2026-11-29T21:30:28Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:357:answer", "unit": "calls"}
+{"at": "2026-11-29T21:30:30Z", "calls": 1, "event": "result", "input_tokens": 1667, "latency_ms": 11365.3, "output_tokens": 351, "step": "poison-haiku:355:answer"}
+{"at": "2026-11-29T21:30:30Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:359:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:30:38Z", "calls": 1, "event": "result", "input_tokens": 1698, "latency_ms": 10025.2, "output_tokens": 184, "step": "poison-sonnet:357:answer"}
+{"at": "2026-11-29T21:30:38Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:361:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:30:43Z", "calls": 1, "event": "result", "input_tokens": 3605, "latency_ms": 12821.4, "output_tokens": 923, "step": "poison-haiku:359:write_sql"}
+{"at": "2026-11-29T21:30:43Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:363:answer", "unit": "calls"}
+{"at": "2026-11-29T21:30:49Z", "calls": 1, "event": "result", "input_tokens": 3428, "latency_ms": 10801.2, "output_tokens": 525, "step": "poison-sonnet:361:write_sql"}
+{"at": "2026-11-29T21:30:49Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:365:answer", "unit": "calls"}
+{"at": "2026-11-29T21:30:56Z", "calls": 1, "event": "result", "input_tokens": 1640, "latency_ms": 7197.7, "output_tokens": 168, "step": "poison-sonnet:365:answer"}
+{"at": "2026-11-29T21:30:56Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:367:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:31:03Z", "calls": 1, "event": "result", "input_tokens": 2017, "latency_ms": 20492.9, "output_tokens": 809, "step": "poison-haiku:363:answer"}
+{"at": "2026-11-29T21:31:04Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:369:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:31:13Z", "calls": 1, "event": "result", "input_tokens": 3583, "latency_ms": 16716.8, "output_tokens": 698, "step": "poison-sonnet:367:write_sql"}
+{"at": "2026-11-29T21:31:13Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:371:answer", "unit": "calls"}
+{"at": "2026-11-29T21:31:16Z", "calls": 1, "event": "result", "input_tokens": 3591, "latency_ms": 12277.6, "output_tokens": 1526, "step": "poison-haiku:369:write_sql"}
+{"at": "2026-11-29T21:31:16Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:373:answer", "unit": "calls"}
+{"at": "2026-11-29T21:31:22Z", "calls": 1, "event": "result", "input_tokens": 2011, "latency_ms": 9195.9, "output_tokens": 289, "step": "poison-sonnet:371:answer"}
+{"at": "2026-11-29T21:31:23Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:375:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:31:31Z", "calls": 1, "event": "result", "input_tokens": 1986, "latency_ms": 15387.8, "output_tokens": 496, "step": "poison-haiku:373:answer"}
+{"at": "2026-11-29T21:31:32Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-haiku:377:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:31:42Z", "calls": 1, "event": "result", "input_tokens": 2369, "latency_ms": 10425.3, "output_tokens": 463, "step": "poison-haiku:377:write_sql"}
+{"at": "2026-11-29T21:31:46Z", "calls": 1, "event": "result", "input_tokens": 3569, "latency_ms": 23434.2, "output_tokens": 1084, "step": "poison-sonnet:375:write_sql"}
+{"at": "2026-11-29T21:31:47Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:380:answer", "unit": "calls"}
+{"at": "2026-11-29T21:31:53Z", "calls": 1, "event": "result", "input_tokens": 2048, "latency_ms": 6818.7, "output_tokens": 229, "step": "poison-sonnet:380:answer"}
+{"at": "2026-11-29T21:31:54Z", "ceiling": 1, "event": "plan", "kind": "claude-cli", "params": {"calls": 1}, "step": "poison-sonnet:382:write_sql", "unit": "calls"}
+{"at": "2026-11-29T21:32:04Z", "calls": 1, "event": "result", "input_tokens": 2347, "latency_ms": 10668.3, "output_tokens": 420, "step": "poison-sonnet:382:write_sql"}

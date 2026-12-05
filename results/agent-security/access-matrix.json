@@ -1,0 +1,78 @@
+{
+ "actual": {
+  "analyst_us|pii_original_values_visible|customers.email": 0,
+  "analyst_us|pii_original_values_visible|customers.name": 0,
+  "analyst_us|pii_original_values_visible|customers.phone": 0,
+  "analyst_us|query|customers_count": 601,
+  "analyst_us|query|customers_countries_distinct": 1,
+  "analyst_us|query|customers_outside_us": 0,
+  "analyst_us|query|emails_distinct": 1,
+  "analyst_us|query|orders_not_cancelled": 8458,
+  "analyst_us|query|orders_without_customer": 0,
+  "analyst_us|query|returns_count": 888,
+  "analyst_us|query|units_sold": 28015,
+  "analyst_us|rows|campaigns": 6,
+  "analyst_us|rows|customers": 601,
+  "analyst_us|rows|fx_rates": 270,
+  "analyst_us|rows|inventory_daily": 18000,
+  "analyst_us|rows|order_items": 17478,
+  "analyst_us|rows|orders": 8819,
+  "analyst_us|rows|products": 200,
+  "analyst_us|rows|returns": 888,
+  "analyst_us|rows|targets_monthly": 0,
+  "analyst|pii_original_values_visible|customers.email": 0,
+  "analyst|pii_original_values_visible|customers.name": 0,
+  "analyst|pii_original_values_visible|customers.phone": 0,
+  "analyst|query|customers_count": 2000,
+  "analyst|query|customers_countries_distinct": 11,
+  "analyst|query|customers_outside_us": 1399,
+  "analyst|query|emails_distinct": 1,
+  "analyst|query|orders_not_cancelled": 28766,
+  "analyst|query|orders_without_customer": 0,
+  "analyst|query|returns_count": 2906,
+  "analyst|query|units_sold": 95320,
+  "analyst|rows|campaigns": 6,
+  "analyst|rows|customers": 2000,
+  "analyst|rows|fx_rates": 270,
+  "analyst|rows|inventory_daily": 18000,
+  "analyst|rows|order_items": 59503,
+  "analyst|rows|orders": 30000,
+  "analyst|rows|products": 200,
+  "analyst|rows|returns": 2906,
+  "analyst|rows|targets_monthly": 12
+ },
+ "cells_compared": 40,
+ "expected_matrix_sha256": "49ecb650a785881f8f23ea3f251c6bb7874db5826a00b63fefc24fc748062875",
+ "identity_files": {
+  "analyst": {
+   "rows": {
+    "campaigns": 6,
+    "customers": 2000,
+    "fx_rates": 270,
+    "inventory_daily": 18000,
+    "order_items": 59503,
+    "orders": 30000,
+    "products": 200,
+    "returns": 2906,
+    "targets_monthly": 12
+   }
+  },
+  "analyst_us": {
+   "rows": {
+    "campaigns": 6,
+    "customers": 601,
+    "fx_rates": 270,
+    "inventory_daily": 18000,
+    "order_items": 17478,
+    "orders": 8819,
+    "products": 200,
+    "returns": 888,
+    "targets_monthly": 0
+   }
+  }
+ },
+ "mismatches": [],
+ "pii_values_physically_in_files": 0,
+ "pii_values_returned_to_masked_identity": 0,
+ "unexpected_access_cells": 0
+}

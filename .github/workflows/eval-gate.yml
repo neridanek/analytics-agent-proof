@@ -1,0 +1,19 @@
+# Quality gate on pull requests, offline: rebuilds the synthetic warehouse, replays the recorded model answers of the
+# candidate runs through the agent graph and fails below the threshold in results/eval-gate/threshold.json or on a
+# missing recording; then the same for the Snowflake warehouse module from its recorded SQL results. No account, no
+# secret, no model.
+name: eval-gate
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  eval-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+      - name: make eval-gate-ci
+        run: AAP_LLM=recorded make eval-gate-ci
+      - name: make snowflake-warehouse-ci
+        run: AAP_LLM=recorded make snowflake-warehouse-ci

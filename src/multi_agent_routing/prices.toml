@@ -1,0 +1,20 @@
+# Anthropic list prices, USD per 1 000 000 tokens, standard (global) routing, prompts up to 100 000 tokens.
+# Read 2026-11-29T22:58Z from https://platform.claude.com/docs/en/about-claude/pricing (the page the old docs.anthropic.com URL
+# redirects to), table "Model pricing", rows "Claude Haiku 5.5 (for prompts up to 100,000 tokens)" and "Claude Sonnet 5.5".
+# The runs go through a subscription (`claude -p`), so no USD is ever billed: these prices only turn measured tokens into a
+# price-list equivalent. Every input token (cache reads and writes included, the CLI does not split them) is priced at the
+# base input rate, which is an upper bound for both models.
+[meta]
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+read_at = "2026-11-29T22:58:00Z"
+label = "price-list"
+
+[models.haiku]
+model_id = "claude-haiku-5-5"
+input_usd_per_mtok = 0.10
+output_usd_per_mtok = 0.50
+
+[models.sonnet]
+model_id = "claude-sonnet-5-5"
+input_usd_per_mtok = 2.00
+output_usd_per_mtok = 10.00

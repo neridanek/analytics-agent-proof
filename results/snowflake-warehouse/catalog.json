@@ -1,0 +1,33 @@
+{
+ "columns": 2753,
+ "pit_views_excluded": 143,
+ "recall": {
+  "intents": 44,
+  "k": 5,
+  "misses": [
+   {
+    "gold": [
+     "SEC_METRICS_TIMESERIES"
+    ],
+    "id": "apple_fy2024_net_sales",
+    "missed": [
+     "SEC_METRICS_TIMESERIES"
+    ]
+   },
+   {
+    "gold": [
+     "SEC_CIK_INDEX"
+    ],
+    "id": "microsoft_state",
+    "missed": [
+     "SEC_CIK_INDEX"
+    ]
+   }
+  ],
+  "random_recall_all_at_k": 0.021834061135371178,
+  "recall_all_at_k": 0.9545454545454546,
+  "recall_views_at_k": 0.9545454545454546,
+  "views": 229
+ },
+ "views": 229
+}

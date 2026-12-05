@@ -1,0 +1,4 @@
+{"at": "2026-11-29T20:57:44Z", "ceiling": 0.005852, "event": "plan", "kind": "lambda", "params": {"invocations": 174, "usd": 0.005852}, "step": "apply-calls-destroy", "unit": "usd"}
+{"at": "2026-11-29T20:58:29Z", "destroy_confirmed": true, "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>", "event": "result", "step": "apply-calls-destroy"}
+{"at": "2026-11-29T21:07:54Z", "ceiling": 0.005852, "event": "plan", "kind": "lambda", "params": {"invocations": 174, "usd": 0.005852}, "step": "apply-calls-destroy", "unit": "usd"}
+{"at": "2026-11-29T21:09:59Z", "destroy_confirmed": true, "error": null, "event": "result", "step": "apply-calls-destroy"}

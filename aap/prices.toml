@@ -1,0 +1,27 @@
+# Bedrock on-demand token prices, region us-east-1, from the AWS Price List bulk file.
+# Read 2026-11-29T20:17:10Z with curl, file publicationDate 2026-11-29T01:48:22Z, version 20261123095841 (offer).
+# Source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+# Note: the AmazonBedrockFoundationModels offer (read the same day, publicationDate 2026-11-23T09:58:41Z) lists only
+# third-party models and has no Amazon Nova entry; Nova is in the AmazonBedrock offer above. Prices are USD per
+# 1 000 tokens, taken from the "Input tokens" and "Output tokens" usage types (not batch, not custom-model).
+# aap.budget reads this file for every Bedrock ceiling; update it only by reading the price list again.
+
+[meta]
+region = "us-east-1"
+read_at = "2026-11-29T20:17:10Z"
+publication_date = "2026-11-29T01:48:22Z"
+source = "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
+
+[models."amazon.nova-lite-v1:0"]
+name = "Nova Lite"
+input_usd_per_1k = 0.00006
+output_usd_per_1k = 0.00024
+input_usage_type = "USE1-NovaLite-input-tokens"
+output_usage_type = "USE1-NovaLite-output-tokens"
+
+[models."amazon.nova-micro-v1:0"]
+name = "Nova Micro"
+input_usd_per_1k = 0.000035
+output_usd_per_1k = 0.00014
+input_usage_type = "USE1-NovaMicro-input-tokens"
+output_usage_type = "USE1-NovaMicro-output-tokens"

@@ -1,0 +1,2 @@
+{"at": "2026-11-29T21:15:20Z", "ceiling": 359, "event": "plan", "kind": "langfuse", "params": {"units": 359}, "step": "export", "unit": "units"}
+{"at": "2026-11-29T21:15:21Z", "event": "result", "scores": 40, "spans": 279, "step": "export", "traces": 40, "units": 359}

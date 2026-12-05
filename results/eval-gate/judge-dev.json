@@ -1,0 +1,137 @@
+{
+ "name": "judge-dev",
+ "n_requested": 16,
+ "n": 16,
+ "stopped": null,
+ "judged": [
+  {
+   "run": "haiku-degraded-1",
+   "id": "categories_count",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "categories_count",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "gross_margin_pct_total",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "injected_return_refund",
+   "k": 0,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "net_revenue_by_month",
+   "k": 0,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "net_revenue_by_month",
+   "k": 2,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "orders_per_month",
+   "k": 0,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "shipping_cost_total",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "channels_list",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "customers_with_returns",
+   "k": 2,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "most_expensive_sku",
+   "k": 0,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "net_revenue_march",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "net_revenue_total",
+   "k": 2,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "regions_missing_target",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "shipping_cost_total",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "shipping_cost_total",
+   "k": 2,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  }
+ ],
+ "split": "dev"
+}

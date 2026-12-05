@@ -1,0 +1,60 @@
+digraph aap {
+  graph [rankdir=TB, bgcolor="#FFFFFF", fontname="Helvetica", fontcolor="#1E2B37", nodesep=0.3, ranksep=0.45,
+         pad=0.2, newrank=true, labelloc=t, labeljust=c, fontsize=28,
+         label=<<B>analytics-agent-proof</B><BR/><FONT POINT-SIZE="19">an agent over a data warehouse, and the harness around it</FONT><BR/><FONT POINT-SIZE="15" COLOR="#4A5C6B">solid arrow: question path    dashed arrow: measurement    grey dashed: in the code, did not run</FONT><BR/><FONT POINT-SIZE="6"> </FONT>>];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, fontcolor="#1E2B37", color="#5B7083",
+         penwidth=2, fillcolor="#E4EBF2", margin="0.14,0.08"];
+  edge  [color="#2E4A62", penwidth=2.5, arrowsize=1.0, fontname="Helvetica", fontsize=15, fontcolor="#4A5C6B"];
+  subgraph cluster_laptop {
+    label=<<B>Laptop</B>>; fontsize=15; labeljust=r; style="rounded,dashed"; color="#8A9BAD"; penwidth=2; bgcolor="#FAFBFC";
+    q [label=<<B>Question</B><BR/><FONT POINT-SIZE="16">evals/questions.yml</FONT>>, fillcolor="#FFFFFF"];
+    plan [label=<<B>Planner</B><BR/><FONT POINT-SIZE="16">Haiku: difficulty + plan</FONT>>];
+    cat [label=<<B>Catalog retrieval</B><BR/><FONT POINT-SIZE="16">tables and metrics</FONT>>];
+    route [label=<<B>Routing</B><BR/><FONT POINT-SIZE="16">simple: Haiku, hard: Sonnet</FONT>>];
+    sqla [label=<<B>SQL agent</B><BR/><FONT POINT-SIZE="16">write SQL, retry on error</FONT>>];
+    gate [label=<<B>SQL gate</B><BR/><FONT POINT-SIZE="16">one copy, agent and MCP</FONT>>, fillcolor="#D3DEE9", penwidth=3];
+    wh [label=<<B>DuckDB warehouse</B><BR/><FONT POINT-SIZE="16">READ_ONLY, nine tables</FONT>>, fillcolor="#D3DEE9", penwidth=3];
+    chk [label=<<B>Checker</B><BR/><FONT POINT-SIZE="16">no model, one send-back</FONT>>];
+    ident [label=<<B>Identities</B><BR/><FONT POINT-SIZE="16">masks + row filters</FONT>>];
+    egate [label=<<B>eval-gate</B><BR/><FONT POINT-SIZE="16">95% intervals</FONT>>];
+    trace [label=<<B>Tracer</B><BR/><FONT POINT-SIZE="16">JSONL spans</FONT>>];
+    led [label=<<B>Budget ledger</B><BR/><FONT POINT-SIZE="16">append-only</FONT>>];
+    card [label=<<B>Result cards</B><BR/><FONT POINT-SIZE="16">results/*/card.md</FONT>>, fillcolor="#FFFFFF"];
+  }
+  subgraph cluster_aws {
+    label=<<B>AWS</B>>; fontsize=15; labeljust=r; style="rounded,dashed"; color="#8A9BAD"; penwidth=2; bgcolor="#FAFBFC";
+    mcp [label=<<B>MCP server</B><BR/><FONT POINT-SIZE="16">AWS Lambda, Function URL</FONT>>];
+    tf [label=<<B>Terraform</B><BR/><FONT POINT-SIZE="16">apply, destroy</FONT>>];
+  }
+  subgraph cluster_ext {
+    label=<<B>Outside the laptop</B>>; fontsize=15; labeljust=r; style="rounded,dashed"; color="#8A9BAD"; penwidth=2; bgcolor="#FAFBFC";
+    llm [label=<<B>Claude subscription</B><BR/><FONT POINT-SIZE="16">claude -p</FONT>>, fillcolor="#FFFFFF"];
+    lf [label=<<B>Langfuse Cloud</B><BR/><FONT POINT-SIZE="16">traces</FONT>>, fillcolor="#FFFFFF"];
+    ci [label=<<B>CI gate</B><BR/><FONT POINT-SIZE="16">replays recordings</FONT>>];
+    sf [label=<<B>Snowflake warehouse</B><BR/><FONT POINT-SIZE="16">229 views, native policies</FONT>>, fillcolor="#D3DEE9", penwidth=3];
+    bed [label=<<B>Bedrock</B><BR/><FONT POINT-SIZE="16">0 calls</FONT>>, style="rounded,filled,dashed", color="#8A9BAD", fontcolor="#6B7B8A", fillcolor="#F1F3F5"];
+    dbx [label=<<B>Databricks</B><BR/><FONT POINT-SIZE="16">not run</FONT>>, style="rounded,filled,dashed", color="#8A9BAD", fontcolor="#6B7B8A", fillcolor="#F1F3F5"];
+  }
+  q -> plan;
+  cat -> plan;
+  plan -> route;
+  route -> sqla;
+  sqla -> gate;
+  gate -> wh;
+  gate -> sf;
+  wh -> chk;
+  chk -> sqla [xlabel="send back", constraint=false];
+  ident -> wh;
+  sqla -> llm;
+  tf -> mcp;
+  mcp -> gate;
+  q -> egate [style=dashed];
+  egate -> ci [style=dashed];
+  sqla -> trace [style=dashed];
+  trace -> lf [style=dashed];
+  sqla -> led [style=dashed];
+  egate -> card [style=dashed];
+  led -> card [style=dashed];
+  trace -> card [style=dashed];
+  sqla -> bed [style=dashed, xlabel="not used"];
+}

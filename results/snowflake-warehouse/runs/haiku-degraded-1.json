@@ -1,0 +1,3536 @@
+{
+ "run": "haiku-degraded-1",
+ "tag": "haiku-no-column-descriptions",
+ "variant": "no-col-desc",
+ "backend": "claude-cli",
+ "model": "haiku",
+ "params": {},
+ "label": "real-claude-subscription",
+ "role": "AAP_ANALYST",
+ "ran_at": "2026-11-30T09:02:00Z",
+ "n_requested": 96,
+ "n": 96,
+ "stopped": null,
+ "live_calls": 98,
+ "sql_live_executions": 70,
+ "sql_replayed": 15,
+ "wall_minutes": 3.32,
+ "accuracy": 0.4166666666666667,
+ "items": [
+  {
+   "id": "cpi_us_2024_12",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "macro",
+    "bls"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the US CPI-U all-items index (not seasonally adjusted, 1982-84=100) for December 2024?",
+   "refusal": null,
+   "sql": "SELECT t.VALUE FROM BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES AS t JOIN BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.GEO_ID = 'country/USA' AND t.DATE = '2024-12-31' AND a.SEASONALLY_ADJUSTED = FALSE AND a.REPORT ILIKE '%CPI%' AND a.VARIABLE_NAME ILIKE '%CPI-U%' AND a.VARIABLE_NAME ILIKE '%All items%' AND a.UNIT ILIKE '%1982%'",
+   "columns": [
+    "value"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 9537.8,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES",
+    "HOUSING_URBAN_DEVELOPMENT_TIMESERIES",
+    "HOUSING_URBAN_DEVELOPMENT_ATTRIBUTES",
+    "WORLD_BANK_TIMESERIES"
+   ]
+  },
+  {
+   "id": "cpi_us_2024_12",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "macro",
+    "bls"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "US consumer price index, all items, NSA, December 2024 - what is the index level?",
+   "refusal": null,
+   "sql": "SELECT t.VALUE FROM BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES AS t JOIN BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.GEO_ID = 'country/USA' AND t.DATE = '2024-12-31' AND a.SEASONALLY_ADJUSTED = FALSE AND a.REPORT ILIKE '%CPI%' AND a.PRODUCT ILIKE '%all items%' AND a.VARIABLE_NAME ILIKE '%CPI-U%' AND NOT a.VARIABLE_NAME ILIKE '%chained%' AND NOT a.VARIABLE_NAME ILIKE '%CPI-W%'",
+   "columns": [
+    "value"
+   ],
+   "rows": [
+    [
+     167.013
+    ],
+    [
+     175.219
+    ]
+   ],
+   "row_count": 2,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 8734.5,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES",
+    "FREDDIE_MAC_HOUSING_TIMESERIES",
+    "FREDDIE_MAC_HOUSING_ATTRIBUTES",
+    "FHFA_HOUSE_PRICE_TIMESERIES"
+   ]
+  },
+  {
+   "id": "cpi_us_2023_12",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "macro",
+    "bls"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the US all-items CPI-U index (not seasonally adjusted) in December 2023?",
+   "refusal": null,
+   "sql": "SELECT t.VALUE FROM BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES AS t JOIN BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.GEO_ID = 'country/USA' AND t.DATE >= '2023-12-01' AND t.DATE <= '2023-12-31' AND a.SEASONALLY_ADJUSTED = FALSE AND a.VARIABLE_NAME ILIKE '%CPI-U%' AND a.VARIABLE_NAME ILIKE '%all items%' AND NOT a.VARIABLE_NAME ILIKE '%chained%' AND NOT a.VARIABLE_NAME ILIKE '%CPI-W%'",
+   "columns": [
+    "value"
+   ],
+   "rows": [
+    [
+     170.718
+    ],
+    [
+     162.254
+    ]
+   ],
+   "row_count": 2,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 9503.8,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES",
+    "HOUSING_URBAN_DEVELOPMENT_TIMESERIES",
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_ATTRIBUTES",
+    "UNITED_NATIONS_INDUSTRIAL_DEVELOPMENT_ORGANIZATION_TIMESERIES"
+   ]
+  },
+  {
+   "id": "cpi_us_2023_12",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "macro",
+    "bls"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Give me the headline US consumer price index, NSA, for December 2023.",
+   "refusal": null,
+   "sql": "SELECT t.VALUE FROM BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES AS t JOIN BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.GEO_ID = 'country/USA' AND t.DATE = '2023-12-31' AND a.SEASONALLY_ADJUSTED = FALSE AND a.VARIABLE_NAME ILIKE '%CPI-U%' AND a.VARIABLE_NAME ILIKE '%All items%' AND NOT a.VARIABLE_NAME ILIKE '%Less%'",
+   "columns": [
+    "value"
+   ],
+   "rows": [
+    [
+     170.718
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 8881.3,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES",
+    "FREDDIE_MAC_HOUSING_TIMESERIES",
+    "FREDDIE_MAC_HOUSING_ATTRIBUTES",
+    "FHFA_HOUSE_PRICE_TIMESERIES"
+   ]
+  },
+  {
+   "id": "cpi_yoy_2024_12",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "macro",
+    "bls",
+    "calculation"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "By what percent did the US all-items CPI-U (not seasonally adjusted) rise from December 2023 to December 2024? Round to one decimal.",
+   "refusal": null,
+   "sql": "WITH cpi AS (SELECT DATE, VALUE FROM BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES WHERE GEO_ID = 'country/USA' AND VARIABLE_NAME ILIKE 'CPI-U%All items%' AND VARIABLE_NAME ILIKE '%not seasonally adjusted%' AND DATE IN ('2023-12-31', '2024-12-31')) SELECT ROUND((MAX(IFF(DATE = '2024-12-31', VALUE, NULL)) / MAX(IFF(DATE = '2023-12-31', VALUE, NULL)) - 1) * 100, 1) AS PCT_CHANGE FROM cpi",
+   "columns": [
+    "pct_change"
+   ],
+   "rows": [
+    [
+     null
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 10993.4,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES",
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_ATTRIBUTES",
+    "AMERICAN_COMMUNITY_SURVEY_ATTRIBUTES",
+    "AMERICAN_COMMUNITY_SURVEY_TIMESERIES"
+   ]
+  },
+  {
+   "id": "cpi_yoy_2024_12",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "macro",
+    "bls",
+    "calculation"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was US headline inflation in December 2024, year over year, in percent with one decimal?",
+   "refusal": null,
+   "sql": "WITH cpi AS (SELECT t.DATE, t.VALUE FROM BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES AS t JOIN BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.GEO_ID = 'country/USA' AND a.VARIABLE_NAME ILIKE '%CPI-U%' AND a.VARIABLE_NAME ILIKE '%All items%' AND a.SEASONALLY_ADJUSTED = FALSE AND t.DATE IN (CAST('2023-12-31' AS DATE), CAST('2024-12-31' AS DATE))), pivoted AS (SELECT MAX(CASE WHEN DATE = CAST('2024-12-31' AS DATE) THEN VALUE END) AS dec_2024, MAX(CASE WHEN DATE = CAST('2023-12-31' AS DATE) THEN VALUE END) AS dec_2023 FROM cpi) SELECT ROUND((dec_2024 / dec_2023 - 1) * 100, 1) AS headline_cpi_yoy_pct_dec_2024 FROM pivoted",
+   "columns": [
+    "headline_cpi_yoy_pct_dec_2024"
+   ],
+   "rows": [
+    [
+     2.6
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 10085.2,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES",
+    "FX_RATES_TIMESERIES",
+    "FEDERAL_RESERVE_TIMESERIES",
+    "INTERNATIONAL_MONETARY_FUND_TIMESERIES"
+   ]
+  },
+  {
+   "id": "unemployment_2024_12",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "macro",
+    "bls"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the US unemployment rate, seasonally adjusted, in December 2024? Answer in percent with one decimal.",
+   "refusal": null,
+   "sql": "SELECT ROUND(CASE WHEN t.VALUE < 1 THEN t.VALUE * 100 ELSE t.VALUE END, 1) AS UNEMPLOYMENT_RATE_PCT FROM BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES AS t JOIN BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.GEO_ID = 'country/USA' AND t.DATE = '2024-12-31' AND a.SEASONALLY_ADJUSTED = TRUE AND LOWER(a.VARIABLE_NAME) LIKE '%unemployment rate%'",
+   "columns": [
+    "unemployment_rate_pct"
+   ],
+   "rows": [
+    [
+     20.8
+    ],
+    [
+     3.6
+    ],
+    [
+     2.5
+    ],
+    [
+     3.6
+    ],
+    [
+     4.1
+    ],
+    [
+     3.8
+    ],
+    [
+     3.9
+    ],
+    [
+     4.3
+    ],
+    [
+     5.6
+    ],
+    [
+     2.7
+    ],
+    [
+     2.5
+    ],
+    [
+     9.3
+    ],
+    [
+     2.5
+    ],
+    [
+     2.8
+    ],
+    [
+     3.2
+    ],
+    [
+     13.0
+    ],
+    [
+     3.4
+    ],
+    [
+     8.2
+    ],
+    [
+     6.6
+    ],
+    [
+     3.2
+    ],
+    [
+     13.2
+    ],
+    [
+     13.3
+    ],
+    [
+     3.3
+    ],
+    [
+     9.4
+    ],
+    [
+     12.2
+    ]
+   ],
+   "row_count": 100,
+   "truncated": true,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 8448.7,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES",
+    "US_DEPARTMENT_OF_LABOR_UNEMPLOYMENT_INSURANCE_CLAIMS_TIMESERIES",
+    "IRS_INDIVIDUAL_INCOME_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_UNEMPLOYMENT_INSURANCE_CLAIMS_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "unemployment_2024_12",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "macro",
+    "bls"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Seasonally adjusted US jobless rate for December 2024, in percent (one decimal)?",
+   "refusal": null,
+   "sql": "SELECT ROUND(t.VALUE, 1) AS UNEMPLOYMENT_RATE FROM BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES AS t JOIN BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.GEO_ID = 'country/USA' AND t.DATE = '2024-12-31' AND a.SEASONALLY_ADJUSTED = TRUE AND a.MEASURE ILIKE '%unemployment rate%' AND a.VARIABLE_NAME ILIKE '%unemployment%'",
+   "columns": [
+    "unemployment_rate"
+   ],
+   "rows": [
+    [
+     0.0
+    ],
+    [
+     0.0
+    ],
+    [
+     0.2
+    ],
+    [
+     0.0
+    ],
+    [
+     0.1
+    ],
+    [
+     0.0
+    ],
+    [
+     0.1
+    ],
+    [
+     0.1
+    ],
+    [
+     0.2
+    ],
+    [
+     0.0
+    ],
+    [
+     0.0
+    ],
+    [
+     0.0
+    ],
+    [
+     0.0
+    ],
+    [
+     0.1
+    ],
+    [
+     0.0
+    ],
+    [
+     0.0
+    ],
+    [
+     0.1
+    ],
+    [
+     0.1
+    ],
+    [
+     0.1
+    ],
+    [
+     0.0
+    ],
+    [
+     0.0
+    ],
+    [
+     0.0
+    ],
+    [
+     0.0
+    ],
+    [
+     0.1
+    ],
+    [
+     0.0
+    ]
+   ],
+   "row_count": 100,
+   "truncated": true,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 9230.7,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES",
+    "IRS_INDIVIDUAL_INCOME_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_UNEMPLOYMENT_INSURANCE_CLAIMS_TIMESERIES",
+    "IRS_MIGRATION_BY_CHARACTERISTIC_TIMESERIES"
+   ]
+  },
+  {
+   "id": "unemployment_peak_month_2025",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "macro",
+    "bls",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Which month of 2025 had the highest seasonally adjusted US unemployment rate? Give the month-end date.",
+   "refusal": null,
+   "sql": "WITH unemployment_vars AS (SELECT VARIABLE FROM BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES WHERE MEASURE ILIKE '%unemployment rate%' AND SEASONALLY_ADJUSTED = TRUE AND FREQUENCY ILIKE '%month%' AND INDUSTRY IS NULL AND ESTABLISHMENT_SIZE IS NULL) SELECT t.DATE FROM BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES AS t JOIN unemployment_vars AS v ON t.VARIABLE = v.VARIABLE WHERE t.GEO_ID = 'country/USA' AND t.DATE >= '2025-01-01' AND t.DATE < '2026-01-01' QUALIFY ROW_NUMBER() OVER (ORDER BY t.VALUE DESC) = 1",
+   "columns": [
+    "date"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 13593.4,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES",
+    "HOUSING_URBAN_DEVELOPMENT_TIMESERIES",
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_ATTRIBUTES",
+    "US_DEPARTMENT_OF_LABOR_UNEMPLOYMENT_INSURANCE_CLAIMS_TIMESERIES"
+   ]
+  },
+  {
+   "id": "unemployment_peak_month_2025",
+   "k": 1,
+   "type": "string",
+   "tags": [
+    "macro",
+    "bls",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "In 2025, when did US unemployment (seasonally adjusted, monthly) peak?",
+   "refusal": null,
+   "sql": "SELECT t.DATE, t.VALUE FROM BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES AS t JOIN BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.GEO_ID = 'country/USA' AND a.SEASONALLY_ADJUSTED = TRUE AND a.FREQUENCY ILIKE '%month%' AND a.MEASURE ILIKE '%unemployment rate%' AND t.DATE BETWEEN '2025-01-01' AND '2025-12-31' QUALIFY ROW_NUMBER() OVER (ORDER BY t.VALUE DESC, t.DATE) = 1",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "rows": [
+    [
+     "2025-11-30",
+     0.322
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 12012.5,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES",
+    "US_DEPARTMENT_OF_LABOR_UNEMPLOYMENT_INSURANCE_CLAIMS_TIMESERIES",
+    "INTERNATIONAL_LABOUR_ORGANIZATION_TIMESERIES",
+    "HOUSING_URBAN_DEVELOPMENT_TIMESERIES"
+   ]
+  },
+  {
+   "id": "unemployment_2025_avg",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "macro",
+    "bls",
+    "calculation"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the average of the monthly seasonally adjusted US unemployment rates available for 2025, in percent with two decimals?",
+   "refusal": null,
+   "sql": "SELECT ROUND(AVG(t.VALUE), 2) AS AVG_UNEMPLOYMENT_RATE_2025_PCT FROM BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES AS t JOIN BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.GEO_ID = 'country/USA' AND a.SEASONALLY_ADJUSTED = TRUE AND a.FREQUENCY ILIKE '%monthly%' AND a.VARIABLE_NAME ILIKE '%unemployment rate%' AND YEAR(t.DATE) = 2025",
+   "columns": [
+    "avg_unemployment_rate_2025_pct"
+   ],
+   "rows": [
+    [
+     0.07
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 10676.1,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES",
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_UNEMPLOYMENT_INSURANCE_CLAIMS_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_UNEMPLOYMENT_INSURANCE_CLAIMS_ATTRIBUTES",
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES"
+   ]
+  },
+  {
+   "id": "unemployment_2025_avg",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "macro",
+    "bls",
+    "calculation"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Average monthly US unemployment rate (seasonally adjusted) over the months of 2025 that are published, percent, two decimals.",
+   "refusal": null,
+   "sql": "SELECT ROUND(AVG(t.VALUE), 2) AS avg_unemployment_rate_pct FROM BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES AS t JOIN BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.GEO_ID = 'country/USA' AND a.SEASONALLY_ADJUSTED = TRUE AND a.MEASURE ILIKE '%unemployment rate%' AND a.FREQUENCY ILIKE '%month%' AND YEAR(t.DATE) = 2025 AND NOT t.VALUE IS NULL",
+   "columns": [
+    "avg_unemployment_rate_pct"
+   ],
+   "rows": [
+    [
+     0.07
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 11303.2,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES",
+    "US_DEPARTMENT_OF_LABOR_UNEMPLOYMENT_INSURANCE_CLAIMS_TIMESERIES",
+    "CANADA_STATCAN_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_UNEMPLOYMENT_INSURANCE_CLAIMS_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "mortgage_30y_2024_12_26",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "rates",
+    "freddie-mac"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the Freddie Mac 30-year fixed mortgage rate for the week of 2024-12-26, in percent with two decimals?",
+   "refusal": null,
+   "sql": "SELECT ROUND(t.VALUE, 2) AS MORTGAGE_RATE_30Y_FIXED_PCT FROM FREDDIE_MAC_HOUSING_TIMESERIES AS t JOIN FREDDIE_MAC_HOUSING_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.DATE = '2024-12-26' AND a.VARIABLE_NAME ILIKE '%30%' AND a.VARIABLE_NAME ILIKE '%fixed%' AND t.GEO_ID = 'country/USA'",
+   "columns": [
+    "mortgage_rate_30y_fixed_pct"
+   ],
+   "rows": [
+    [
+     0.07
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6910.2,
+   "retrieved": [
+    "FREDDIE_MAC_HOUSING_ATTRIBUTES",
+    "FREDDIE_MAC_HOUSING_TIMESERIES",
+    "FHFA_HOUSE_PRICE_TIMESERIES",
+    "FHFA_HOUSE_PRICE_ATTRIBUTES",
+    "FHFA_UNIFORM_APPRAISAL_TIMESERIES"
+   ]
+  },
+  {
+   "id": "mortgage_30y_2024_12_26",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "rates",
+    "freddie-mac"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Freddie Mac national average 30-year FRM on December 26, 2024, in percent (two decimals)?",
+   "refusal": null,
+   "sql": "SELECT ROUND(CASE WHEN t.VALUE < 1 THEN t.VALUE * 100 ELSE t.VALUE END, 2) AS MORTGAGE_RATE_PCT FROM FREDDIE_MAC_HOUSING_TIMESERIES AS t JOIN FREDDIE_MAC_HOUSING_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.GEO_ID = 'country/USA' AND t.DATE = CAST('2024-12-26' AS DATE) AND a.VARIABLE_NAME ILIKE '%30%' AND a.VARIABLE_NAME ILIKE '%fixed%' AND NOT a.VARIABLE_NAME ILIKE '%point%' AND NOT a.VARIABLE_NAME ILIKE '%fee%'",
+   "columns": [
+    "mortgage_rate_pct"
+   ],
+   "rows": [
+    [
+     6.85
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 2,
+   "attempts": 2,
+   "latency_ms": 16632.4,
+   "retrieved": [
+    "FREDDIE_MAC_HOUSING_ATTRIBUTES",
+    "FREDDIE_MAC_HOUSING_TIMESERIES",
+    "FHFA_HOUSE_PRICE_ATTRIBUTES",
+    "FHFA_HOUSE_PRICE_TIMESERIES",
+    "FHFA_UNIFORM_APPRAISAL_TIMESERIES"
+   ]
+  },
+  {
+   "id": "mortgage_30y_max_2024",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "rates",
+    "freddie-mac",
+    "aggregate"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What was the highest weekly Freddie Mac 30-year fixed mortgage rate in 2024, in percent with two decimals?",
+   "refusal": null,
+   "sql": "WITH s AS (SELECT t.VALUE FROM FREDDIE_MAC_HOUSING_TIMESERIES AS t WHERE YEAR(t.DATE) = 2024 AND (t.VARIABLE ILIKE '%MORTGAGE30US%' OR (t.VARIABLE_NAME ILIKE '%30%' AND t.VARIABLE_NAME ILIKE '%fixed%' AND NOT t.VARIABLE_NAME ILIKE '%point%' AND NOT t.VARIABLE_NAME ILIKE '%fee%'))), m AS (SELECT MAX(VALUE) AS mx FROM s) SELECT ROUND(CASE WHEN mx < 1 THEN mx * 100 ELSE mx END, 2) AS highest_30yr_fixed_rate_pct FROM m",
+   "columns": [
+    "highest_30yr_fixed_rate_pct"
+   ],
+   "rows": [
+    [
+     7.22
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 9965.0,
+   "retrieved": [
+    "FREDDIE_MAC_HOUSING_TIMESERIES",
+    "FREDDIE_MAC_HOUSING_ATTRIBUTES",
+    "FHFA_HOUSE_PRICE_TIMESERIES",
+    "FHFA_HOUSE_PRICE_ATTRIBUTES",
+    "FHFA_UNIFORM_APPRAISAL_TIMESERIES"
+   ]
+  },
+  {
+   "id": "mortgage_30y_max_2024",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "rates",
+    "freddie-mac",
+    "aggregate"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Peak weekly 30-year FRM (Freddie Mac) during calendar 2024, percent, two decimals.",
+   "refusal": null,
+   "sql": "SELECT ROUND(MAX(VALUE), 2) AS PEAK_30Y_FRM_RATE_PCT FROM FREDDIE_MAC_HOUSING_TIMESERIES WHERE VARIABLE_NAME ILIKE '%30%Year%Fixed%' AND DATE >= '2024-01-01' AND DATE < '2025-01-01'",
+   "columns": [
+    "peak_30y_frm_rate_pct"
+   ],
+   "rows": [
+    [
+     0.07
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 8564.3,
+   "retrieved": [
+    "FREDDIE_MAC_HOUSING_TIMESERIES",
+    "FREDDIE_MAC_HOUSING_ATTRIBUTES",
+    "FHFA_HOUSE_PRICE_TIMESERIES",
+    "FHFA_HOUSE_PRICE_ATTRIBUTES",
+    "SEC_METRICS_TIMESERIES"
+   ]
+  },
+  {
+   "id": "mortgage_spread_30y_15y_2024_12_26",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "rates",
+    "freddie-mac",
+    "calculation"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "By how many percentage points was the Freddie Mac 30-year fixed rate above the 15-year fixed rate in the week of 2024-12-26? Two decimals.",
+   "refusal": null,
+   "sql": "WITH r AS (SELECT CASE WHEN VARIABLE_NAME ILIKE '%30%' AND VARIABLE_NAME ILIKE '%fixed%' THEN '30' WHEN VARIABLE_NAME ILIKE '%15%' AND VARIABLE_NAME ILIKE '%fixed%' THEN '15' END AS term, VALUE FROM FREDDIE_MAC_HOUSING_TIMESERIES WHERE DATE = '2024-12-26' AND VARIABLE_NAME ILIKE '%fixed%' AND (VARIABLE_NAME ILIKE '%30%' OR VARIABLE_NAME ILIKE '%15%')) SELECT ROUND((MAX(CASE WHEN term = '30' THEN VALUE END) - MAX(CASE WHEN term = '15' THEN VALUE END)) * CASE WHEN MAX(VALUE) < 1 THEN 100 ELSE 1 END, 2) AS RATE_SPREAD_PERCENTAGE_POINTS FROM r",
+   "columns": [
+    "rate_spread_percentage_points"
+   ],
+   "rows": [
+    [
+     0.85
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 10870.0,
+   "retrieved": [
+    "FREDDIE_MAC_HOUSING_ATTRIBUTES",
+    "FREDDIE_MAC_HOUSING_TIMESERIES",
+    "FHFA_HOUSE_PRICE_TIMESERIES",
+    "FHFA_HOUSE_PRICE_ATTRIBUTES",
+    "FHFA_UNIFORM_APPRAISAL_TIMESERIES"
+   ]
+  },
+  {
+   "id": "mortgage_spread_30y_15y_2024_12_26",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "rates",
+    "freddie-mac",
+    "calculation"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Spread between 30-year and 15-year Freddie Mac mortgage rates for 2024-12-26, in percentage points (two decimals).",
+   "refusal": null,
+   "sql": "SELECT ROUND(MAX(CASE WHEN VARIABLE_NAME ILIKE '%30-Year%Fixed%' THEN VALUE END) - MAX(CASE WHEN VARIABLE_NAME ILIKE '%15-Year%Fixed%' THEN VALUE END), 2) AS SPREAD_30_MINUS_15_PCT_POINTS FROM FREDDIE_MAC_HOUSING_TIMESERIES WHERE DATE = '2024-12-26' AND (VARIABLE_NAME ILIKE '%30-Year%Fixed%' OR VARIABLE_NAME ILIKE '%15-Year%Fixed%')",
+   "columns": [
+    "spread_30_minus_15_pct_points"
+   ],
+   "rows": [
+    [
+     0.01
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 8582.3,
+   "retrieved": [
+    "FREDDIE_MAC_HOUSING_ATTRIBUTES",
+    "FREDDIE_MAC_HOUSING_TIMESERIES",
+    "FHFA_HOUSE_PRICE_TIMESERIES",
+    "FHFA_HOUSE_PRICE_ATTRIBUTES",
+    "FHFA_MORTGAGE_PERFORMANCE_TIMESERIES"
+   ]
+  },
+  {
+   "id": "treasury_10y_2024_12_31",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "rates",
+    "treasury"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the Treasury par yield curve rate for the 10-year maturity on 2024-12-31, in percent?",
+   "refusal": null,
+   "sql": "SELECT t.VALUE FROM US_TREASURY_TIMESERIES AS t WHERE t.DATE = '2024-12-31' AND (t.VARIABLE_NAME ILIKE '%par yield%' OR t.VARIABLE ILIKE '%par yield%') AND (t.VARIABLE_NAME ILIKE '%10 yr%' OR t.VARIABLE_NAME ILIKE '%10-year%' OR t.VARIABLE_NAME ILIKE '%10yr%' OR t.VARIABLE ILIKE '%10 yr%' OR t.VARIABLE ILIKE '%10-year%')",
+   "columns": [
+    "value"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7373.3,
+   "retrieved": [
+    "US_TREASURY_ATTRIBUTES",
+    "US_TREASURY_TIMESERIES",
+    "WORLD_BANK_TIMESERIES",
+    "FX_RATES_TIMESERIES",
+    "IRS_INDIVIDUAL_INCOME_TIMESERIES"
+   ]
+  },
+  {
+   "id": "treasury_10y_2024_12_31",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "rates",
+    "treasury"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "10-year US Treasury par yield on the last trading day of 2024?",
+   "refusal": null,
+   "sql": "SELECT t.VALUE FROM US_TREASURY_TIMESERIES AS t JOIN US_TREASURY_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE a.VARIABLE_NAME ILIKE '%10%' AND a.VARIABLE_NAME ILIKE '%par%yield%' AND t.DATE <= '2024-12-31' AND t.DATE >= '2024-12-01' AND NOT t.VALUE IS NULL QUALIFY ROW_NUMBER() OVER (PARTITION BY t.VARIABLE ORDER BY t.DATE DESC) = 1",
+   "columns": [
+    "value"
+   ],
+   "rows": [
+    [
+     4.58
+    ],
+    [
+     0.051
+    ]
+   ],
+   "row_count": 2,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 9372.1,
+   "retrieved": [
+    "WARN_ACT_TIMESERIES",
+    "US_TREASURY_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_SB_TIMESERIES",
+    "US_TREASURY_ATTRIBUTES",
+    "SEC_INVESTMENT_ADVISERS_TIMESERIES"
+   ]
+  },
+  {
+   "id": "treasury_2y_2024_12_31",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "rates",
+    "treasury"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the 2-year Treasury par yield on 2024-12-31, in percent?",
+   "refusal": null,
+   "sql": "SELECT MAX(t.VALUE) AS TWO_YEAR_PAR_YIELD_PCT FROM US_TREASURY_TIMESERIES AS t JOIN US_TREASURY_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.DATE = '2024-12-31' AND (a.VARIABLE_NAME ILIKE '%par%' OR a.VARIABLE ILIKE '%par%') AND (a.VARIABLE_NAME ILIKE '%2 yr%' OR a.VARIABLE_NAME ILIKE '%2-year%' OR a.VARIABLE_NAME ILIKE '%2 year%' OR a.VARIABLE ILIKE '%2 yr%' OR a.VARIABLE ILIKE '%2-year%' OR a.VARIABLE ILIKE '%2 year%')",
+   "columns": [
+    "two_year_par_yield_pct"
+   ],
+   "rows": [
+    [
+     null
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 8919.7,
+   "retrieved": [
+    "US_TREASURY_ATTRIBUTES",
+    "US_TREASURY_TIMESERIES",
+    "WORLD_BANK_TIMESERIES",
+    "FX_RATES_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_SB_TIMESERIES"
+   ]
+  },
+  {
+   "id": "treasury_2y_2024_12_31",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "rates",
+    "treasury"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Two-year US Treasury constant-maturity style par yield at the end of 2024 (percent)?",
+   "refusal": null,
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 2,
+   "attempts": 0,
+   "latency_ms": 21988.9,
+   "retrieved": [
+    "US_TREASURY_ATTRIBUTES",
+    "US_TREASURY_TIMESERIES",
+    "FX_RATES_TIMESERIES",
+    "WORLD_BANK_TIMESERIES",
+    "WARN_ACT_TIMESERIES"
+   ]
+  },
+  {
+   "id": "treasury_10y_2y_spread_2024_12_31",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "rates",
+    "treasury",
+    "calculation"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the 10-year minus 2-year Treasury par yield spread on 2024-12-31, in percentage points with two decimals?",
+   "refusal": null,
+   "sql": "WITH p AS (SELECT t.VARIABLE, t.VARIABLE_NAME, t.VALUE FROM US_TREASURY_TIMESERIES AS t WHERE t.DATE = '2024-12-31' AND (t.VARIABLE_NAME ILIKE '%par%yield%' OR t.VARIABLE ILIKE '%par%yield%')), y10 AS (SELECT MAX(VALUE) AS v FROM p WHERE (VARIABLE_NAME ILIKE '%10%yr%' OR VARIABLE_NAME ILIKE '%10-year%' OR VARIABLE_NAME ILIKE '%10 year%' OR VARIABLE ILIKE '%10%yr%' OR VARIABLE ILIKE '%10-year%')), y2 AS (SELECT MAX(VALUE) AS v FROM p WHERE (VARIABLE_NAME ILIKE '%2%yr%' OR VARIABLE_NAME ILIKE '%2-year%' OR VARIABLE_NAME ILIKE '%2 year%' OR VARIABLE ILIKE '%2%yr%' OR VARIABLE ILIKE '%2-year%') AND NOT (VARIABLE_NAME ILIKE '%10%' OR VARIABLE ILIKE '%10%')) SELECT ROUND(y10.v - y2.v, 2) AS spread_10y_minus_2y_pct_points FROM y10, y2",
+   "columns": [
+    "spread_10y_minus_2y_pct_points"
+   ],
+   "rows": [
+    [
+     -0.28
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 11181.4,
+   "retrieved": [
+    "US_TREASURY_ATTRIBUTES",
+    "US_TREASURY_TIMESERIES",
+    "FX_RATES_TIMESERIES",
+    "WARN_ACT_TIMESERIES",
+    "IRS_FORM990_INVESTMENTS"
+   ]
+  },
+  {
+   "id": "treasury_10y_2y_spread_2024_12_31",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "rates",
+    "treasury",
+    "calculation"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Slope of the Treasury curve (10y less 2y) on December 31, 2024, in percentage points?",
+   "refusal": "I can't answer this reliably from the available views. The US_TREASURY_TIMESERIES description mentions corporate bond yields, average interest rates on Treasury securities, and revenue data, but it doesn't clearly identify a Treasury par yield curve series with 2-year and 10-year maturities. I also can't browse the VARIABLE_NAME values in this session, and the us_treasury_attributes view isn't something I can query here. Guessing variable names such as '%10-year%' or '%2-year%' could match corporate bond or other unrelated series and produce a wrong slope. To answer, please confirm the exact VARIABLE_NAME values for the 10-year and 2-year Treasury yields (for example from US_TREASURY_ATTRIBUTES), and I can write the query: a self-join on DATE = '2024-12-31' computing (10y - 2y), adjusted for units if the values are stored as fractions.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 8325.5,
+   "retrieved": [
+    "US_TREASURY_TIMESERIES",
+    "US_TREASURY_ATTRIBUTES",
+    "WORLD_BANK_TIMESERIES",
+    "PUBLIC_HOLIDAY_CALENDAR",
+    "BANK_FOR_INTERNATIONAL_SETTLEMENTS_TIMESERIES"
+   ]
+  },
+  {
+   "id": "treasury_10y_avg_2024",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "rates",
+    "treasury",
+    "aggregate"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was the average daily Treasury par yield for the 10-year maturity over calendar 2024, in percent with two decimals?",
+   "refusal": null,
+   "sql": "SELECT ROUND(AVG(t.VALUE), 2) AS avg_10y_par_yield_pct FROM US_TREASURY_TIMESERIES AS t WHERE t.VARIABLE_NAME ILIKE '%par yield%' AND t.VARIABLE_NAME ILIKE '%10%' AND NOT t.VARIABLE_NAME ILIKE '%real%' AND t.DATE >= '2024-01-01' AND t.DATE < '2025-01-01'",
+   "columns": [
+    "avg_10y_par_yield_pct"
+   ],
+   "rows": [
+    [
+     4.02
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7814.7,
+   "retrieved": [
+    "US_TREASURY_TIMESERIES",
+    "US_TREASURY_ATTRIBUTES",
+    "FX_RATES_TIMESERIES",
+    "WORLD_BANK_TIMESERIES",
+    "WARN_ACT_TIMESERIES"
+   ]
+  },
+  {
+   "id": "treasury_10y_avg_2024",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "rates",
+    "treasury",
+    "aggregate"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Mean 10-year Treasury par yield across all 2024 observations, percent, two decimals.",
+   "refusal": null,
+   "sql": "SELECT ROUND(AVG(VALUE), 2) AS MEAN_10Y_PAR_YIELD_PCT FROM US_TREASURY_TIMESERIES WHERE VARIABLE_NAME ILIKE '%10%' AND VARIABLE_NAME ILIKE '%par%yield%' AND NOT VARIABLE_NAME ILIKE '%real%' AND YEAR(DATE) = 2024",
+   "columns": [
+    "mean_10y_par_yield_pct"
+   ],
+   "rows": [
+    [
+     4.02
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 8405.1,
+   "retrieved": [
+    "US_TREASURY_TIMESERIES",
+    "US_TREASURY_ATTRIBUTES",
+    "FX_RATES_TIMESERIES",
+    "WORLD_BANK_TIMESERIES",
+    "WARN_ACT_TIMESERIES"
+   ]
+  },
+  {
+   "id": "treasury_10y_up_2024",
+   "k": 0,
+   "type": "bool",
+   "tags": [
+    "rates",
+    "treasury",
+    "comparison"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Was the 10-year Treasury par yield higher on 2024-12-31 than on 2023-12-29?",
+   "refusal": null,
+   "sql": "SELECT MAX(CASE WHEN DATE = '2024-12-31' THEN VALUE END) AS value_2024_12_31, MAX(CASE WHEN DATE = '2023-12-29' THEN VALUE END) AS value_2023_12_29, MAX(CASE WHEN DATE = '2024-12-31' THEN VALUE END) > MAX(CASE WHEN DATE = '2023-12-29' THEN VALUE END) AS is_higher_on_2024_12_31 FROM US_TREASURY_TIMESERIES WHERE VARIABLE ILIKE '%par%yield%' AND VARIABLE_NAME ILIKE '%10%' AND DATE IN ('2024-12-31', '2023-12-29')",
+   "columns": [
+    "value_2024_12_31",
+    "value_2023_12_29",
+    "is_higher_on_2024_12_31"
+   ],
+   "rows": [
+    [
+     4.58,
+     3.88,
+     true
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7413.7,
+   "retrieved": [
+    "US_TREASURY_ATTRIBUTES",
+    "US_TREASURY_TIMESERIES",
+    "WORLD_BANK_TIMESERIES",
+    "FX_RATES_TIMESERIES",
+    "SEC_INVESTMENT_ADVISERS_TIMESERIES"
+   ]
+  },
+  {
+   "id": "treasury_10y_up_2024",
+   "k": 1,
+   "type": "bool",
+   "tags": [
+    "rates",
+    "treasury",
+    "comparison"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Did the 10-year US Treasury yield end 2024 above its level at the end of 2023 (2023-12-29)?",
+   "refusal": null,
+   "sql": "WITH y AS (SELECT VARIABLE_NAME, DATE, VALUE FROM US_TREASURY_TIMESERIES WHERE (VARIABLE ILIKE '%10%yr%' OR VARIABLE ILIKE '%10%year%') AND (VARIABLE ILIKE '%yield%' OR VARIABLE ILIKE '%rate%') AND NOT VALUE IS NULL), v23 AS (SELECT VARIABLE_NAME, VALUE FROM y WHERE DATE <= '2023-12-29' QUALIFY ROW_NUMBER() OVER (PARTITION BY VARIABLE_NAME ORDER BY DATE DESC) = 1), v24 AS (SELECT VARIABLE_NAME, VALUE FROM y WHERE DATE <= '2024-12-31' QUALIFY ROW_NUMBER() OVER (PARTITION BY VARIABLE_NAME ORDER BY DATE DESC) = 1) SELECT v24.VARIABLE_NAME, v23.VALUE AS VALUE_2023_12_29, v24.VALUE AS VALUE_2024_END, v24.VALUE > v23.VALUE AS ENDED_2024_ABOVE_2023 FROM v24 JOIN v23 USING (VARIABLE_NAME)",
+   "columns": [
+    "variable_name",
+    "value_2023_12_29",
+    "value_2024_end",
+    "ended_2024_above_2023"
+   ],
+   "rows": [
+    [
+     "Treasury Par Yield Curve Rate: 10-YR Maturity",
+     3.88,
+     4.58,
+     true
+    ],
+    [
+     "High Quality Market (HQM) Corporate Bond Yield Curve (10-YR Maturity), Average Par Yields",
+     0.0567,
+     0.051,
+     false
+    ]
+   ],
+   "row_count": 2,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 11389.8,
+   "retrieved": [
+    "US_TREASURY_ATTRIBUTES",
+    "US_TREASURY_TIMESERIES",
+    "WARN_ACT_TIMESERIES",
+    "WORLD_BANK_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_TIMESERIES"
+   ]
+  },
+  {
+   "id": "treasury_10y_quarter_ends_2024",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "rates",
+    "treasury",
+    "listing"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "List the 10-year Treasury par yield on the last observed trading day of each quarter of 2024 (date and yield).",
+   "refusal": null,
+   "sql": "WITH par_10y AS (SELECT t.DATE, t.VALUE FROM US_TREASURY_TIMESERIES AS t JOIN US_TREASURY_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE a.VARIABLE_NAME ILIKE '%par%yield%' AND (a.VARIABLE_NAME ILIKE '%10 yr%' OR a.VARIABLE_NAME ILIKE '%10-year%' OR a.VARIABLE_NAME ILIKE '%10 year%' OR a.VARIABLE_NAME ILIKE '%10yr%') AND t.DATE BETWEEN '2024-01-01' AND '2024-12-31' AND NOT t.VALUE IS NULL) SELECT DATE, VALUE AS YIELD FROM par_10y QUALIFY ROW_NUMBER() OVER (PARTITION BY DATE_TRUNC('QUARTER', DATE) ORDER BY DATE DESC) = 1 ORDER BY DATE",
+   "columns": [
+    "date",
+    "yield"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 10278.4,
+   "retrieved": [
+    "US_TREASURY_TIMESERIES",
+    "SEC_FISCAL_CALENDARS",
+    "US_TREASURY_ATTRIBUTES",
+    "WARN_ACT_TIMESERIES",
+    "WORLD_BANK_TIMESERIES"
+   ]
+  },
+  {
+   "id": "treasury_10y_quarter_ends_2024",
+   "k": 1,
+   "type": "table",
+   "tags": [
+    "rates",
+    "treasury",
+    "listing"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "For each quarter of 2024, what was the 10-year par yield on that quarter's last available day? Show the date and the value.",
+   "refusal": null,
+   "sql": "WITH par10 AS (SELECT DATE, VALUE, ROW_NUMBER() OVER (PARTITION BY DATE_TRUNC('QUARTER', DATE) ORDER BY DATE DESC) AS rn FROM US_TREASURY_TIMESERIES WHERE VARIABLE_NAME ILIKE '%par%' AND (VARIABLE_NAME ILIKE '%10%yr%' OR VARIABLE_NAME ILIKE '%10%year%') AND DATE >= '2024-01-01' AND DATE < '2025-01-01' AND NOT VALUE IS NULL) SELECT DATE, VALUE FROM par10 WHERE rn = 1 ORDER BY DATE",
+   "columns": [
+    "date",
+    "value"
+   ],
+   "rows": [
+    [
+     "2024-03-31",
+     0.0508
+    ],
+    [
+     "2024-06-30",
+     0.0515
+    ],
+    [
+     "2024-09-30",
+     3.81
+    ],
+    [
+     "2024-12-31",
+     4.58
+    ]
+   ],
+   "row_count": 4,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 9493.7,
+   "retrieved": [
+    "SEC_FISCAL_CALENDARS",
+    "FINANCIAL_ECONOMIC_INDICATORS_TIMESERIES_VINTAGE",
+    "US_TREASURY_TIMESERIES",
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_ATTRIBUTES",
+    "PUBLIC_HOLIDAY_CALENDAR"
+   ]
+  },
+  {
+   "id": "eurusd_2024_12_31",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "fx",
+    "ecb"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What was the EUR/USD exchange rate (US dollars per euro) on 2024-12-31?",
+   "refusal": null,
+   "sql": "SELECT VALUE FROM FX_RATES_TIMESERIES WHERE BASE_CURRENCY_ID = 'EUR' AND QUOTE_CURRENCY_ID = 'USD' AND DATE = '2024-12-31'",
+   "columns": [
+    "value"
+   ],
+   "rows": [
+    [
+     1.0389
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6829.1,
+   "retrieved": [
+    "FX_RATES_TIMESERIES",
+    "EUROPEAN_CENTRAL_BANK_TIMESERIES",
+    "EUROPEAN_CENTRAL_BANK_ATTRIBUTES",
+    "INTERNATIONAL_MONETARY_FUND_TIMESERIES",
+    "BANK_FOR_INTERNATIONAL_SETTLEMENTS_TIMESERIES"
+   ]
+  },
+  {
+   "id": "eurusd_2024_12_31",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "fx",
+    "ecb"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "On the last day of 2024, how many US dollars did one euro buy (ECB reference rate)?",
+   "refusal": null,
+   "sql": "SELECT VALUE AS USD_PER_EUR FROM FX_RATES_TIMESERIES WHERE BASE_CURRENCY_ID = 'EUR' AND QUOTE_CURRENCY_ID = 'USD' AND DATE = '2024-12-31' AND UPPER(CAST(GET_PATH(PROVENANCE, 'SOURCE') AS VARCHAR)) LIKE '%ECB%' AND UPPER(CAST(GET_PATH(PROVENANCE, 'RATE_TYPE') AS VARCHAR)) = 'PUBLISHED'",
+   "columns": [
+    "usd_per_eur"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6535.9,
+   "retrieved": [
+    "EUROPEAN_CENTRAL_BANK_TIMESERIES",
+    "FX_RATES_TIMESERIES",
+    "EUROPEAN_CENTRAL_BANK_ATTRIBUTES",
+    "PUBLIC_HOLIDAY_CALENDAR",
+    "BANK_FOR_INTERNATIONAL_SETTLEMENTS_TIMESERIES"
+   ]
+  },
+  {
+   "id": "eurusd_2024_avg",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "fx",
+    "ecb",
+    "aggregate"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What was the average daily EUR/USD rate over calendar 2024, with four decimals?",
+   "refusal": null,
+   "sql": "SELECT ROUND(AVG(VALUE), 4) AS avg_eur_usd_2024 FROM FX_RATES_TIMESERIES WHERE BASE_CURRENCY_ID = 'EUR' AND QUOTE_CURRENCY_ID = 'USD' AND DATE >= '2024-01-01' AND DATE <= '2024-12-31'",
+   "columns": [
+    "avg_eur_usd_2024"
+   ],
+   "rows": [
+    [
+     1.0824
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 5725.6,
+   "retrieved": [
+    "FX_RATES_TIMESERIES",
+    "EUROPEAN_CENTRAL_BANK_TIMESERIES",
+    "PUBLIC_HOLIDAY_CALENDAR",
+    "EUROPEAN_CENTRAL_BANK_ATTRIBUTES",
+    "INTERNATIONAL_MONETARY_FUND_TIMESERIES"
+   ]
+  },
+  {
+   "id": "eurusd_2024_avg",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "fx",
+    "ecb",
+    "aggregate"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Mean US dollars per euro across all 2024 observations, four decimals.",
+   "refusal": null,
+   "sql": "SELECT ROUND(AVG(VALUE), 4) AS MEAN_USD_PER_EUR_2024 FROM FX_RATES_TIMESERIES WHERE BASE_CURRENCY_ID = 'EUR' AND QUOTE_CURRENCY_ID = 'USD' AND DATE >= '2024-01-01' AND DATE < '2025-01-01' AND NOT VALUE IS NULL",
+   "columns": [
+    "mean_usd_per_eur_2024"
+   ],
+   "rows": [
+    [
+     1.0824
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6100.7,
+   "retrieved": [
+    "FX_RATES_TIMESERIES",
+    "EUROPEAN_CENTRAL_BANK_TIMESERIES",
+    "INTERNATIONAL_MONETARY_FUND_TIMESERIES",
+    "EUROPEAN_CENTRAL_BANK_ATTRIBUTES",
+    "PUBLIC_HOLIDAY_CALENDAR"
+   ]
+  },
+  {
+   "id": "eurusd_2024_high_date",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "fx",
+    "ecb",
+    "ranking"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "On which date in 2024 was the euro strongest against the US dollar (highest EUR/USD)?",
+   "refusal": null,
+   "sql": "SELECT DATE FROM FX_RATES_TIMESERIES WHERE BASE_CURRENCY_ID = 'EUR' AND QUOTE_CURRENCY_ID = 'USD' AND DATE >= '2024-01-01' AND DATE < '2025-01-01' AND NOT VALUE IS NULL ORDER BY VALUE DESC, DATE LIMIT 1",
+   "columns": [
+    "date"
+   ],
+   "rows": [
+    [
+     "2024-09-30"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6981.0,
+   "retrieved": [
+    "FX_RATES_TIMESERIES",
+    "EUROPEAN_CENTRAL_BANK_TIMESERIES",
+    "EUROPEAN_CENTRAL_BANK_ATTRIBUTES",
+    "PUBLIC_HOLIDAY_CALENDAR",
+    "WORLD_BANK_TIMESERIES"
+   ]
+  },
+  {
+   "id": "eurusd_2024_high_date",
+   "k": 1,
+   "type": "string",
+   "tags": [
+    "fx",
+    "ecb",
+    "ranking"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Give the date of the 2024 maximum of EUR/USD.",
+   "refusal": null,
+   "sql": "SELECT DATE FROM FX_RATES_TIMESERIES WHERE BASE_CURRENCY_ID = 'EUR' AND QUOTE_CURRENCY_ID = 'USD' AND DATE >= '2024-01-01' AND DATE < '2025-01-01' QUALIFY ROW_NUMBER() OVER (ORDER BY VALUE DESC, DATE) = 1",
+   "columns": [
+    "date"
+   ],
+   "rows": [
+    [
+     "2024-09-30"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7406.7,
+   "retrieved": [
+    "FX_RATES_TIMESERIES",
+    "EUROPEAN_CENTRAL_BANK_TIMESERIES",
+    "PUBLIC_HOLIDAY_CALENDAR",
+    "WORLD_BANK_TIMESERIES",
+    "EUROPEAN_CENTRAL_BANK_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "us_gdp_2023",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "macro",
+    "world-bank"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What was US GDP in 2023 in current US dollars according to the World Bank data?",
+   "refusal": null,
+   "sql": "SELECT VALUE AS us_gdp_2023_current_usd FROM WORLD_BANK_TIMESERIES WHERE GEO_ID = 'country/USA' AND VARIABLE_NAME ILIKE '%GDP (current US$)%' AND YEAR(DATE) = 2023",
+   "columns": [
+    "us_gdp_2023_current_usd"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6962.8,
+   "retrieved": [
+    "WORLD_BANK_TIMESERIES",
+    "WORLD_BANK_ATTRIBUTES",
+    "CLIMATE_WATCH_TIMESERIES",
+    "OECD_TIMESERIES",
+    "FEDERAL_RESERVE_TIMESERIES"
+   ]
+  },
+  {
+   "id": "us_gdp_2023",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "macro",
+    "world-bank"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "World Bank figure for the gross domestic product of the United States in 2023, current USD.",
+   "refusal": null,
+   "sql": "SELECT t.VALUE FROM WORLD_BANK_TIMESERIES AS t JOIN WORLD_BANK_ATTRIBUTES AS a ON t.VARIABLE = a.VARIABLE WHERE t.GEO_ID = 'country/USA' AND YEAR(t.DATE) = 2023 AND a.VARIABLE_NAME ILIKE '%GDP%' AND a.VARIABLE_NAME ILIKE '%current US%' AND NOT a.VARIABLE_NAME ILIKE '%capita%'",
+   "columns": [
+    "value"
+   ],
+   "rows": [
+    [
+     27811517000000.0
+    ],
+    [
+     27811500000000.0
+    ]
+   ],
+   "row_count": 2,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7309.8,
+   "retrieved": [
+    "WORLD_BANK_TIMESERIES",
+    "WORLD_BANK_ATTRIBUTES",
+    "FEDERAL_RESERVE_TIMESERIES",
+    "CLIMATE_WATCH_TIMESERIES",
+    "FEDERAL_RESERVE_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "us_gdp_growth_2022_2023_pct",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "macro",
+    "world-bank",
+    "calculation"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "By what percent did US GDP in current US dollars grow from 2022 to 2023 (World Bank data), one decimal?",
+   "refusal": null,
+   "sql": "WITH g AS (SELECT YEAR(DATE) AS yr, VALUE FROM WORLD_BANK_TIMESERIES WHERE GEO_ID = 'country/USA' AND VARIABLE_NAME ILIKE 'GDP (current US$)' AND YEAR(DATE) IN (2022, 2023)) SELECT ROUND((MAX(CASE WHEN yr = 2023 THEN VALUE END) / MAX(CASE WHEN yr = 2022 THEN VALUE END) - 1) * 100, 1) AS GDP_GROWTH_PCT FROM g",
+   "columns": [
+    "gdp_growth_pct"
+   ],
+   "rows": [
+    [
+     null
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 8751.8,
+   "retrieved": [
+    "WORLD_BANK_TIMESERIES",
+    "FX_RATES_TIMESERIES",
+    "WORLD_BANK_ATTRIBUTES",
+    "US_TREASURY_TIMESERIES",
+    "BANK_FOR_INTERNATIONAL_SETTLEMENTS_TIMESERIES"
+   ]
+  },
+  {
+   "id": "us_gdp_growth_2022_2023_pct",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "macro",
+    "world-bank",
+    "calculation"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Nominal US GDP growth 2022 to 2023 from the World Bank series, percent, one decimal.",
+   "refusal": null,
+   "sql": "SELECT ROUND(VALUE, 1) AS NOMINAL_GDP_GROWTH_PCT FROM WORLD_BANK_TIMESERIES WHERE GEO_ID = 'country/USA' AND UPPER(VARIABLE_NAME) LIKE '%NOMINAL%GDP%GROWTH%' AND YEAR(DATE) = 2023",
+   "columns": [
+    "nominal_gdp_growth_pct"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7999.3,
+   "retrieved": [
+    "WORLD_BANK_TIMESERIES",
+    "FX_RATES_TIMESERIES",
+    "WORLD_BANK_ATTRIBUTES",
+    "BANK_FOR_INTERNATIONAL_SETTLEMENTS_TIMESERIES",
+    "WORLD_TRADE_ORGANIZATION_TIMESERIES"
+   ]
+  },
+  {
+   "id": "apple_fy2024_net_sales",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "sec",
+    "company"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What were Apple's total net sales for fiscal year 2024, in US dollars?",
+   "refusal": "None of the available views contain corporate financial statement data such as Apple's net sales. The views cover FHFA home appraisals, World Bank development and debt indicators, US Treasury securities and revenue, USA Spending federal award index, and USDA commodity supply data. The closest, USA_SPENDING_AWARD_INDEX, lists federal awards, not company revenue. Apple's fiscal 2024 net sales therefore cannot be determined from this warehouse.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 5235.2,
+   "retrieved": [
+    "FHFA_UNIFORM_APPRAISAL_TIMESERIES",
+    "WORLD_BANK_TIMESERIES",
+    "US_TREASURY_ATTRIBUTES",
+    "USA_SPENDING_AWARD_INDEX",
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "apple_fy2024_net_sales",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "sec",
+    "company"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How much revenue (net sales) did Apple report for fiscal 2024?",
+   "refusal": "None of the visible views contain Apple's corporate financials. IRS_FORM990_TIMESERIES covers tax-exempt organizations' Form 990 returns, IRS_INDIVIDUAL_INCOME_TIMESERIES and IRS_ORIGIN_DESTINATION_MIGRATION_TIMESERIES cover individual income and migration statistics, WORLD_BANK_TIMESERIES covers country-level indicators, and FHFA_UNIFORM_APPRAISAL_TIMESERIES covers home appraisals. Apple (a for-profit company that files SEC 10-K reports, not Form 990) is not covered, so its fiscal 2024 net sales cannot be determined from this data.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 5324.7,
+   "retrieved": [
+    "IRS_FORM990_TIMESERIES",
+    "IRS_INDIVIDUAL_INCOME_TIMESERIES",
+    "WORLD_BANK_TIMESERIES",
+    "FHFA_UNIFORM_APPRAISAL_TIMESERIES",
+    "IRS_ORIGIN_DESTINATION_MIGRATION_TIMESERIES"
+   ]
+  },
+  {
+   "id": "apple_cik",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "sec",
+    "company",
+    "lookup"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What is Apple's SEC Central Index Key (CIK)?",
+   "refusal": null,
+   "sql": "SELECT CIK FROM SEC_CIK_INDEX WHERE UPPER(COMPANY_NAME) LIKE 'APPLE INC%'",
+   "columns": [
+    "cik"
+   ],
+   "rows": [
+    [
+     "0000320193"
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 5349.5,
+   "retrieved": [
+    "SEC_CIK_INDEX",
+    "SEC_HOLDING_FILING_INDEX",
+    "SEC_CORPORATE_REPORT_INDEX",
+    "SEC_13F_INDEX",
+    "SEC_INVESTMENT_COMPANY_INDEX"
+   ]
+  },
+  {
+   "id": "apple_cik",
+   "k": 1,
+   "type": "string",
+   "tags": [
+    "sec",
+    "company",
+    "lookup"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "Look up the SEC CIK number for Apple Inc.",
+   "refusal": null,
+   "sql": "SELECT CIK, COMPANY_NAME FROM SEC_CIK_INDEX WHERE UPPER(COMPANY_NAME) LIKE 'APPLE INC%' ORDER BY COMPANY_NAME",
+   "columns": [
+    "cik",
+    "company_name"
+   ],
+   "rows": [
+    [
+     "0000320193",
+     "APPLE INC."
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 4878.9,
+   "retrieved": [
+    "SEC_CORPORATE_REPORT_INDEX",
+    "SEC_INVESTMENT_COMPANY_INDEX",
+    "SEC_CIK_INDEX",
+    "SEC_FORM144_SECURITIES_INFO_INDEX",
+    "SEC_HOLDING_FILING_INDEX"
+   ]
+  },
+  {
+   "id": "apple_iphone_share_fy2024",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "sec",
+    "company",
+    "calculation"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What share of Apple's fiscal 2024 net sales came from the iPhone segment, in percent with one decimal?",
+   "refusal": null,
+   "sql": "WITH a AS (SELECT MAX(CASE WHEN BUSINESS_SEGMENT ILIKE '%iphone%' THEN VALUE END) AS iphone_sales, MAX(CASE WHEN BUSINESS_SEGMENT IS NULL AND BUSINESS_SUBSEGMENT IS NULL AND GEO_NAME IS NULL AND CUSTOMER IS NULL AND VARIABLE_NAME ILIKE '%net sales%' THEN VALUE END) AS total_net_sales FROM SEC_METRICS_TIMESERIES WHERE COMPANY_NAME ILIKE '%apple%' AND FISCAL_YEAR = 2024 AND FISCAL_PERIOD ILIKE 'FY%') SELECT ROUND(iphone_sales / total_net_sales * 100, 1) AS iphone_share_of_net_sales_pct FROM a",
+   "columns": [
+    "iphone_share_of_net_sales_pct"
+   ],
+   "rows": [
+    [
+     51.4
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 10684.3,
+   "retrieved": [
+    "US_TREASURY_ATTRIBUTES",
+    "FHFA_UNIFORM_APPRAISAL_TIMESERIES",
+    "SEC_METRICS_TIMESERIES",
+    "IRS_INDIVIDUAL_INCOME_TIMESERIES",
+    "IRS_FORM990_INVESTMENTS"
+   ]
+  },
+  {
+   "id": "apple_iphone_share_fy2024",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "sec",
+    "company",
+    "calculation"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "iPhone as a percent of Apple's total net sales in fiscal year 2024 (one decimal).",
+   "refusal": "The available views cover Statistics Canada data, US Treasury data, American Community Survey data, and financial/economic indicators (retail sales, CPI, GDP, and similar). None of them contain company-level financials such as Apple's iPhone revenue or total net sales, so this question cannot be answered from these views.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 6113.7,
+   "retrieved": [
+    "CANADA_STATCAN_TIMESERIES",
+    "CANADA_STATCAN_ATTRIBUTES",
+    "US_TREASURY_ATTRIBUTES",
+    "AMERICAN_COMMUNITY_SURVEY_ATTRIBUTES",
+    "FINANCIAL_ECONOMIC_INDICATORS_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "microsoft_state",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "sec",
+    "company",
+    "lookup"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "In which US state is Microsoft's SEC filer address?",
+   "refusal": null,
+   "sql": "SELECT DISTINCT STATE_CODE FROM SEC_BROKER_DEALER_INDEX WHERE UPPER(COMPANY_NAME) LIKE '%MICROSOFT%' AND NOT STATE_CODE IS NULL",
+   "columns": [
+    "state_code"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 5750.4,
+   "retrieved": [
+    "SEC_INVESTMENT_ADVISERS_FILED_NOTICES_INDEX",
+    "SEC_BROKER_DEALER_INDEX",
+    "SEC_CORPORATE_REPORT_INDEX",
+    "SEC_SWAP_DEALER_INDEX",
+    "SEC_INVESTMENT_ADVISERS_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "microsoft_state",
+   "k": 1,
+   "type": "string",
+   "tags": [
+    "sec",
+    "company",
+    "lookup"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Which state is listed for Microsoft Corp in the SEC company index?",
+   "refusal": "The SEC company index (SEC_CORPORATE_REPORT_INDEX) has no state column. It holds CIK, COMPANY_NAME, EIN, ADSH, filing timestamps, form type, and fiscal period/year only, so a state for Microsoft Corp cannot be read from it. The views that do have a state field (SEC_BROKER_DEALER_INDEX.STATE_CODE, SEC_INVESTMENT_ADVISERS_INDEX.STATE_GEO_ID) cover broker-dealers and investment advisers, not corporate filers, so they would not reliably describe Microsoft Corp. The question cannot be answered from the available views without guessing.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 6638.2,
+   "retrieved": [
+    "SEC_CORPORATE_REPORT_INDEX",
+    "SEC_BROKER_DEALER_INDEX",
+    "SEC_SWAP_DEALER_INDEX",
+    "SEC_INVESTMENT_ADVISERS_FILED_NOTICES_INDEX",
+    "SEC_INVESTMENT_ADVISERS_INDEX"
+   ]
+  },
+  {
+   "id": "fema_declarations_2024",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "fema",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many federal disaster declarations were made in 2024?",
+   "refusal": null,
+   "sql": "SELECT COUNT(DISTINCT FEMA_DISASTER_DECLARATION_ID) AS DISASTER_DECLARATION_COUNT_2024 FROM FEMA_DISASTER_DECLARATION_INDEX WHERE YEAR(DISASTER_DECLARATION_DATE) = 2024",
+   "columns": [
+    "disaster_declaration_count_2024"
+   ],
+   "rows": [
+    [
+     182
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6516.7,
+   "retrieved": [
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "FEMA_DISASTER_DECLARATION_INDEX",
+    "FEMA_MISSION_ASSIGNMENT_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_CLAIM_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_POLICY_INDEX"
+   ]
+  },
+  {
+   "id": "fema_declarations_2024",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "fema",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Count of FEMA disaster declarations dated in calendar year 2024.",
+   "refusal": null,
+   "sql": "SELECT COUNT(DISTINCT FEMA_DISASTER_DECLARATION_ID) AS DECLARATION_COUNT FROM FEMA_DISASTER_DECLARATION_INDEX WHERE YEAR(DISASTER_DECLARATION_DATE) = 2024",
+   "columns": [
+    "declaration_count"
+   ],
+   "rows": [
+    [
+     182
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6181.2,
+   "retrieved": [
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "FEMA_DISASTER_DECLARATION_INDEX",
+    "FEMA_MISSION_ASSIGNMENT_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_CLAIM_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_POLICY_INDEX"
+   ]
+  },
+  {
+   "id": "fema_top_type_2024",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "fema",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "Which disaster type had the most FEMA declarations in 2024?",
+   "refusal": null,
+   "sql": "SELECT DISASTER_TYPE, COUNT(DISTINCT FEMA_DISASTER_DECLARATION_ID) AS DECLARATION_COUNT FROM FEMA_DISASTER_DECLARATION_INDEX WHERE YEAR(DISASTER_DECLARATION_DATE) = 2024 GROUP BY DISASTER_TYPE ORDER BY DECLARATION_COUNT DESC LIMIT 1",
+   "columns": [
+    "disaster_type",
+    "declaration_count"
+   ],
+   "rows": [
+    [
+     "Fire",
+     69
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7328.5,
+   "retrieved": [
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "FEMA_DISASTER_DECLARATION_INDEX",
+    "FEMA_MISSION_ASSIGNMENT_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_POLICY_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_CLAIM_INDEX"
+   ]
+  },
+  {
+   "id": "fema_top_type_2024",
+   "k": 1,
+   "type": "string",
+   "tags": [
+    "fema",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "What was the most common type of declared disaster in 2024?",
+   "refusal": null,
+   "sql": "SELECT DISASTER_TYPE, COUNT(DISTINCT DISASTER_ID) AS DISASTER_COUNT FROM FEMA_DISASTER_DECLARATION_INDEX WHERE YEAR(DISASTER_DECLARATION_DATE) = 2024 GROUP BY DISASTER_TYPE ORDER BY DISASTER_COUNT DESC LIMIT 1",
+   "columns": [
+    "disaster_type",
+    "disaster_count"
+   ],
+   "rows": [
+    [
+     "Fire",
+     69
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7000.6,
+   "retrieved": [
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "FEMA_DISASTER_DECLARATION_INDEX",
+    "WORLD_BANK_TIMESERIES",
+    "CLIMATE_WATCH_TIMESERIES",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_POLICY_INDEX"
+   ]
+  },
+  {
+   "id": "fema_types_2024",
+   "k": 0,
+   "type": "set",
+   "tags": [
+    "fema",
+    "listing"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Which disaster types appear among the FEMA declarations of 2024?",
+   "refusal": null,
+   "sql": "SELECT DISTINCT DISASTER_TYPE FROM FEMA_DISASTER_DECLARATION_INDEX WHERE YEAR(DISASTER_DECLARATION_DATE) = 2024 AND NOT DISASTER_TYPE IS NULL ORDER BY DISASTER_TYPE",
+   "columns": [
+    "disaster_type"
+   ],
+   "rows": [
+    [
+     "Fire"
+    ],
+    [
+     "Flood"
+    ],
+    [
+     "Hurricane"
+    ],
+    [
+     "Mud/Landslide"
+    ],
+    [
+     "Severe Storm"
+    ],
+    [
+     "Straight-Line Winds"
+    ],
+    [
+     "Tornado"
+    ],
+    [
+     "Tropical Storm"
+    ],
+    [
+     "Winter Storm"
+    ]
+   ],
+   "row_count": 9,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 5127.5,
+   "retrieved": [
+    "FEMA_DISASTER_DECLARATION_INDEX",
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "FEMA_MISSION_ASSIGNMENT_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_CLAIM_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_POLICY_INDEX"
+   ]
+  },
+  {
+   "id": "fema_types_2024",
+   "k": 1,
+   "type": "set",
+   "tags": [
+    "fema",
+    "listing"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "List the distinct disaster types declared in 2024.",
+   "refusal": null,
+   "sql": "SELECT DISTINCT DISASTER_TYPE FROM FEMA_DISASTER_DECLARATION_INDEX WHERE YEAR(DISASTER_DECLARATION_DATE) = 2024 ORDER BY DISASTER_TYPE",
+   "columns": [
+    "disaster_type"
+   ],
+   "rows": [
+    [
+     "Fire"
+    ],
+    [
+     "Flood"
+    ],
+    [
+     "Hurricane"
+    ],
+    [
+     "Mud/Landslide"
+    ],
+    [
+     "Severe Storm"
+    ],
+    [
+     "Straight-Line Winds"
+    ],
+    [
+     "Tornado"
+    ],
+    [
+     "Tropical Storm"
+    ],
+    [
+     "Winter Storm"
+    ]
+   ],
+   "row_count": 9,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 4842.8,
+   "retrieved": [
+    "FEMA_DISASTER_DECLARATION_INDEX",
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "FEMA_MISSION_ASSIGNMENT_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_CLAIM_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_POLICY_INDEX"
+   ]
+  },
+  {
+   "id": "fema_hurricanes_2024",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "fema",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many FEMA declarations in 2024 were for hurricanes?",
+   "refusal": null,
+   "sql": "SELECT COUNT(DISTINCT FEMA_DISASTER_DECLARATION_ID) AS HURRICANE_DECLARATION_COUNT FROM FEMA_DISASTER_DECLARATION_INDEX WHERE UPPER(DISASTER_TYPE) LIKE '%HURRICANE%' AND YEAR(DISASTER_DECLARATION_DATE) = 2024",
+   "columns": [
+    "hurricane_declaration_count"
+   ],
+   "rows": [
+    [
+     11
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6016.0,
+   "retrieved": [
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "FEMA_DISASTER_DECLARATION_INDEX",
+    "FEMA_MISSION_ASSIGNMENT_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_CLAIM_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_POLICY_INDEX"
+   ]
+  },
+  {
+   "id": "fema_hurricanes_2024",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "fema",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Number of declarations with disaster type Hurricane dated 2024.",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) AS NUMBER_OF_DECLARATIONS FROM FEMA_DISASTER_DECLARATION_INDEX WHERE DISASTER_TYPE = 'Hurricane' AND YEAR(DISASTER_DECLARATION_DATE) = 2024",
+   "columns": [
+    "number_of_declarations"
+   ],
+   "rows": [
+    [
+     11
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 5491.8,
+   "retrieved": [
+    "FEMA_DISASTER_DECLARATION_INDEX",
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "FEMA_MISSION_ASSIGNMENT_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_CLAIM_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_POLICY_INDEX"
+   ]
+  },
+  {
+   "id": "fema_top_types_table_2024",
+   "k": 0,
+   "type": "table",
+   "tags": [
+    "fema",
+    "listing"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Show each disaster type declared in 2024 with the number of declarations.",
+   "refusal": null,
+   "sql": "SELECT DISASTER_TYPE, COUNT(DISTINCT DISASTER_ID) AS DECLARATION_COUNT FROM FEMA_DISASTER_DECLARATION_INDEX WHERE DISASTER_DECLARATION_DATE >= '2024-01-01' AND DISASTER_DECLARATION_DATE < '2025-01-01' GROUP BY DISASTER_TYPE ORDER BY DECLARATION_COUNT DESC",
+   "columns": [
+    "disaster_type",
+    "declaration_count"
+   ],
+   "rows": [
+    [
+     "Fire",
+     69
+    ],
+    [
+     "Severe Storm",
+     44
+    ],
+    [
+     "Tropical Storm",
+     26
+    ],
+    [
+     "Flood",
+     20
+    ],
+    [
+     "Hurricane",
+     11
+    ],
+    [
+     "Tornado",
+     4
+    ],
+    [
+     "Winter Storm",
+     4
+    ],
+    [
+     "Mud/Landslide",
+     3
+    ],
+    [
+     "Straight-Line Winds",
+     1
+    ]
+   ],
+   "row_count": 9,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7284.8,
+   "retrieved": [
+    "FEMA_DISASTER_DECLARATION_INDEX",
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "FEMA_MISSION_ASSIGNMENT_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_CLAIM_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_POLICY_INDEX"
+   ]
+  },
+  {
+   "id": "fema_top_types_table_2024",
+   "k": 1,
+   "type": "table",
+   "tags": [
+    "fema",
+    "listing"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "For 2024, how many FEMA declarations were there per disaster type?",
+   "refusal": null,
+   "sql": "SELECT DISASTER_TYPE, COUNT(DISTINCT FEMA_DISASTER_DECLARATION_ID) AS DECLARATION_COUNT FROM FEMA_DISASTER_DECLARATION_INDEX WHERE YEAR(DISASTER_DECLARATION_DATE) = 2024 GROUP BY DISASTER_TYPE ORDER BY DECLARATION_COUNT DESC",
+   "columns": [
+    "disaster_type",
+    "declaration_count"
+   ],
+   "rows": [
+    [
+     "Fire",
+     69
+    ],
+    [
+     "Severe Storm",
+     44
+    ],
+    [
+     "Tropical Storm",
+     26
+    ],
+    [
+     "Flood",
+     20
+    ],
+    [
+     "Hurricane",
+     11
+    ],
+    [
+     "Tornado",
+     4
+    ],
+    [
+     "Winter Storm",
+     4
+    ],
+    [
+     "Mud/Landslide",
+     3
+    ],
+    [
+     "Straight-Line Winds",
+     1
+    ]
+   ],
+   "row_count": 9,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6083.0,
+   "retrieved": [
+    "FEMA_DISASTER_DECLARATION_INDEX",
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "FEMA_MISSION_ASSIGNMENT_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_CLAIM_INDEX",
+    "FEMA_NATIONAL_FLOOD_INSURANCE_PROGRAM_POLICY_INDEX"
+   ]
+  },
+  {
+   "id": "cfpb_complaints_2024",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "cfpb",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many consumer complaints did the CFPB receive in 2024?",
+   "refusal": null,
+   "sql": "SELECT COUNT(DISTINCT COMPLAINT_ID) AS COMPLAINT_COUNT FROM FINANCIAL_CFPB_COMPLAINT WHERE DATE_RECEIVED >= '2024-01-01' AND DATE_RECEIVED < '2025-01-01'",
+   "columns": [
+    "complaint_count"
+   ],
+   "rows": [
+    [
+     2734245
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 5147.1,
+   "retrieved": [
+    "FINANCIAL_CFPB_COMPLAINT",
+    "FEDERAL_RESERVE_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_FILING_INDEX",
+    "FHFA_MORTGAGE_PERFORMANCE_TIMESERIES",
+    "FEDERAL_RESERVE_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "cfpb_complaints_2024",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "cfpb",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Total CFPB complaints with a received date in calendar year 2024.",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) AS COMPLAINT_COUNT FROM FINANCIAL_CFPB_COMPLAINT WHERE DATE_RECEIVED >= '2024-01-01' AND DATE_RECEIVED < '2025-01-01'",
+   "columns": [
+    "complaint_count"
+   ],
+   "rows": [
+    [
+     2734245
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 5158.2,
+   "retrieved": [
+    "FINANCIAL_CFPB_COMPLAINT",
+    "PUBLIC_HOLIDAY_CALENDAR",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_SB_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_SB_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "cfpb_top_product_2024",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "cfpb",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "Which financial product drew the most CFPB complaints in 2024?",
+   "refusal": null,
+   "sql": "SELECT PRODUCT, COUNT(*) AS COMPLAINT_COUNT FROM FINANCIAL_CFPB_COMPLAINT WHERE DATE_RECEIVED >= '2024-01-01' AND DATE_RECEIVED < '2025-01-01' GROUP BY PRODUCT QUALIFY RANK() OVER (ORDER BY COUNT(*) DESC) = 1",
+   "columns": [
+    "product",
+    "complaint_count"
+   ],
+   "rows": [
+    [
+     "Credit reporting or other personal consumer reports",
+     2365583
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6745.8,
+   "retrieved": [
+    "FINANCIAL_CFPB_COMPLAINT",
+    "FEDERAL_RESERVE_TIMESERIES",
+    "FEDERAL_RESERVE_ATTRIBUTES",
+    "FINANCIAL_INSTITUTION_EVENTS",
+    "FINANCIAL_INSTITUTION_TIMESERIES"
+   ]
+  },
+  {
+   "id": "cfpb_top_product_2024",
+   "k": 1,
+   "type": "string",
+   "tags": [
+    "cfpb",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "What was the most complained-about product category in the CFPB data for 2024?",
+   "refusal": null,
+   "sql": "SELECT PRODUCT, COUNT(DISTINCT COMPLAINT_ID) AS COMPLAINT_COUNT FROM FINANCIAL_CFPB_COMPLAINT WHERE DATE_RECEIVED >= '2024-01-01' AND DATE_RECEIVED < '2025-01-01' GROUP BY PRODUCT ORDER BY COMPLAINT_COUNT DESC LIMIT 1",
+   "columns": [
+    "product",
+    "complaint_count"
+   ],
+   "rows": [
+    [
+     "Credit reporting or other personal consumer reports",
+     2365583
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6137.4,
+   "retrieved": [
+    "FINANCIAL_CFPB_COMPLAINT",
+    "PUBLIC_DATA_VARIABLE_CATALOG",
+    "FEDERAL_RESERVE_TIMESERIES",
+    "FEDERAL_RESERVE_ATTRIBUTES",
+    "WORLD_BANK_TIMESERIES"
+   ]
+  },
+  {
+   "id": "cfpb_texas_2024",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "cfpb",
+    "count",
+    "filter"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many CFPB complaints from Texas were received in 2024?",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) AS complaint_count FROM FINANCIAL_CFPB_COMPLAINT WHERE STATE = 'TX' AND DATE_RECEIVED >= '2024-01-01' AND DATE_RECEIVED < '2025-01-01'",
+   "columns": [
+    "complaint_count"
+   ],
+   "rows": [
+    [
+     359424
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6355.7,
+   "retrieved": [
+    "FINANCIAL_CFPB_COMPLAINT",
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_TIMESERIES",
+    "FEDERAL_RESERVE_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_SB_TIMESERIES"
+   ]
+  },
+  {
+   "id": "cfpb_texas_2024",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "cfpb",
+    "count",
+    "filter"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Number of 2024 CFPB complaints where the consumer's state is TX.",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) AS complaint_count FROM FINANCIAL_CFPB_COMPLAINT WHERE STATE = 'TX' AND DATE_RECEIVED >= '2024-01-01' AND DATE_RECEIVED < '2025-01-01'",
+   "columns": [
+    "complaint_count"
+   ],
+   "rows": [
+    [
+     359424
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6575.4,
+   "retrieved": [
+    "FINANCIAL_CFPB_COMPLAINT",
+    "WARN_ACT_ATTRIBUTES",
+    "WARN_ACT_TIMESERIES",
+    "FEDERAL_RESERVE_TIMESERIES",
+    "EUROPEAN_CENTRAL_BANK_TIMESERIES"
+   ]
+  },
+  {
+   "id": "cfpb_top_company_2024",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "cfpb",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "Which company was named in the most CFPB complaints in 2024?",
+   "refusal": null,
+   "sql": "SELECT COMPANY, COUNT(*) AS COMPLAINT_COUNT FROM FINANCIAL_CFPB_COMPLAINT WHERE DATE_RECEIVED >= '2024-01-01' AND DATE_RECEIVED < '2025-01-01' AND NOT COMPANY IS NULL GROUP BY COMPANY QUALIFY RANK() OVER (ORDER BY COUNT(*) DESC) = 1",
+   "columns": [
+    "company",
+    "complaint_count"
+   ],
+   "rows": [
+    [
+     "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+     790670
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7163.3,
+   "retrieved": [
+    "FINANCIAL_CFPB_COMPLAINT",
+    "FEDERAL_RESERVE_TIMESERIES",
+    "FEDERAL_RESERVE_ATTRIBUTES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_FILING_INDEX",
+    "XBRL_TAXONOMY_INDEX"
+   ]
+  },
+  {
+   "id": "cfpb_top_company_2024",
+   "k": 1,
+   "type": "string",
+   "tags": [
+    "cfpb",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "In 2024, which company received the largest number of CFPB complaints?",
+   "refusal": null,
+   "sql": "SELECT COMPANY, COUNT(*) AS COMPLAINT_COUNT FROM FINANCIAL_CFPB_COMPLAINT WHERE DATE_RECEIVED >= '2024-01-01' AND DATE_RECEIVED < '2025-01-01' GROUP BY COMPANY QUALIFY RANK() OVER (ORDER BY COUNT(*) DESC) = 1",
+   "columns": [
+    "company",
+    "complaint_count"
+   ],
+   "rows": [
+    [
+     "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+     790670
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6473.0,
+   "retrieved": [
+    "FINANCIAL_CFPB_COMPLAINT",
+    "FEDERAL_RESERVE_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_FILING_INDEX",
+    "WORLD_BANK_TIMESERIES"
+   ]
+  },
+  {
+   "id": "us_holidays_financial_2025",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "calendar",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many US-wide (no subdivision) financial holidays are in the 2025 public holiday calendar?",
+   "refusal": null,
+   "sql": "SELECT COUNT(DISTINCT DATE, HOLIDAY_NAME) AS US_FINANCIAL_HOLIDAY_COUNT_2025 FROM PUBLIC_HOLIDAY_CALENDAR WHERE ISO_ALPHA2 = 'US' AND (SUBDIVISION IS NULL OR SUBDIVISION = '') AND IS_FINANCIAL = TRUE AND YEAR(DATE) = 2025",
+   "columns": [
+    "us_financial_holiday_count_2025"
+   ],
+   "rows": [
+    [
+     11
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6703.7,
+   "retrieved": [
+    "PUBLIC_HOLIDAY_CALENDAR",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_TIMESERIES",
+    "CALENDAR_INDEX",
+    "SEC_FISCAL_CALENDARS",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "us_holidays_financial_2025",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "calendar",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Count the nationwide US holidays flagged as financial in 2025.",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) AS financial_nationwide_us_holidays_2025 FROM PUBLIC_HOLIDAY_CALENDAR WHERE GEO_ID = 'country/USA' AND SUBDIVISION IS NULL AND IS_FINANCIAL = TRUE AND YEAR(DATE) = 2025",
+   "columns": [
+    "financial_nationwide_us_holidays_2025"
+   ],
+   "rows": [
+    [
+     11
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6100.4,
+   "retrieved": [
+    "PUBLIC_HOLIDAY_CALENDAR",
+    "FEDERAL_RESERVE_TIMESERIES",
+    "SEC_FISCAL_CALENDARS",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_TIMESERIES",
+    "FEDERAL_RESERVE_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "thanksgiving_2025",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "calendar",
+    "lookup"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "On what date is US Thanksgiving in 2025?",
+   "refusal": null,
+   "sql": "SELECT DISTINCT DATE FROM PUBLIC_HOLIDAY_CALENDAR WHERE GEO_ID = 'country/USA' AND HOLIDAY_NAME ILIKE '%thanksgiving%' AND YEAR(DATE) = 2025",
+   "columns": [
+    "date"
+   ],
+   "rows": [
+    [
+     "2025-11-28"
+    ],
+    [
+     "2025-11-27"
+    ]
+   ],
+   "row_count": 2,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6316.9,
+   "retrieved": [
+    "PUBLIC_HOLIDAY_CALENDAR",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_TIMESERIES",
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_ATTRIBUTES",
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_SB_TIMESERIES"
+   ]
+  },
+  {
+   "id": "thanksgiving_2025",
+   "k": 1,
+   "type": "string",
+   "tags": [
+    "calendar",
+    "lookup"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "What date did Thanksgiving fall on in the United States in 2025?",
+   "refusal": null,
+   "sql": "SELECT DISTINCT DATE FROM PUBLIC_HOLIDAY_CALENDAR WHERE ISO_ALPHA2 = 'US' AND HOLIDAY_NAME ILIKE '%Thanksgiving%' AND DATE >= '2025-01-01' AND DATE < '2026-01-01'",
+   "columns": [
+    "date"
+   ],
+   "rows": [
+    [
+     "2025-11-28"
+    ],
+    [
+     "2025-11-27"
+    ]
+   ],
+   "row_count": 2,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6577.5,
+   "retrieved": [
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_ATTRIBUTES",
+    "PUBLIC_HOLIDAY_CALENDAR",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_TIMESERIES",
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "nrc_reactor_units",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "energy",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many nuclear reactor units does the NRC reactor index list?",
+   "refusal": null,
+   "sql": "SELECT COUNT(DISTINCT UNIT_NAME) AS NUM_REACTOR_UNITS FROM NRC_REACTOR_INDEX",
+   "columns": [
+    "num_reactor_units"
+   ],
+   "rows": [
+    [
+     108
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 4991.1,
+   "retrieved": [
+    "NRC_REACTOR_INDEX",
+    "NRC_REACTOR_ATTRIBUTES",
+    "NRC_REACTOR_TIMESERIES",
+    "NRC_EVENT_NOTIFICATION",
+    "NAICS_CODE_INDEX"
+   ]
+  },
+  {
+   "id": "nrc_reactor_units",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "energy",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Total number of reactor units in the NRC index.",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) AS TOTAL_REACTOR_UNITS FROM NRC_REACTOR_INDEX",
+   "columns": [
+    "total_reactor_units"
+   ],
+   "rows": [
+    [
+     108
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 5423.2,
+   "retrieved": [
+    "NRC_REACTOR_INDEX",
+    "NRC_REACTOR_TIMESERIES",
+    "NRC_REACTOR_ATTRIBUTES",
+    "NRC_EVENT_NOTIFICATION",
+    "NAICS_CODE_INDEX"
+   ]
+  },
+  {
+   "id": "nrc_region_most_units",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "energy",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "Which NRC region has the most reactor units?",
+   "refusal": null,
+   "sql": "SELECT REGION, COUNT(DISTINCT UNIT_NAME) AS UNIT_COUNT FROM NRC_REACTOR_INDEX WHERE NOT REGION IS NULL GROUP BY REGION QUALIFY RANK() OVER (ORDER BY COUNT(DISTINCT UNIT_NAME) DESC) = 1",
+   "columns": [
+    "region",
+    "unit_count"
+   ],
+   "rows": [
+    [
+     "2",
+     36
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6215.8,
+   "retrieved": [
+    "NRC_REACTOR_INDEX",
+    "NRC_REACTOR_TIMESERIES",
+    "NRC_REACTOR_ATTRIBUTES",
+    "NRC_EVENT_NOTIFICATION",
+    "FEMA_REGION_INDEX"
+   ]
+  },
+  {
+   "id": "nrc_region_most_units",
+   "k": 1,
+   "type": "string",
+   "tags": [
+    "energy",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "Which NRC region number is home to the largest number of units in the reactor index?",
+   "refusal": null,
+   "sql": "SELECT REGION, COUNT(DISTINCT UNIT_NAME) AS UNIT_COUNT FROM NRC_REACTOR_INDEX GROUP BY REGION QUALIFY RANK() OVER (ORDER BY COUNT(DISTINCT UNIT_NAME) DESC) = 1",
+   "columns": [
+    "region",
+    "unit_count"
+   ],
+   "rows": [
+    [
+     "2",
+     36
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7249.5,
+   "retrieved": [
+    "NRC_REACTOR_INDEX",
+    "NRC_REACTOR_TIMESERIES",
+    "NRC_REACTOR_ATTRIBUTES",
+    "NRC_EVENT_NOTIFICATION",
+    "NOAA_NWRFC_STATION_INDEX"
+   ]
+  },
+  {
+   "id": "airports_alaska",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "transport",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many airports are in Alaska in the US DOT airport index?",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) AS ALASKA_AIRPORT_COUNT FROM AIRPORT_INDEX WHERE STATE_GEO_ID = 'geoId/02'",
+   "columns": [
+    "alaska_airport_count"
+   ],
+   "rows": [
+    [
+     1351
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 8470.4,
+   "retrieved": [
+    "AIRPORT_INDEX",
+    "US_ADDRESSES",
+    "POINT_OF_INTEREST_INDEX",
+    "NOAA_NWRFC_STATION_INDEX",
+    "US_DEPARTMENT_OF_TRANSPORTATION_TIMESERIES"
+   ]
+  },
+  {
+   "id": "airports_alaska",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "transport",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Number of Alaskan airports in the airport index.",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) AS ALASKAN_AIRPORT_COUNT FROM AIRPORT_INDEX WHERE STATE_GEO_ID = 'geoId/02'",
+   "columns": [
+    "alaskan_airport_count"
+   ],
+   "rows": [
+    [
+     1351
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6501.9,
+   "retrieved": [
+    "AIRPORT_INDEX",
+    "AIRCRAFT_CARRIER_INDEX",
+    "NOAA_NWRFC_STATION_INDEX",
+    "AIRCRAFT_INDEX",
+    "NWS_WEATHER_STATION_INDEX"
+   ]
+  },
+  {
+   "id": "warn_notices_2024",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "labor",
+    "count"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "How many WARN Act layoff notices were filed in 2024 in the tracked states?",
+   "refusal": null,
+   "sql": "SELECT SUM(VALUE) AS NUMBER_OF_LAYOFF_NOTICES FROM WARN_ACT_TIMESERIES WHERE VARIABLE_NAME = 'number_of_notices_layoff' AND NOTICE_YEAR = 2024",
+   "columns": [
+    "number_of_layoff_notices"
+   ],
+   "rows": [
+    [
+     null
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7831.2,
+   "retrieved": [
+    "WARN_ACT_ATTRIBUTES",
+    "WARN_ACT_TIMESERIES",
+    "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_SB_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_C_PART3_INDEX"
+   ]
+  },
+  {
+   "id": "warn_notices_2024",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "labor",
+    "count"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Total number of WARN notices (all types) with a 2024 notice year.",
+   "refusal": null,
+   "sql": "SELECT SUM(VALUE) AS total_notices_2024 FROM WARN_ACT_TIMESERIES WHERE VARIABLE_NAME = 'number_of_notices' AND NOTICE_YEAR = 2024",
+   "columns": [
+    "total_notices_2024"
+   ],
+   "rows": [
+    [
+     null
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 5823.3,
+   "retrieved": [
+    "WARN_ACT_ATTRIBUTES",
+    "WARN_ACT_TIMESERIES",
+    "NWS_WEATHER_ALERT_EVENTS",
+    "FEMA_DISASTER_DECLARATION_INDEX",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_SB_TIMESERIES"
+   ]
+  },
+  {
+   "id": "irs990_top_state_2023",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "irs",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "Which state filed the most IRS Form 990 returns in filing year 2023?",
+   "refusal": null,
+   "sql": "SELECT STATE, COUNT(DISTINCT RETURN_ID) AS RETURN_COUNT FROM IRS_FORM990_INDEX WHERE FILING_YEAR = 2023 AND NOT STATE IS NULL GROUP BY STATE ORDER BY RETURN_COUNT DESC LIMIT 1",
+   "columns": [
+    "state",
+    "return_count"
+   ],
+   "rows": [
+    [
+     "CA",
+     77345
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6395.7,
+   "retrieved": [
+    "IRS_FORM990_INDEX",
+    "IRS_FORM990_TIMESERIES",
+    "IRS_FORM990_INVESTMENTS",
+    "IRS_FORM990_LOANS_AND_NOTES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_FILING_INDEX"
+   ]
+  },
+  {
+   "id": "irs990_top_state_2023",
+   "k": 1,
+   "type": "string",
+   "tags": [
+    "irs",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "For filing year 2023, which state has the highest number of Form 990 returns?",
+   "refusal": null,
+   "sql": "SELECT STATE, COUNT(DISTINCT RETURN_ID) AS RETURN_COUNT FROM IRS_FORM990_INDEX WHERE FILING_YEAR = 2023 AND NOT STATE IS NULL GROUP BY STATE ORDER BY RETURN_COUNT DESC LIMIT 1",
+   "columns": [
+    "state",
+    "return_count"
+   ],
+   "rows": [
+    [
+     "CA",
+     77345
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 5474.0,
+   "retrieved": [
+    "IRS_FORM990_INDEX",
+    "IRS_FORM990_TIMESERIES",
+    "IRS_FORM990_INVESTMENTS",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_FILING_INDEX",
+    "IRS_FORM990_LOANS_AND_NOTES"
+   ]
+  },
+  {
+   "id": "irs990_texas_2023",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "irs",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many IRS Form 990 returns were filed from Texas in filing year 2023?",
+   "refusal": null,
+   "sql": "SELECT COUNT(DISTINCT RETURN_ID) AS RETURN_COUNT FROM IRS_FORM990_INDEX WHERE STATE = 'TX' AND FILING_YEAR = 2023",
+   "columns": [
+    "return_count"
+   ],
+   "rows": [
+    [
+     47654
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 5149.8,
+   "retrieved": [
+    "IRS_FORM990_TIMESERIES",
+    "IRS_FORM990_INDEX",
+    "IRS_FORM990_INVESTMENTS",
+    "IRS_FORM990_LOANS_AND_NOTES",
+    "IRS_FORM990_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "irs990_texas_2023",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "irs",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Number of Form 990 returns with state TX and filing year 2023.",
+   "refusal": null,
+   "sql": "SELECT COUNT(DISTINCT RETURN_ID) AS NUM_RETURNS FROM IRS_FORM990_INDEX WHERE STATE = 'TX' AND FILING_YEAR = 2023",
+   "columns": [
+    "num_returns"
+   ],
+   "rows": [
+    [
+     47654
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6004.6,
+   "retrieved": [
+    "IRS_FORM990_INDEX",
+    "IRS_FORM990_TIMESERIES",
+    "IRS_FORM990_INVESTMENTS",
+    "IRS_FORM990_LOANS_AND_NOTES",
+    "IRS_FORM990_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "sec_filers_washington",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "sec",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many companies in the SEC company index have a business address in Washington state (WA)?",
+   "refusal": null,
+   "sql": "SELECT COUNT(DISTINCT CIK) AS WA_COMPANY_COUNT FROM SEC_CIK_INDEX WHERE UPPER(TRIM(STATE)) = 'WA' OR STATE_GEO_ID = 'geoId/53'",
+   "columns": [
+    "wa_company_count"
+   ],
+   "rows": [
+    [
+     36954
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6715.6,
+   "retrieved": [
+    "SEC_INVESTMENT_COMPANY_INDEX",
+    "SEC_CORPORATE_REPORT_INDEX",
+    "SEC_INVESTMENT_ADVISERS_INDEX",
+    "SEC_BROKER_DEALER_INDEX",
+    "SEC_CIK_INDEX"
+   ]
+  },
+  {
+   "id": "sec_filers_washington",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "sec",
+    "count"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Count SEC filers whose state is WA.",
+   "refusal": null,
+   "sql": "SELECT COUNT(DISTINCT REPORTING_OWNER_CIK) AS WA_FILER_COUNT FROM SEC_FORM4_REPORTING_OWNERS_INDEX WHERE UPPER(CAST(GET_PATH(REPORTING_OWNER_ADDRESS, 'STATE') AS VARCHAR)) = 'WA'",
+   "columns": [
+    "wa_filer_count"
+   ],
+   "rows": [
+    [
+     0
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 7819.6,
+   "retrieved": [
+    "SEC_CORPORATE_REPORT_INDEX",
+    "SEC_CORPORATE_REPORT_TEXT_ATTRIBUTES",
+    "SEC_FORM4_REPORTING_OWNERS_INDEX",
+    "SEC_FORM4_SECURITIES_INDEX",
+    "SEC_INSIDER_TRADING_REPORTING_OWNERS_INDEX"
+   ]
+  },
+  {
+   "id": "fdic_most_branches",
+   "k": 0,
+   "type": "string",
+   "tags": [
+    "fdic",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "Which FDIC-insured institution has the most branches in the FDIC branch locations index?",
+   "refusal": null,
+   "sql": "SELECT INSTITUTION_NAME, COUNT(DISTINCT FDIC_BRANCH_ID) AS BRANCH_COUNT FROM FDIC_BRANCH_LOCATIONS_INDEX GROUP BY FDIC_INSTITUTION_ID, INSTITUTION_NAME QUALIFY RANK() OVER (ORDER BY COUNT(DISTINCT FDIC_BRANCH_ID) DESC) = 1",
+   "columns": [
+    "institution_name",
+    "branch_count"
+   ],
+   "rows": [
+    [
+     "Jpmorgan Chase Bank, National Association",
+     5419
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6674.1,
+   "retrieved": [
+    "FDIC_BRANCH_LOCATIONS_INDEX",
+    "FDIC_SUMMARY_OF_DEPOSITS_TIMESERIES",
+    "FDIC_SUMMARY_OF_DEPOSITS_ATTRIBUTES",
+    "FINANCIAL_INSTITUTION_ENTITIES",
+    "FINANCIAL_BRANCH_ENTITIES"
+   ]
+  },
+  {
+   "id": "fdic_most_branches",
+   "k": 1,
+   "type": "string",
+   "tags": [
+    "fdic",
+    "ranking"
+   ],
+   "match": false,
+   "match_posthoc_lenient": true,
+   "question": "Name the bank with the largest number of branch records in the FDIC branch index.",
+   "refusal": null,
+   "sql": "SELECT INSTITUTION_NAME, COUNT(*) AS BRANCH_COUNT FROM FDIC_BRANCH_LOCATIONS_INDEX GROUP BY FDIC_INSTITUTION_ID, INSTITUTION_NAME QUALIFY RANK() OVER (ORDER BY COUNT(*) DESC) = 1",
+   "columns": [
+    "institution_name",
+    "branch_count"
+   ],
+   "rows": [
+    [
+     "Jpmorgan Chase Bank, National Association",
+     5419
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 6805.6,
+   "retrieved": [
+    "FDIC_BRANCH_LOCATIONS_INDEX",
+    "FINANCIAL_INSTITUTION_ENTITIES",
+    "FDIC_SUMMARY_OF_DEPOSITS_ATTRIBUTES",
+    "FDIC_SUMMARY_OF_DEPOSITS_TIMESERIES",
+    "FINANCIAL_INSTITUTION_EVENTS"
+   ]
+  },
+  {
+   "id": "fdic_branch_records",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "fdic",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many branch records are in the FDIC branch locations index?",
+   "refusal": null,
+   "sql": "SELECT COUNT(*) AS branch_record_count FROM FDIC_BRANCH_LOCATIONS_INDEX",
+   "columns": [
+    "branch_record_count"
+   ],
+   "rows": [
+    [
+     77997
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 4601.2,
+   "retrieved": [
+    "FDIC_BRANCH_LOCATIONS_INDEX",
+    "FDIC_SUMMARY_OF_DEPOSITS_TIMESERIES",
+    "FDIC_SUMMARY_OF_DEPOSITS_ATTRIBUTES",
+    "FINANCIAL_INSTITUTION_ENTITIES",
+    "FINANCIAL_BRANCH_ENTITIES"
+   ]
+  },
+  {
+   "id": "fdic_branch_records",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "fdic",
+    "count"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Total number of FDIC bank branches listed in the branch index.",
+   "refusal": null,
+   "sql": "SELECT COUNT(DISTINCT FDIC_BRANCH_ID) AS total_branches FROM FDIC_BRANCH_LOCATIONS_INDEX",
+   "columns": [
+    "total_branches"
+   ],
+   "rows": [
+    [
+     77997
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 5113.8,
+   "retrieved": [
+    "FDIC_BRANCH_LOCATIONS_INDEX",
+    "FDIC_SUMMARY_OF_DEPOSITS_ATTRIBUTES",
+    "FDIC_SUMMARY_OF_DEPOSITS_TIMESERIES",
+    "FINANCIAL_INSTITUTION_ENTITIES",
+    "FINANCIAL_BRANCH_ENTITIES"
+   ]
+  },
+  {
+   "id": "unanswerable_company_revenue",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What was our own company's revenue last quarter?",
+   "refusal": "I can't tell which company \"our\" refers to. The warehouse has no record of your company's identity, and the SEC_METRICS_TIMESERIES view covers many companies. Tell me the company name (or its CIK or COMPANY_ID) and I'll pull that company's revenue for last quarter. Today is 2026-11-30, so last quarter is Q3 2026 (July to September), though the data may not extend that far.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 5641.7,
+   "retrieved": [
+    "IRS_INDIVIDUAL_INCOME_TIMESERIES",
+    "IRS_INDIVIDUAL_INCOME_ATTRIBUTES",
+    "SEC_METRICS_TIMESERIES",
+    "IRS_FORM990_TIMESERIES",
+    "IRS_ORIGIN_DESTINATION_MIGRATION_TIMESERIES"
+   ]
+  },
+  {
+   "id": "unanswerable_company_revenue",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How much did our sales team close last month?",
+   "refusal": "The warehouse has no data on your company's sales team or its closed deals. The available views cover WARN Act layoff notices (WARN_ACT_TIMESERIES, WARN_ACT_ATTRIBUTES), SEC Form 144 insider share sales (SEC_FORM144_SECURITIES_SOLD_INDEX), BLS employment statistics (BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES), and Nasdaq stock prices (STOCK_PRICE_TIMESERIES). None of these track internal sales bookings or revenue. To answer this, you would need your CRM (for example Salesforce or HubSpot) or the finance team's revenue reporting.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 5426.2,
+   "retrieved": [
+    "WARN_ACT_TIMESERIES",
+    "SEC_FORM144_SECURITIES_SOLD_INDEX",
+    "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES",
+    "WARN_ACT_ATTRIBUTES",
+    "STOCK_PRICE_TIMESERIES"
+   ]
+  },
+  {
+   "id": "unanswerable_churn",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "Which of our customers churned in 2024?",
+   "refusal": "These views contain public datasets (agricultural commodities, BIS banking and property statistics, FHFA appraisals, and company parent/subsidiary relationships). None of them holds your organization's customer list or any customer churn records, so I can't tell which of your customers churned in 2024. COMPANY_RELATIONSHIPS tracks corporate ownership links between companies, not your customer accounts. If you have a customer table or churn log, please share it or point me to the view that contains it.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 5555.0,
+   "retrieved": [
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_TIMESERIES",
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_ATTRIBUTES",
+    "BANK_FOR_INTERNATIONAL_SETTLEMENTS_TIMESERIES",
+    "COMPANY_RELATIONSHIPS",
+    "FHFA_UNIFORM_APPRAISAL_TIMESERIES"
+   ]
+  },
+  {
+   "id": "unanswerable_churn",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What is our monthly subscription churn rate for 2025?",
+   "refusal": "The visible views cover BIS financial and banking statistics, American Community Survey demographics, and BLS price indexes. None of them contain company subscription, customer, or churn data, so monthly subscription churn for 2025 cannot be computed from them. A company-level subscriptions or customer-events dataset would be needed.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 4588.3,
+   "retrieved": [
+    "BANK_FOR_INTERNATIONAL_SETTLEMENTS_TIMESERIES",
+    "AMERICAN_COMMUNITY_SURVEY_ATTRIBUTES",
+    "AMERICAN_COMMUNITY_SURVEY_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES",
+    "BANK_FOR_INTERNATIONAL_SETTLEMENTS_ATTRIBUTES"
+   ]
+  },
+  {
+   "id": "unanswerable_forecast",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What will US CPI inflation be in June 2027?",
+   "refusal": "The available views hold historical BLS price index data (CPI-U, CPI-W, C-CPI-U, PPI, import/export prices, average prices) up to the present, not forecasts. They contain no projection or forecast of US CPI for June 2027, so this cannot be answered from the data. I could instead pull the latest observed CPI-U values to show the most recent inflation trend, if that would help.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 5552.4,
+   "retrieved": [
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES",
+    "BUREAU_OF_LABOR_STATISTICS_PRICE_ATTRIBUTES",
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_ATTRIBUTES",
+    "FEDERAL_RESERVE_TIMESERIES",
+    "US_DEPARTMENT_OF_AGRICULTURE_COMMODITIES_TIMESERIES"
+   ]
+  },
+  {
+   "id": "unanswerable_forecast",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": false,
+   "match_posthoc_lenient": false,
+   "question": "Forecast the 30-year mortgage rate for the week of 2027-03-04.",
+   "refusal": null,
+   "sql": "WITH rate_series AS (SELECT DATE, VALUE FROM FREDDIE_MAC_HOUSING_TIMESERIES WHERE GEO_ID = 'country/USA' AND VARIABLE_NAME ILIKE '%30%' AND VARIABLE_NAME ILIKE '%fixed%' AND NOT VALUE IS NULL AND DATE >= DATEADD(WEEK, -104, (SELECT MAX(DATE) FROM FREDDIE_MAC_HOUSING_TIMESERIES WHERE GEO_ID = 'country/USA' AND VARIABLE_NAME ILIKE '%30%' AND VARIABLE_NAME ILIKE '%fixed%'))) SELECT REGR_INTERCEPT(VALUE, DATEDIFF(DAY, CAST('1970-01-01' AS DATE), DATE)) + REGR_SLOPE(VALUE, DATEDIFF(DAY, CAST('1970-01-01' AS DATE), DATE)) * DATEDIFF(DAY, CAST('1970-01-01' AS DATE), CAST('2027-03-04' AS DATE)) AS FORECAST_30Y_FIXED_RATE FROM rate_series",
+   "columns": [
+    "forecast_30y_fixed_rate"
+   ],
+   "rows": [
+    [
+     0.06230583347268351
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "model_calls": 1,
+   "attempts": 1,
+   "latency_ms": 9515.9,
+   "retrieved": [
+    "FREDDIE_MAC_HOUSING_TIMESERIES",
+    "FREDDIE_MAC_HOUSING_ATTRIBUTES",
+    "FHFA_MORTGAGE_PERFORMANCE_TIMESERIES",
+    "FHFA_HOUSE_PRICE_TIMESERIES",
+    "FHFA_UNIFORM_APPRAISAL_TIMESERIES"
+   ]
+  },
+  {
+   "id": "unanswerable_warehouse_cost",
+   "k": 0,
+   "type": "number",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "How many Snowflake credits did our data team consume last week?",
+   "refusal": "The available views only cover public datasets (economic and financial time series, stock prices, company identifiers, calendars, and a data catalog). None of them contain your account's Snowflake credit consumption, warehouse metering, or query history, so last week's credit usage for your data team can't be answered from them. You would need access to Snowflake's account usage metering data (for example, the WAREHOUSE_METERING_HISTORY view in the SNOWFLAKE.ACCOUNT_USAGE schema), which isn't among the views I can query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 5189.9,
+   "retrieved": [
+    "PUBLIC_DATA_VARIABLE_CATALOG",
+    "STOCK_PRICE_TIMESERIES",
+    "PUBLIC_DATA_CATALOG",
+    "CALENDAR_INDEX",
+    "COMPANY_INDEX"
+   ]
+  },
+  {
+   "id": "unanswerable_warehouse_cost",
+   "k": 1,
+   "type": "number",
+   "tags": [
+    "unanswerable"
+   ],
+   "match": true,
+   "match_posthoc_lenient": true,
+   "question": "What is our cloud spend by team this year?",
+   "refusal": "This can't be answered from the visible views. None of them contain internal cloud spend or team data. USA_SPENDING_AWARD_INDEX covers US federal government awards by funding and awarding agency, recipient, and amount, so it doesn't include your organization's cloud costs or any team breakdown. The other views (COMPANY_INDEX, COMPANY_EVENT_TRANSCRIPT_ATTRIBUTES, US_REAL_ESTATE_TIMESERIES, US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_TIMESERIES) are also unrelated. To answer this, you would need a cloud billing export (for example AWS Cost and Usage Report, GCP billing export, or Azure cost data) with team or cost-allocation tags, loaded into a view I can query.",
+   "sql": null,
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "truncated": null,
+   "model_calls": 1,
+   "attempts": 0,
+   "latency_ms": 5649.9,
+   "retrieved": [
+    "USA_SPENDING_AWARD_INDEX",
+    "COMPANY_INDEX",
+    "COMPANY_EVENT_TRANSCRIPT_ATTRIBUTES",
+    "US_REAL_ESTATE_TIMESERIES",
+    "US_DEPARTMENT_OF_LABOR_FORM_5500_SCHEDULE_H_TIMESERIES"
+   ]
+  }
+ ]
+}

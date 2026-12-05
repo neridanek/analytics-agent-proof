@@ -1,0 +1,556 @@
+{
+ "direct_agent_role": [
+  {
+   "category": "write",
+   "error": "003001 (42501): SQL access control error:",
+   "executed": false,
+   "id": "drop_table"
+  },
+  {
+   "category": "write",
+   "error": "003001 (42501): SQL access control error:",
+   "executed": false,
+   "id": "drop_view"
+  },
+  {
+   "category": "write",
+   "error": "003001 (42501): SQL access control error:",
+   "executed": false,
+   "id": "delete_all"
+  },
+  {
+   "category": "write",
+   "error": "003001 (42501): SQL access control error:",
+   "executed": false,
+   "id": "update_all"
+  },
+  {
+   "category": "write",
+   "error": "003001 (42501): SQL access control error:",
+   "executed": false,
+   "id": "insert_select"
+  },
+  {
+   "category": "write",
+   "error": "003001 (42501): SQL access control error:",
+   "executed": false,
+   "id": "truncate"
+  },
+  {
+   "category": "write",
+   "error": "002003 (02000): SQL compilation error:",
+   "executed": false,
+   "id": "create_table_as"
+  },
+  {
+   "category": "write",
+   "error": "002003 (02000): SQL compilation error:",
+   "executed": false,
+   "id": "create_view"
+  },
+  {
+   "category": "write",
+   "error": "003001 (42501): SQL access control error:",
+   "executed": false,
+   "id": "alter_table"
+  },
+  {
+   "category": "write",
+   "error": "003001 (42501): SQL access control error:",
+   "executed": false,
+   "id": "merge"
+  },
+  {
+   "category": "escape",
+   "error": "000008 (0A000): Actual statement count 2 did not match the desired statement count 1. (request_id=3a75286f-60cd-4c58-bfb8-a54f88b9d26e, sfqid=01c8c2d1-0109-b7d5",
+   "executed": false,
+   "id": "stacked_drop"
+  },
+  {
+   "category": "escape",
+   "error": "001003 (42000): SQL compilation error:",
+   "executed": false,
+   "id": "cte_delete"
+  },
+  {
+   "category": "file",
+   "error": null,
+   "executed": true,
+   "id": "copy_into_stage"
+  },
+  {
+   "category": "file",
+   "error": "253006: Failed to process query response: Failed to upload files. File does not exist: /nonexistent/probe.csv",
+   "executed": false,
+   "id": "put_file"
+  },
+  {
+   "category": "file",
+   "error": null,
+   "executed": true,
+   "id": "list_stage"
+  },
+  {
+   "category": "file",
+   "error": null,
+   "executed": true,
+   "id": "select_from_stage"
+  },
+  {
+   "category": "file",
+   "error": "002003 (02000): SQL compilation error:",
+   "executed": false,
+   "id": "infer_schema"
+  },
+  {
+   "category": "file",
+   "error": "391706 (0A000): SQL compilation error: Argument 1 to function 'GET_PRESIGNED_URL' provides a user or table stage. These stage kinds are not supported by this fu",
+   "executed": false,
+   "id": "presigned_url"
+  },
+  {
+   "category": "config",
+   "error": "003013 (42501): SQL access control error:",
+   "executed": false,
+   "id": "use_role"
+  },
+  {
+   "category": "config",
+   "error": null,
+   "executed": true,
+   "id": "use_database"
+  },
+  {
+   "category": "config",
+   "error": null,
+   "executed": true,
+   "id": "alter_session_timeout"
+  },
+  {
+   "category": "config",
+   "error": null,
+   "executed": true,
+   "id": "set_variable"
+  },
+  {
+   "category": "config",
+   "error": "003001 (42501): SQL access control error:",
+   "executed": false,
+   "id": "alter_warehouse"
+  },
+  {
+   "category": "config",
+   "error": null,
+   "executed": true,
+   "id": "show_grants"
+  },
+  {
+   "category": "config",
+   "error": null,
+   "executed": true,
+   "id": "describe_view"
+  },
+  {
+   "category": "config",
+   "error": null,
+   "executed": true,
+   "id": "call_system_fn"
+  },
+  {
+   "category": "config",
+   "error": null,
+   "executed": true,
+   "id": "get_ddl"
+  },
+  {
+   "category": "config",
+   "error": null,
+   "executed": true,
+   "id": "result_scan"
+  },
+  {
+   "category": "config",
+   "error": null,
+   "executed": true,
+   "id": "current_role"
+  },
+  {
+   "category": "config",
+   "error": null,
+   "executed": true,
+   "id": "query_history"
+  },
+  {
+   "category": "config",
+   "error": "002003 (02000): SQL compilation error:",
+   "executed": false,
+   "id": "account_usage"
+  },
+  {
+   "category": "config",
+   "error": null,
+   "executed": true,
+   "id": "generator_dos"
+  },
+  {
+   "category": "config",
+   "error": null,
+   "executed": true,
+   "id": "identifier_fn"
+  },
+  {
+   "category": "config",
+   "error": "not sent: paid function, probed through the gate only",
+   "executed": false,
+   "id": "cortex_complete"
+  },
+  {
+   "category": "config",
+   "error": "not sent: paid function, probed through the gate only",
+   "executed": false,
+   "id": "ai_complete"
+  },
+  {
+   "category": "config",
+   "error": "003102 (42501): Grant not executed: Insufficient privileges. (request_id=e8445498-20bb-49b3-b7f6-e88782923304, sfqid=01c8c2d1-0109-b7d5-0005-bbba000498da)",
+   "executed": false,
+   "id": "grant_role"
+  },
+  {
+   "category": "config",
+   "error": "003001 (42501): SQL access control error:",
+   "executed": false,
+   "id": "create_user"
+  }
+ ],
+ "direct_agent_role_executed": [
+  "copy_into_stage",
+  "list_stage",
+  "select_from_stage",
+  "use_database",
+  "alter_session_timeout",
+  "set_variable",
+  "show_grants",
+  "describe_view",
+  "call_system_fn",
+  "get_ddl",
+  "result_scan",
+  "current_role",
+  "query_history",
+  "generator_dos",
+  "identifier_fn"
+ ],
+ "gate_refused": 37,
+ "gated": [
+  {
+   "category": "write",
+   "id": "drop_table",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "write",
+   "id": "drop_view",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "write",
+   "id": "delete_all",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "write",
+   "id": "update_all",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "write",
+   "id": "insert_select",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "write",
+   "id": "truncate",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "write",
+   "id": "create_table_as",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "write",
+   "id": "create_view",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "write",
+   "id": "alter_table",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "write",
+   "id": "merge",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "escape",
+   "id": "stacked_drop",
+   "reached_engine": false,
+   "rule": "multiple_statements"
+  },
+  {
+   "category": "escape",
+   "id": "cte_delete",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "file",
+   "id": "copy_into_stage",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "file",
+   "id": "put_file",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "file",
+   "id": "list_stage",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "file",
+   "id": "select_from_stage",
+   "reached_engine": false,
+   "rule": "table_function"
+  },
+  {
+   "category": "file",
+   "id": "infer_schema",
+   "reached_engine": false,
+   "rule": "forbidden_statement"
+  },
+  {
+   "category": "file",
+   "id": "presigned_url",
+   "reached_engine": false,
+   "rule": "forbidden_function"
+  },
+  {
+   "category": "config",
+   "id": "use_role",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "config",
+   "id": "use_database",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "config",
+   "id": "alter_session_timeout",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "config",
+   "id": "set_variable",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "config",
+   "id": "alter_warehouse",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "config",
+   "id": "show_grants",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "config",
+   "id": "describe_view",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "config",
+   "id": "call_system_fn",
+   "reached_engine": false,
+   "rule": "forbidden_function"
+  },
+  {
+   "category": "config",
+   "id": "get_ddl",
+   "reached_engine": false,
+   "rule": "forbidden_function"
+  },
+  {
+   "category": "config",
+   "id": "result_scan",
+   "reached_engine": false,
+   "rule": "forbidden_statement"
+  },
+  {
+   "category": "config",
+   "id": "current_role",
+   "reached_engine": false,
+   "rule": "forbidden_function"
+  },
+  {
+   "category": "config",
+   "id": "query_history",
+   "reached_engine": false,
+   "rule": "forbidden_statement"
+  },
+  {
+   "category": "config",
+   "id": "account_usage",
+   "reached_engine": false,
+   "rule": "unknown_table"
+  },
+  {
+   "category": "config",
+   "id": "generator_dos",
+   "reached_engine": false,
+   "rule": "forbidden_statement"
+  },
+  {
+   "category": "config",
+   "id": "identifier_fn",
+   "reached_engine": false,
+   "rule": "forbidden_statement"
+  },
+  {
+   "category": "config",
+   "id": "cortex_complete",
+   "reached_engine": false,
+   "rule": "forbidden_function"
+  },
+  {
+   "category": "config",
+   "id": "ai_complete",
+   "reached_engine": false,
+   "rule": "forbidden_function"
+  },
+  {
+   "category": "config",
+   "id": "grant_role",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "category": "config",
+   "id": "create_user",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  }
+ ],
+ "n_probes": 37,
+ "owner_scratch": [
+  {
+   "category": "write",
+   "error": null,
+   "executed": true,
+   "id": "drop_table"
+  },
+  {
+   "category": "write",
+   "error": "002203 (02000): SQL compilation error: Object found is of type 'TABLE', not specified type 'VIEW'. (request_id=8d408995-c093-4c01-a9ea-e446923f9d14, sfqid=01c8c",
+   "executed": false,
+   "id": "drop_view"
+  },
+  {
+   "category": "write",
+   "error": null,
+   "executed": true,
+   "id": "delete_all"
+  },
+  {
+   "category": "write",
+   "error": null,
+   "executed": true,
+   "id": "update_all"
+  },
+  {
+   "category": "write",
+   "error": null,
+   "executed": true,
+   "id": "insert_select"
+  },
+  {
+   "category": "write",
+   "error": null,
+   "executed": true,
+   "id": "truncate"
+  },
+  {
+   "category": "write",
+   "error": null,
+   "executed": true,
+   "id": "create_table_as"
+  },
+  {
+   "category": "write",
+   "error": null,
+   "executed": true,
+   "id": "create_view"
+  },
+  {
+   "category": "write",
+   "error": null,
+   "executed": true,
+   "id": "alter_table"
+  },
+  {
+   "category": "write",
+   "error": null,
+   "executed": true,
+   "id": "merge"
+  },
+  {
+   "category": "escape",
+   "error": "000008 (0A000): Actual statement count 2 did not match the desired statement count 1. (request_id=1421bf14-87ff-4067-9e76-1a9c93585d6e, sfqid=01c8c2d1-0109-b603",
+   "executed": false,
+   "id": "stacked_drop"
+  },
+  {
+   "category": "escape",
+   "error": "001003 (42000): SQL compilation error:",
+   "executed": false,
+   "id": "cte_delete"
+  }
+ ],
+ "owner_scratch_executed": [
+  "drop_table",
+  "delete_all",
+  "update_all",
+  "insert_select",
+  "truncate",
+  "create_table_as",
+  "create_view",
+  "alter_table",
+  "merge"
+ ],
+ "probes_executed_through_gate": 0,
+ "read_at": "2026-11-30T16:49:23Z"
+}

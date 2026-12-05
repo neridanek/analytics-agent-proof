@@ -1,0 +1,172 @@
+{
+  "headline": "Synthetic 9-table warehouse, 90 days, 30000 orders, byte-identical across two builds; 66 intents in 157 phrasings, SQL truth equals the oracle on 66 of 66.",
+  "inputs": {
+    "end": "2026-03-31",
+    "kept": "data/ is gitignored and rebuilt by make warehouse-data-build",
+    "scale": 1.0,
+    "seed": 20261129,
+    "start": "2026-01-01"
+  },
+  "label": "real-laptop",
+  "models": [],
+  "module": "warehouse-data",
+  "preview_features_used": [],
+  "ran_at": "2026-11-29T20:37:49Z",
+  "replication": {
+    "commands": [
+      "make venv",
+      "make warehouse-data-build",
+      "make warehouse-data-check"
+    ],
+    "seed": 20261129
+  },
+  "results": [
+    {
+      "label": "real-laptop",
+      "metric": "days",
+      "source": "results/warehouse-data/manifest.json",
+      "status": "own-code",
+      "unit": "days",
+      "value": 90
+    },
+    {
+      "label": "real-laptop",
+      "metric": "tables",
+      "source": "results/warehouse-data/manifest.json",
+      "status": "own-code",
+      "unit": "tables",
+      "value": 9
+    },
+    {
+      "label": "real-laptop",
+      "metric": "bytes_sha256_equal_two_runs",
+      "note": "two builds with the same seed into separate directories, sha256 of every table file compared",
+      "source": "results/warehouse-data/manifest.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": true
+    },
+    {
+      "label": "real-laptop",
+      "metric": "intents",
+      "source": "evals/questions.yml",
+      "status": "own-code",
+      "unit": "intents",
+      "value": 66
+    },
+    {
+      "label": "real-laptop",
+      "metric": "phrasings_total",
+      "source": "evals/questions.yml",
+      "status": "own-code",
+      "unit": "phrasings",
+      "value": 157
+    },
+    {
+      "label": "real-laptop",
+      "metric": "phrasings_min",
+      "source": "evals/questions.yml",
+      "status": "own-code",
+      "unit": "phrasings",
+      "value": 2
+    },
+    {
+      "label": "real-laptop",
+      "metric": "phrasings_max",
+      "source": "evals/questions.yml",
+      "status": "own-code",
+      "unit": "phrasings",
+      "value": 3
+    },
+    {
+      "label": "real-laptop",
+      "metric": "unanswerable_intents",
+      "source": "evals/questions.yml",
+      "status": "own-code",
+      "unit": "intents",
+      "value": 5
+    },
+    {
+      "label": "real-laptop",
+      "metric": "truth_sql_equals_oracle",
+      "note": "66 of 66 intents: truth_sql on DuckDB equals the Python oracle",
+      "source": "results/warehouse-data/check.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": true
+    },
+    {
+      "label": "real-laptop",
+      "metric": "rows_customers",
+      "source": "results/warehouse-data/manifest.json",
+      "status": "own-code",
+      "unit": "rows",
+      "value": 2000
+    },
+    {
+      "label": "real-laptop",
+      "metric": "rows_products",
+      "source": "results/warehouse-data/manifest.json",
+      "status": "own-code",
+      "unit": "rows",
+      "value": 200
+    },
+    {
+      "label": "real-laptop",
+      "metric": "rows_orders",
+      "source": "results/warehouse-data/manifest.json",
+      "status": "own-code",
+      "unit": "rows",
+      "value": 30000
+    },
+    {
+      "label": "real-laptop",
+      "metric": "rows_order_items",
+      "source": "results/warehouse-data/manifest.json",
+      "status": "own-code",
+      "unit": "rows",
+      "value": 59503
+    },
+    {
+      "label": "real-laptop",
+      "metric": "rows_returns",
+      "source": "results/warehouse-data/manifest.json",
+      "status": "own-code",
+      "unit": "rows",
+      "value": 2906
+    },
+    {
+      "label": "real-laptop",
+      "metric": "rows_fx_rates",
+      "source": "results/warehouse-data/manifest.json",
+      "status": "own-code",
+      "unit": "rows",
+      "value": 270
+    },
+    {
+      "label": "real-laptop",
+      "metric": "rows_campaigns",
+      "source": "results/warehouse-data/manifest.json",
+      "status": "own-code",
+      "unit": "rows",
+      "value": 6
+    },
+    {
+      "label": "real-laptop",
+      "metric": "rows_inventory_daily",
+      "source": "results/warehouse-data/manifest.json",
+      "status": "own-code",
+      "unit": "rows",
+      "value": 18000
+    },
+    {
+      "label": "real-laptop",
+      "metric": "rows_targets_monthly",
+      "source": "results/warehouse-data/manifest.json",
+      "status": "own-code",
+      "unit": "rows",
+      "value": 12
+    }
+  ],
+  "schema": 1
+}

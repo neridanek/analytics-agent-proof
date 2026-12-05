@@ -1,0 +1,9 @@
+{
+ "diffs": {},
+ "equal": true,
+ "input_tokens": 187425,
+ "observations": 279,
+ "output_tokens": 12184,
+ "read_at": "2026-11-29T21:17:06Z",
+ "traces": 40
+}

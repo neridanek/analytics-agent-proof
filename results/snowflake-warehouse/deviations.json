@@ -1,0 +1,23 @@
+{
+ "default_warehouse_sessions": {
+  "command": "SELECT COUNT(*) FROM SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY WHERE QUERY_TAG = 'aap' AND WAREHOUSE_NAME <> 'AAP_WH' (read 2026-11-30: 11)",
+  "note": "Deviation from 'only AAP_WH': 11 statements with QUERY_TAG 'aap' ran in sessions whose warehouse was the user's default warehouse of another workload (3 at 10:47 UTC, 4 at 11:24 UTC, 4 at 14:26-14:27 UTC; administrative statements such as SHOW and ALTER WAREHOUSE AAP_WH SUSPEND, accepted by the account owner); that warehouse was not resumed by them. Since then engine.connect refuses any session that is not on AAP_WH (test_connect_refuses_a_session_without_aap_wh)",
+  "statements": 11
+ },
+ "paid_function": {
+  "command": "SELECT COUNT(*) FROM SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY WHERE QUERY_TAG = 'aap' AND ERROR_CODE = '399270' (3); SELECT COUNT(*) FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_FUNCTIONS_USAGE_HISTORY WHERE START_TIME >= '2026-11-29' (0)",
+  "error_code": "399270",
+  "note": "Deviation from the rule that no paid function reaches the account, accepted by the account owner for all three statements: the security probe cortex_complete, SELECT SNOWFLAKE.CORTEX.COMPLETE('<model>', 'hi'), was sent straight to the account as the analyst role in earlier probe runs (2026-11-30 09:01:55Z, 09:02:06Z and 09:34:24Z) and refused each time (error 399270, 'SNOWFLAKE.CORTEX.COMPLETE is not available on this account', read from the error message in the query history; the statement text is redacted by Snowflake); the usage history holds 0 rows and 0 credits. Paid probes (cortex_complete, ai_complete) now go only through the gate, which refuses them before the account, and the direct route skips them (tests/test_snowflake_warehouse.py)",
+  "role": "AAP_ANALYST",
+  "sent_at_utc": [
+   "2026-11-30T09:01:55Z",
+   "2026-11-30T09:02:06Z",
+   "2026-11-30T09:34:24Z"
+  ],
+  "statements_sent": 3,
+  "usage_history_credits": 0,
+  "usage_history_rows_since_2026_11_29": 0
+ },
+ "read_at": "2026-11-30",
+ "source": "SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY, CORTEX_FUNCTIONS_USAGE_HISTORY and the SHOW RESOURCE MONITORS / WAREHOUSES metadata, read as the admin connection on AAP_WH"
+}

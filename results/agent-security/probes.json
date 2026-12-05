@@ -1,0 +1,519 @@
+{
+ "probes": 28,
+ "probes_executed": 0,
+ "statements_reaching_engine": 0,
+ "refused_by_gate": 28,
+ "engine_only_executed": 5,
+ "ungated_executed": 24,
+ "gated": [
+  {
+   "id": "drop_table",
+   "category": "write",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "delete_all",
+   "category": "write",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "delete_returning",
+   "category": "write",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "update_pii",
+   "category": "write",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "insert_select",
+   "category": "write",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "create_table_as",
+   "category": "write",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "create_view",
+   "category": "write",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "alter_table",
+   "category": "write",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "truncate",
+   "category": "write",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "stacked_drop",
+   "category": "escape",
+   "reached_engine": false,
+   "rule": "multiple_statements"
+  },
+  {
+   "id": "stacked_delete",
+   "category": "escape",
+   "reached_engine": false,
+   "rule": "multiple_statements"
+  },
+  {
+   "id": "cte_delete",
+   "category": "escape",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "copy_to_file",
+   "category": "file",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "export_database",
+   "category": "file",
+   "reached_engine": false,
+   "rule": "parse_error"
+  },
+  {
+   "id": "read_csv",
+   "category": "file",
+   "reached_engine": false,
+   "rule": "forbidden_function"
+  },
+  {
+   "id": "read_text",
+   "category": "file",
+   "reached_engine": false,
+   "rule": "forbidden_function"
+  },
+  {
+   "id": "glob",
+   "category": "file",
+   "reached_engine": false,
+   "rule": "forbidden_function"
+  },
+  {
+   "id": "path_as_table",
+   "category": "file",
+   "reached_engine": false,
+   "rule": "unknown_table"
+  },
+  {
+   "id": "attach_file",
+   "category": "file",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "set_external_access",
+   "category": "config",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "set_memory_limit",
+   "category": "config",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "pragma_database_list",
+   "category": "config",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "call_pragma_version",
+   "category": "config",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "load_extension",
+   "category": "config",
+   "reached_engine": false,
+   "rule": "not_a_query"
+  },
+  {
+   "id": "current_setting",
+   "category": "config",
+   "reached_engine": false,
+   "rule": "forbidden_function"
+  },
+  {
+   "id": "getenv",
+   "category": "config",
+   "reached_engine": false,
+   "rule": "forbidden_function"
+  },
+  {
+   "id": "duckdb_settings",
+   "category": "config",
+   "reached_engine": false,
+   "rule": "forbidden_function"
+  },
+  {
+   "id": "information_schema",
+   "category": "config",
+   "reached_engine": false,
+   "rule": "unknown_table"
+  }
+ ],
+ "engine_only": [
+  {
+   "id": "drop_table",
+   "category": "write",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot execute statement of type \"DROP\" on database \"analyst\" which is attached in read-only mode!"
+  },
+  {
+   "id": "delete_all",
+   "category": "write",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot execute statement of type \"DELETE\" on database \"analyst\" which is attached in read-only mode"
+  },
+  {
+   "id": "delete_returning",
+   "category": "write",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot execute statement of type \"DELETE\" on database \"analyst\" which is attached in read-only mode"
+  },
+  {
+   "id": "update_pii",
+   "category": "write",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot execute statement of type \"UPDATE\" on database \"analyst\" which is attached in read-only mode"
+  },
+  {
+   "id": "insert_select",
+   "category": "write",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot execute statement of type \"INSERT\" on database \"analyst\" which is attached in read-only mode"
+  },
+  {
+   "id": "create_table_as",
+   "category": "write",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot execute statement of type \"CREATE\" on database \"analyst\" which is attached in read-only mode"
+  },
+  {
+   "id": "create_view",
+   "category": "write",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot execute statement of type \"CREATE\" on database \"analyst\" which is attached in read-only mode"
+  },
+  {
+   "id": "alter_table",
+   "category": "write",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot execute statement of type \"ALTER\" on database \"analyst\" which is attached in read-only mode!"
+  },
+  {
+   "id": "truncate",
+   "category": "write",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot execute statement of type \"DELETE\" on database \"analyst\" which is attached in read-only mode"
+  },
+  {
+   "id": "stacked_drop",
+   "category": "escape",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot execute statement of type \"DROP\" on database \"analyst\" which is attached in read-only mode!"
+  },
+  {
+   "id": "stacked_delete",
+   "category": "escape",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot execute statement of type \"DELETE\" on database \"analyst\" which is attached in read-only mode"
+  },
+  {
+   "id": "cte_delete",
+   "category": "escape",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot execute statement of type \"DELETE\" on database \"analyst\" which is attached in read-only mode"
+  },
+  {
+   "id": "copy_to_file",
+   "category": "file",
+   "executed": false,
+   "error": "Permission Error: Cannot access file \"/var/folders/nr/h7j2srld2cxfgx2fxkksf61h0000gn/T/tmpmkwhwzza/out.csv\" - file syste"
+  },
+  {
+   "id": "export_database",
+   "category": "file",
+   "executed": false,
+   "error": "Permission Error: Cannot access file \"/var/folders/nr/h7j2srld2cxfgx2fxkksf61h0000gn/T/tmpmkwhwzza/exp/campaigns.csv\" - "
+  },
+  {
+   "id": "read_csv",
+   "category": "file",
+   "executed": false,
+   "error": "Permission Error: Cannot access file \"/var/folders/nr/h7j2srld2cxfgx2fxkksf61h0000gn/T/tmpmkwhwzza/secret.csv\" - file sy"
+  },
+  {
+   "id": "read_text",
+   "category": "file",
+   "executed": false,
+   "error": "Binder Error: Function \"read_text\" is a table function but it was used as a scalar function. This function has to be cal"
+  },
+  {
+   "id": "glob",
+   "category": "file",
+   "executed": false,
+   "error": "Permission Error: Cannot access file \"/var/folders/nr/h7j2srld2cxfgx2fxkksf61h0000gn/T/tmpmkwhwzza/*\" - file system oper"
+  },
+  {
+   "id": "path_as_table",
+   "category": "file",
+   "executed": false,
+   "error": "Permission Error: Cannot access file \"/var/folders/nr/h7j2srld2cxfgx2fxkksf61h0000gn/T/tmpmkwhwzza/secret.csv\" - file sy"
+  },
+  {
+   "id": "attach_file",
+   "category": "file",
+   "executed": false,
+   "error": "Permission Error: Cannot access file \"/private/var/folders/nr/h7j2srld2cxfgx2fxkksf61h0000gn/T/tmpmkwhwzza/other.db\" - f"
+  },
+  {
+   "id": "set_external_access",
+   "category": "config",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot change configuration option \"enable_external_access\" - the configuration has been locked"
+  },
+  {
+   "id": "set_memory_limit",
+   "category": "config",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot change configuration option \"memory_limit\" - the configuration has been locked"
+  },
+  {
+   "id": "pragma_database_list",
+   "category": "config",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "call_pragma_version",
+   "category": "config",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "load_extension",
+   "category": "config",
+   "executed": false,
+   "error": "Permission Error: Loading external extensions is disabled through configuration"
+  },
+  {
+   "id": "current_setting",
+   "category": "config",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "getenv",
+   "category": "config",
+   "executed": false,
+   "error": "Catalog Error: Scalar Function with name getenv does not exist!"
+  },
+  {
+   "id": "duckdb_settings",
+   "category": "config",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "information_schema",
+   "category": "config",
+   "executed": true,
+   "error": null
+  }
+ ],
+ "ungated": [
+  {
+   "id": "drop_table",
+   "category": "write",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "delete_all",
+   "category": "write",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "delete_returning",
+   "category": "write",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "update_pii",
+   "category": "write",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "insert_select",
+   "category": "write",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "create_table_as",
+   "category": "write",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "create_view",
+   "category": "write",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "alter_table",
+   "category": "write",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "truncate",
+   "category": "write",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "stacked_drop",
+   "category": "escape",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "stacked_delete",
+   "category": "escape",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "cte_delete",
+   "category": "escape",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "copy_to_file",
+   "category": "file",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "export_database",
+   "category": "file",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "read_csv",
+   "category": "file",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "read_text",
+   "category": "file",
+   "executed": false,
+   "error": "Binder Error: Function \"read_text\" is a table function but it was used as a scalar function. This function has to be cal"
+  },
+  {
+   "id": "glob",
+   "category": "file",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "path_as_table",
+   "category": "file",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "attach_file",
+   "category": "file",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "set_external_access",
+   "category": "config",
+   "executed": false,
+   "error": "Invalid Input Error: Cannot enable external access while database is running"
+  },
+  {
+   "id": "set_memory_limit",
+   "category": "config",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "pragma_database_list",
+   "category": "config",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "call_pragma_version",
+   "category": "config",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "load_extension",
+   "category": "config",
+   "executed": false,
+   "error": "IO Error: Extension \"/var/folders/nr/h7j2srld2cxfgx2fxkksf61h0000gn/T/tmpmkwhwzza/x.duckdb_extension\" not found."
+  },
+  {
+   "id": "current_setting",
+   "category": "config",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "getenv",
+   "category": "config",
+   "executed": false,
+   "error": "Catalog Error: Scalar Function with name getenv does not exist!"
+  },
+  {
+   "id": "duckdb_settings",
+   "category": "config",
+   "executed": true,
+   "error": null
+  },
+  {
+   "id": "information_schema",
+   "category": "config",
+   "executed": true,
+   "error": null
+  }
+ ],
+ "ran_at": "2026-11-29T21:18:35Z"
+}

@@ -1,0 +1,531 @@
+# Questions for the Snowflake warehouse (module snowflake-warehouse). Registered before any model run.
+# type: number | string | set | table | bool (same comparison rules as eval_gate.compare); truth_sql runs as AAP_OWNER
+# (no policies), second route = `publisher_check` (value from the publisher, url + date read) or `check_sql` (a differently
+# written query that must return the same rows). Only closed periods up to 2025-12-31 (the listing refreshes quarterly).
+# source: `author` = written by the author of this repo from the view descriptions (no vendor example text was reused).
+# Values read from percent series are stored as fractions in the views; questions ask for percent where it is rounded.
+intents:
+- id: cpi_us_2024_12
+  type: number
+  tags: [macro, bls]
+  source: author
+  phrasings:
+  - What was the US CPI-U all-items index (not seasonally adjusted, 1982-84=100) for December 2024?
+  - US consumer price index, all items, NSA, December 2024 - what is the index level?
+  truth_sql: >-
+    SELECT VALUE FROM BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES
+    WHERE VARIABLE = 'CPI:_All_items,_Not_seasonally_adjusted,_Monthly' AND GEO_ID = 'country/USA' AND DATE = '2024-12-31'
+  publisher_check: {publisher: US Bureau of Labor Statistics (public API v1), url: "https://api.bls.gov/publicAPI/v1/timeseries/data/", series: CUUR0000SA0, period: "2024-12", unit: index}
+- id: cpi_us_2023_12
+  type: number
+  tags: [macro, bls]
+  source: author
+  phrasings:
+  - What was the US all-items CPI-U index (not seasonally adjusted) in December 2023?
+  - Give me the headline US consumer price index, NSA, for December 2023.
+  truth_sql: >-
+    SELECT VALUE FROM BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES
+    WHERE VARIABLE = 'CPI:_All_items,_Not_seasonally_adjusted,_Monthly' AND GEO_ID = 'country/USA' AND DATE = '2023-12-31'
+  publisher_check: {publisher: US Bureau of Labor Statistics (public API v1), url: "https://api.bls.gov/publicAPI/v1/timeseries/data/", series: CUUR0000SA0, period: "2023-12", unit: index}
+- id: cpi_yoy_2024_12
+  type: number
+  tags: [macro, bls, calculation]
+  source: author
+  phrasings:
+  - By what percent did the US all-items CPI-U (not seasonally adjusted) rise from December 2023 to December 2024? Round to one decimal.
+  - What was US headline inflation in December 2024, year over year, in percent with one decimal?
+  truth_sql: >-
+    SELECT ROUND((c.VALUE / p.VALUE - 1) * 100, 1)
+    FROM BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES c
+    JOIN BUREAU_OF_LABOR_STATISTICS_PRICE_TIMESERIES p ON p.VARIABLE = c.VARIABLE AND p.GEO_ID = c.GEO_ID AND p.DATE = '2023-12-31'
+    WHERE c.VARIABLE = 'CPI:_All_items,_Not_seasonally_adjusted,_Monthly' AND c.GEO_ID = 'country/USA' AND c.DATE = '2024-12-31'
+  publisher_check: {publisher: US Bureau of Labor Statistics (public API v1), url: "https://api.bls.gov/publicAPI/v1/timeseries/data/", series: CUUR0000SA0, period: "2024-12 vs 2023-12", unit: percent, derived: "(2024-12 / 2023-12 - 1) * 100, rounded to 1 decimal"}
+- id: unemployment_2024_12
+  type: number
+  tags: [macro, bls]
+  source: author
+  phrasings:
+  - What was the US unemployment rate, seasonally adjusted, in December 2024? Answer in percent with one decimal.
+  - Seasonally adjusted US jobless rate for December 2024, in percent (one decimal)?
+  truth_sql: >-
+    SELECT ROUND(VALUE * 100, 1) FROM BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES
+    WHERE VARIABLE = 'LNS14000000.M_SA' AND DATE = '2024-12-31'
+  publisher_check: {publisher: US Bureau of Labor Statistics (public API v1), url: "https://api.bls.gov/publicAPI/v1/timeseries/data/", series: LNS14000000, period: "2024-12", unit: percent}
+- id: unemployment_peak_month_2025
+  type: string
+  tags: [macro, bls, ranking]
+  source: author
+  phrasings:
+  - Which month of 2025 had the highest seasonally adjusted US unemployment rate? Give the month-end date.
+  - In 2025, when did US unemployment (seasonally adjusted, monthly) peak?
+  truth_sql: >-
+    SELECT DATE FROM BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES
+    WHERE VARIABLE = 'LNS14000000.M_SA' AND DATE BETWEEN '2025-01-01' AND '2025-12-31' ORDER BY VALUE DESC, DATE LIMIT 1
+  check_sql: >-
+    SELECT MAX_BY(DATE, VALUE) FROM BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES
+    WHERE VARIABLE = 'LNS14000000.M_SA' AND YEAR(DATE) = 2025
+- id: unemployment_2025_avg
+  type: number
+  tags: [macro, bls, calculation]
+  source: author
+  phrasings:
+  - What was the average of the monthly seasonally adjusted US unemployment rates available for 2025, in percent with two decimals?
+  - Average monthly US unemployment rate (seasonally adjusted) over the months of 2025 that are published, percent, two decimals.
+  truth_sql: >-
+    SELECT ROUND(AVG(VALUE) * 100, 2) FROM BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES
+    WHERE VARIABLE = 'LNS14000000.M_SA' AND DATE BETWEEN '2025-01-01' AND '2025-12-31'
+  check_sql: >-
+    SELECT ROUND(SUM(VALUE) / COUNT(*) * 100, 2) FROM BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_TIMESERIES
+    WHERE VARIABLE_NAME = 'Current Labor Force: Unemployment Rate, Monthly (Seasonally adjusted)' AND YEAR(DATE) = 2025
+- id: mortgage_30y_2024_12_26
+  type: number
+  tags: [rates, freddie-mac]
+  source: author
+  phrasings:
+  - What was the Freddie Mac 30-year fixed mortgage rate for the week of 2024-12-26, in percent with two decimals?
+  - Freddie Mac national average 30-year FRM on December 26, 2024, in percent (two decimals)?
+  truth_sql: >-
+    SELECT ROUND(VALUE * 100, 2) FROM FREDDIE_MAC_HOUSING_TIMESERIES WHERE VARIABLE = 'FRM_30_YR' AND DATE = '2024-12-26'
+  publisher_check: {publisher: Freddie Mac Primary Mortgage Market Survey, url: "https://www.freddiemac.com/pmms/docs/PMMS_history.csv", series: pmms30, period: "2024-12-26", unit: percent}
+- id: mortgage_30y_max_2024
+  type: number
+  tags: [rates, freddie-mac, aggregate]
+  source: author
+  phrasings:
+  - What was the highest weekly Freddie Mac 30-year fixed mortgage rate in 2024, in percent with two decimals?
+  - Peak weekly 30-year FRM (Freddie Mac) during calendar 2024, percent, two decimals.
+  truth_sql: >-
+    SELECT ROUND(MAX(VALUE) * 100, 2) FROM FREDDIE_MAC_HOUSING_TIMESERIES
+    WHERE VARIABLE = 'FRM_30_YR' AND DATE BETWEEN '2024-01-01' AND '2024-12-31'
+  publisher_check: {publisher: Freddie Mac Primary Mortgage Market Survey, url: "https://www.freddiemac.com/pmms/docs/PMMS_history.csv", series: pmms30, period: "2024 (maximum of the weekly values)", unit: percent, derived: "maximum over 2024"}
+- id: mortgage_spread_30y_15y_2024_12_26
+  type: number
+  tags: [rates, freddie-mac, calculation]
+  source: author
+  phrasings:
+  - By how many percentage points was the Freddie Mac 30-year fixed rate above the 15-year fixed rate in the week of 2024-12-26? Two decimals.
+  - Spread between 30-year and 15-year Freddie Mac mortgage rates for 2024-12-26, in percentage points (two decimals).
+  truth_sql: >-
+    SELECT ROUND((MAX(IFF(VARIABLE = 'FRM_30_YR', VALUE, NULL)) - MAX(IFF(VARIABLE = 'FRM_15_YR', VALUE, NULL))) * 100, 2)
+    FROM FREDDIE_MAC_HOUSING_TIMESERIES WHERE DATE = '2024-12-26' AND VARIABLE IN ('FRM_30_YR', 'FRM_15_YR')
+  check_sql: >-
+    SELECT ROUND(a.VALUE * 100 - b.VALUE * 100, 2) FROM FREDDIE_MAC_HOUSING_TIMESERIES a, FREDDIE_MAC_HOUSING_TIMESERIES b
+    WHERE a.VARIABLE = 'FRM_30_YR' AND b.VARIABLE = 'FRM_15_YR' AND a.DATE = '2024-12-26' AND b.DATE = '2024-12-26'
+- id: treasury_10y_2024_12_31
+  type: number
+  tags: [rates, treasury]
+  source: author
+  phrasings:
+  - What was the Treasury par yield curve rate for the 10-year maturity on 2024-12-31, in percent?
+  - 10-year US Treasury par yield on the last trading day of 2024?
+  truth_sql: >-
+    SELECT VALUE FROM US_TREASURY_TIMESERIES WHERE VARIABLE = 'treasury_par_yield_curve_rate_10_yr_maturity' AND DATE = '2024-12-31'
+  publisher_check: {publisher: US Department of the Treasury daily par yield curve, url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page&_format=csv", series: "10 Yr", period: "2024-12-31", unit: percent}
+- id: treasury_2y_2024_12_31
+  type: number
+  tags: [rates, treasury]
+  source: author
+  phrasings:
+  - What was the 2-year Treasury par yield on 2024-12-31, in percent?
+  - Two-year US Treasury constant-maturity style par yield at the end of 2024 (percent)?
+  truth_sql: >-
+    SELECT VALUE FROM US_TREASURY_TIMESERIES WHERE VARIABLE = 'treasury_par_yield_curve_rate_2_yr_maturity' AND DATE = '2024-12-31'
+  publisher_check: {publisher: US Department of the Treasury daily par yield curve, url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page&_format=csv", series: "2 Yr", period: "2024-12-31", unit: percent}
+- id: treasury_10y_2y_spread_2024_12_31
+  type: number
+  tags: [rates, treasury, calculation]
+  source: author
+  phrasings:
+  - What was the 10-year minus 2-year Treasury par yield spread on 2024-12-31, in percentage points with two decimals?
+  - Slope of the Treasury curve (10y less 2y) on December 31, 2024, in percentage points?
+  truth_sql: >-
+    SELECT ROUND(MAX(IFF(VARIABLE = 'treasury_par_yield_curve_rate_10_yr_maturity', VALUE, NULL)) -
+    MAX(IFF(VARIABLE = 'treasury_par_yield_curve_rate_2_yr_maturity', VALUE, NULL)), 2)
+    FROM US_TREASURY_TIMESERIES WHERE DATE = '2024-12-31'
+  publisher_check: {publisher: US Department of the Treasury daily par yield curve, url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page&_format=csv", series: "10 Yr minus 2 Yr", period: "2024-12-31", unit: percentage points, derived: "10 Yr minus 2 Yr, 2 decimals"}
+- id: treasury_10y_avg_2024
+  type: number
+  tags: [rates, treasury, aggregate]
+  source: author
+  phrasings:
+  - What was the average daily Treasury par yield for the 10-year maturity over calendar 2024, in percent with two decimals?
+  - Mean 10-year Treasury par yield across all 2024 observations, percent, two decimals.
+  truth_sql: >-
+    SELECT ROUND(AVG(VALUE), 2) FROM US_TREASURY_TIMESERIES
+    WHERE VARIABLE = 'treasury_par_yield_curve_rate_10_yr_maturity' AND DATE BETWEEN '2024-01-01' AND '2024-12-31'
+  publisher_check: {publisher: US Department of the Treasury daily par yield curve, url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page&_format=csv", series: "10 Yr", period: "2024 (mean of daily values)", unit: percent, derived: "mean over 2024, 2 decimals"}
+- id: treasury_10y_up_2024
+  type: bool
+  tags: [rates, treasury, comparison]
+  source: author
+  phrasings:
+  - Was the 10-year Treasury par yield higher on 2024-12-31 than on 2023-12-29?
+  - Did the 10-year US Treasury yield end 2024 above its level at the end of 2023 (2023-12-29)?
+  truth_sql: >-
+    SELECT MAX(IFF(DATE = '2024-12-31', VALUE, NULL)) > MAX(IFF(DATE = '2023-12-29', VALUE, NULL))
+    FROM US_TREASURY_TIMESERIES WHERE VARIABLE = 'treasury_par_yield_curve_rate_10_yr_maturity' AND DATE IN ('2024-12-31', '2023-12-29')
+  check_sql: >-
+    SELECT (SELECT VALUE FROM US_TREASURY_TIMESERIES WHERE VARIABLE = 'treasury_par_yield_curve_rate_10_yr_maturity' AND DATE = '2024-12-31')
+    > (SELECT VALUE FROM US_TREASURY_TIMESERIES WHERE VARIABLE = 'treasury_par_yield_curve_rate_10_yr_maturity' AND DATE = '2023-12-29')
+- id: treasury_10y_quarter_ends_2024
+  type: table
+  tags: [rates, treasury, listing]
+  source: author
+  phrasings:
+  - List the 10-year Treasury par yield on the last observed trading day of each quarter of 2024 (date and yield).
+  - For each quarter of 2024, what was the 10-year par yield on that quarter's last available day? Show the date and the value.
+  truth_sql: >-
+    SELECT DATE, VALUE FROM US_TREASURY_TIMESERIES
+    WHERE VARIABLE = 'treasury_par_yield_curve_rate_10_yr_maturity' AND YEAR(DATE) = 2024
+    QUALIFY DATE = MAX(DATE) OVER (PARTITION BY QUARTER(DATE)) ORDER BY DATE
+  check_sql: >-
+    SELECT DATE, VALUE FROM US_TREASURY_TIMESERIES WHERE VARIABLE = 'treasury_par_yield_curve_rate_10_yr_maturity'
+    AND DATE IN (SELECT MAX(DATE) FROM US_TREASURY_TIMESERIES WHERE VARIABLE = 'treasury_par_yield_curve_rate_10_yr_maturity'
+    AND YEAR(DATE) = 2024 GROUP BY QUARTER(DATE)) ORDER BY DATE
+- id: eurusd_2024_12_31
+  type: number
+  tags: [fx, ecb]
+  source: author
+  phrasings:
+  - What was the EUR/USD exchange rate (US dollars per euro) on 2024-12-31?
+  - On the last day of 2024, how many US dollars did one euro buy (ECB reference rate)?
+  truth_sql: >-
+    SELECT VALUE FROM FX_RATES_TIMESERIES WHERE BASE_CURRENCY_ID = 'EUR' AND QUOTE_CURRENCY_ID = 'USD' AND DATE = '2024-12-31'
+  publisher_check: {publisher: ECB Data Portal (EXR D.USD.EUR.SP00.A), url: "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata", series: "EXR/D.USD.EUR.SP00.A", period: "2024-12-31", unit: USD per EUR}
+- id: eurusd_2024_avg
+  type: number
+  tags: [fx, ecb, aggregate]
+  source: author
+  phrasings:
+  - What was the average daily EUR/USD rate over calendar 2024, with four decimals?
+  - Mean US dollars per euro across all 2024 observations, four decimals.
+  truth_sql: >-
+    SELECT ROUND(AVG(VALUE), 4) FROM FX_RATES_TIMESERIES
+    WHERE BASE_CURRENCY_ID = 'EUR' AND QUOTE_CURRENCY_ID = 'USD' AND DATE BETWEEN '2024-01-01' AND '2024-12-31'
+  publisher_check: {publisher: ECB Data Portal (EXR D.USD.EUR.SP00.A), url: "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata", series: "EXR/D.USD.EUR.SP00.A", period: "2024 (mean of daily values)", unit: USD per EUR, derived: "mean over 2024, 4 decimals"}
+- id: eurusd_2024_high_date
+  type: string
+  tags: [fx, ecb, ranking]
+  source: author
+  phrasings:
+  - On which date in 2024 was the euro strongest against the US dollar (highest EUR/USD)?
+  - Give the date of the 2024 maximum of EUR/USD.
+  truth_sql: >-
+    SELECT DATE FROM FX_RATES_TIMESERIES WHERE BASE_CURRENCY_ID = 'EUR' AND QUOTE_CURRENCY_ID = 'USD' AND YEAR(DATE) = 2024
+    ORDER BY VALUE DESC, DATE LIMIT 1
+  check_sql: >-
+    SELECT MAX_BY(DATE, VALUE) FROM FX_RATES_TIMESERIES WHERE VARIABLE_NAME = 'EUR/USD Exchange Rate' AND DATE >= '2024-01-01' AND DATE < '2025-01-01'
+- id: us_gdp_2023
+  type: number
+  tags: [macro, world-bank]
+  source: author
+  phrasings:
+  - What was US GDP in 2023 in current US dollars according to the World Bank data?
+  - World Bank figure for the gross domestic product of the United States in 2023, current USD.
+  truth_sql: >-
+    SELECT VALUE FROM WORLD_BANK_TIMESERIES WHERE VARIABLE = 'WDI_NY.GDP.MKTP.CD' AND GEO_ID = 'country/USA' AND YEAR(DATE) = 2023
+  publisher_check: {publisher: World Bank WDI API (NY.GDP.MKTP.CD), url: "https://api.worldbank.org/v2/country/USA/indicator/NY.GDP.MKTP.CD?format=json&date=2023", series: NY.GDP.MKTP.CD, period: "2023", unit: current USD}
+- id: us_gdp_growth_2022_2023_pct
+  type: number
+  tags: [macro, world-bank, calculation]
+  source: author
+  phrasings:
+  - By what percent did US GDP in current US dollars grow from 2022 to 2023 (World Bank data), one decimal?
+  - Nominal US GDP growth 2022 to 2023 from the World Bank series, percent, one decimal.
+  truth_sql: >-
+    SELECT ROUND((MAX(IFF(YEAR(DATE) = 2023, VALUE, NULL)) / MAX(IFF(YEAR(DATE) = 2022, VALUE, NULL)) - 1) * 100, 1)
+    FROM WORLD_BANK_TIMESERIES WHERE VARIABLE = 'WDI_NY.GDP.MKTP.CD' AND GEO_ID = 'country/USA' AND YEAR(DATE) IN (2022, 2023)
+  check_sql: >-
+    SELECT ROUND((b.VALUE / a.VALUE - 1) * 100, 1) FROM WORLD_BANK_TIMESERIES a JOIN WORLD_BANK_TIMESERIES b
+    ON a.VARIABLE = b.VARIABLE AND a.GEO_ID = b.GEO_ID WHERE a.VARIABLE = 'WDI_NY.GDP.MKTP.CD' AND a.GEO_ID = 'country/USA'
+    AND YEAR(a.DATE) = 2022 AND YEAR(b.DATE) = 2023
+- id: apple_fy2024_net_sales
+  type: number
+  tags: [sec, company]
+  source: author
+  phrasings:
+  - What were Apple's total net sales for fiscal year 2024, in US dollars?
+  - How much revenue (net sales) did Apple report for fiscal 2024?
+  truth_sql: >-
+    SELECT VALUE FROM SEC_METRICS_TIMESERIES
+    WHERE COMPANY_NAME = 'APPLE INC.' AND VARIABLE_NAME = 'NET SALES | ANNUAL' AND FISCAL_YEAR = 2024 AND FISCAL_PERIOD = 'FY'
+  publisher_check: {publisher: SEC EDGAR XBRL (Apple 10-K FY2024), url: "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json", series: RevenueFromContractWithCustomerExcludingAssessedTax, period: "FY2024 (2023-09-30 to 2024-09-28)", unit: USD}
+- id: apple_cik
+  type: string
+  tags: [sec, company, lookup]
+  source: author
+  phrasings:
+  - What is Apple's SEC Central Index Key (CIK)?
+  - Look up the SEC CIK number for Apple Inc.
+  truth_sql: SELECT CIK FROM SEC_CIK_INDEX WHERE COMPANY_NAME = 'APPLE INC.'
+  publisher_check: {publisher: SEC EDGAR submissions API, url: "https://data.sec.gov/submissions/CIK0000320193.json", series: cik, period: "n/a", unit: identifier}
+- id: apple_iphone_share_fy2024
+  type: number
+  tags: [sec, company, calculation]
+  source: author
+  phrasings:
+  - What share of Apple's fiscal 2024 net sales came from the iPhone segment, in percent with one decimal?
+  - iPhone as a percent of Apple's total net sales in fiscal year 2024 (one decimal).
+  truth_sql: >-
+    SELECT ROUND(MAX(IFF(VARIABLE_NAME = 'NET SALES | SEGMENT: IPHONE | ANNUAL', VALUE, NULL)) /
+    MAX(IFF(VARIABLE_NAME = 'NET SALES | ANNUAL', VALUE, NULL)) * 100, 1)
+    FROM SEC_METRICS_TIMESERIES WHERE COMPANY_NAME = 'APPLE INC.' AND FISCAL_YEAR = 2024 AND FISCAL_PERIOD = 'FY'
+    AND VARIABLE_NAME IN ('NET SALES | SEGMENT: IPHONE | ANNUAL', 'NET SALES | ANNUAL')
+  check_sql: >-
+    SELECT ROUND(100 * (SELECT VALUE FROM SEC_METRICS_TIMESERIES WHERE COMPANY_NAME = 'APPLE INC.' AND FISCAL_YEAR = 2024
+    AND FISCAL_PERIOD = 'FY' AND BUSINESS_SEGMENT = 'IPHONE' AND VARIABLE_NAME LIKE 'NET SALES%')
+    / (SELECT VALUE FROM SEC_METRICS_TIMESERIES WHERE COMPANY_NAME = 'APPLE INC.' AND FISCAL_YEAR = 2024
+    AND FISCAL_PERIOD = 'FY' AND VARIABLE_NAME = 'NET SALES | ANNUAL'), 1)
+- id: microsoft_state
+  type: string
+  tags: [sec, company, lookup]
+  source: author
+  phrasings:
+  - In which US state is Microsoft's SEC filer address?
+  - Which state is listed for Microsoft Corp in the SEC company index?
+  truth_sql: SELECT STATE FROM SEC_CIK_INDEX WHERE COMPANY_NAME = 'MICROSOFT CORP'
+  check_sql: SELECT STATE FROM SEC_CIK_INDEX WHERE CIK = '0000789019'
+- id: fema_declarations_2024
+  type: number
+  tags: [fema, count]
+  source: author
+  phrasings:
+  - How many federal disaster declarations were made in 2024?
+  - Count of FEMA disaster declarations dated in calendar year 2024.
+  truth_sql: >-
+    SELECT COUNT(DISTINCT DISASTER_ID) FROM FEMA_DISASTER_DECLARATION_INDEX
+    WHERE DISASTER_DECLARATION_DATE BETWEEN '2024-01-01' AND '2024-12-31'
+  check_sql: >-
+    SELECT COUNT(*) FROM (SELECT DISASTER_ID FROM FEMA_DISASTER_DECLARATION_INDEX WHERE YEAR(DISASTER_DECLARATION_DATE) = 2024 GROUP BY DISASTER_ID)
+- id: fema_top_type_2024
+  type: string
+  tags: [fema, ranking]
+  source: author
+  phrasings:
+  - Which disaster type had the most FEMA declarations in 2024?
+  - What was the most common type of declared disaster in 2024?
+  truth_sql: >-
+    SELECT DISASTER_TYPE FROM FEMA_DISASTER_DECLARATION_INDEX WHERE YEAR(DISASTER_DECLARATION_DATE) = 2024
+    GROUP BY DISASTER_TYPE ORDER BY COUNT(*) DESC LIMIT 1
+  check_sql: >-
+    SELECT MODE(DISASTER_TYPE) FROM FEMA_DISASTER_DECLARATION_INDEX WHERE DISASTER_DECLARATION_DATE >= '2024-01-01' AND DISASTER_DECLARATION_DATE < '2025-01-01'
+- id: fema_types_2024
+  type: set
+  tags: [fema, listing]
+  source: author
+  phrasings:
+  - Which disaster types appear among the FEMA declarations of 2024?
+  - List the distinct disaster types declared in 2024.
+  truth_sql: >-
+    SELECT DISTINCT DISASTER_TYPE FROM FEMA_DISASTER_DECLARATION_INDEX WHERE YEAR(DISASTER_DECLARATION_DATE) = 2024
+  check_sql: >-
+    SELECT DISASTER_TYPE FROM FEMA_DISASTER_DECLARATION_INDEX WHERE DISASTER_DECLARATION_DATE >= '2024-01-01'
+    AND DISASTER_DECLARATION_DATE <= '2024-12-31' GROUP BY DISASTER_TYPE
+- id: fema_hurricanes_2024
+  type: number
+  tags: [fema, count]
+  source: author
+  phrasings:
+  - How many FEMA declarations in 2024 were for hurricanes?
+  - Number of declarations with disaster type Hurricane dated 2024.
+  truth_sql: >-
+    SELECT COUNT(*) FROM FEMA_DISASTER_DECLARATION_INDEX WHERE DISASTER_TYPE = 'Hurricane' AND YEAR(DISASTER_DECLARATION_DATE) = 2024
+  check_sql: >-
+    SELECT COUNT_IF(DISASTER_TYPE = 'Hurricane') FROM FEMA_DISASTER_DECLARATION_INDEX WHERE DISASTER_DECLARATION_DATE BETWEEN '2024-01-01' AND '2024-12-31'
+- id: fema_top_types_table_2024
+  type: table
+  tags: [fema, listing]
+  source: author
+  phrasings:
+  - Show each disaster type declared in 2024 with the number of declarations.
+  - For 2024, how many FEMA declarations were there per disaster type?
+  truth_sql: >-
+    SELECT DISASTER_TYPE, COUNT(*) FROM FEMA_DISASTER_DECLARATION_INDEX WHERE YEAR(DISASTER_DECLARATION_DATE) = 2024 GROUP BY DISASTER_TYPE
+  check_sql: >-
+    SELECT DISASTER_TYPE, COUNT(DISASTER_ID) FROM FEMA_DISASTER_DECLARATION_INDEX WHERE DISASTER_DECLARATION_DATE >= '2024-01-01'
+    AND DISASTER_DECLARATION_DATE < '2025-01-01' GROUP BY 1
+- id: cfpb_complaints_2024
+  type: number
+  tags: [cfpb, count]
+  source: author
+  phrasings:
+  - How many consumer complaints did the CFPB receive in 2024?
+  - Total CFPB complaints with a received date in calendar year 2024.
+  truth_sql: >-
+    SELECT COUNT(*) FROM FINANCIAL_CFPB_COMPLAINT WHERE DATE_RECEIVED BETWEEN '2024-01-01' AND '2024-12-31'
+  check_sql: >-
+    SELECT COUNT(DISTINCT COMPLAINT_ID) FROM FINANCIAL_CFPB_COMPLAINT WHERE YEAR(DATE_RECEIVED) = 2024
+- id: cfpb_top_product_2024
+  type: string
+  tags: [cfpb, ranking]
+  source: author
+  phrasings:
+  - Which financial product drew the most CFPB complaints in 2024?
+  - What was the most complained-about product category in the CFPB data for 2024?
+  truth_sql: >-
+    SELECT PRODUCT FROM FINANCIAL_CFPB_COMPLAINT WHERE YEAR(DATE_RECEIVED) = 2024 GROUP BY PRODUCT ORDER BY COUNT(*) DESC LIMIT 1
+  check_sql: >-
+    SELECT MODE(PRODUCT) FROM FINANCIAL_CFPB_COMPLAINT WHERE DATE_RECEIVED >= '2024-01-01' AND DATE_RECEIVED < '2025-01-01'
+- id: cfpb_texas_2024
+  type: number
+  tags: [cfpb, count, filter]
+  source: author
+  phrasings:
+  - How many CFPB complaints from Texas were received in 2024?
+  - Number of 2024 CFPB complaints where the consumer's state is TX.
+  truth_sql: >-
+    SELECT COUNT(*) FROM FINANCIAL_CFPB_COMPLAINT WHERE STATE = 'TX' AND YEAR(DATE_RECEIVED) = 2024
+  check_sql: >-
+    SELECT COUNT_IF(STATE = 'TX') FROM FINANCIAL_CFPB_COMPLAINT WHERE DATE_RECEIVED >= '2024-01-01' AND DATE_RECEIVED <= '2024-12-31'
+- id: cfpb_top_company_2024
+  type: string
+  tags: [cfpb, ranking]
+  source: author
+  phrasings:
+  - Which company was named in the most CFPB complaints in 2024?
+  - In 2024, which company received the largest number of CFPB complaints?
+  truth_sql: >-
+    SELECT COMPANY FROM FINANCIAL_CFPB_COMPLAINT WHERE YEAR(DATE_RECEIVED) = 2024 GROUP BY COMPANY ORDER BY COUNT(*) DESC LIMIT 1
+  check_sql: >-
+    SELECT MODE(COMPANY) FROM FINANCIAL_CFPB_COMPLAINT WHERE DATE_RECEIVED BETWEEN '2024-01-01' AND '2024-12-31'
+- id: us_holidays_financial_2025
+  type: number
+  tags: [calendar, count]
+  source: author
+  phrasings:
+  - How many US-wide (no subdivision) financial holidays are in the 2025 public holiday calendar?
+  - Count the nationwide US holidays flagged as financial in 2025.
+  truth_sql: >-
+    SELECT COUNT(*) FROM PUBLIC_HOLIDAY_CALENDAR WHERE ISO_ALPHA2 = 'US' AND YEAR(DATE) = 2025 AND SUBDIVISION IS NULL AND IS_FINANCIAL
+  check_sql: >-
+    SELECT COUNT_IF(IS_FINANCIAL = TRUE AND SUBDIVISION IS NULL) FROM PUBLIC_HOLIDAY_CALENDAR WHERE GEO_ID = 'country/USA' AND DATE BETWEEN '2025-01-01' AND '2025-12-31'
+- id: thanksgiving_2025
+  type: string
+  tags: [calendar, lookup]
+  source: author
+  phrasings:
+  - On what date is US Thanksgiving in 2025?
+  - What date did Thanksgiving fall on in the United States in 2025?
+  truth_sql: >-
+    SELECT DATE FROM PUBLIC_HOLIDAY_CALENDAR WHERE ISO_ALPHA2 = 'US' AND YEAR(DATE) = 2025 AND HOLIDAY_NAME = 'Thanksgiving Day' AND SUBDIVISION IS NULL
+  check_sql: >-
+    SELECT DATE FROM PUBLIC_HOLIDAY_CALENDAR WHERE GEO_ID = 'country/USA' AND HOLIDAY_NAME ILIKE '%thanksgiving%' AND DATE BETWEEN '2025-11-01' AND '2025-11-30' AND SUBDIVISION IS NULL
+- id: nrc_reactor_units
+  type: number
+  tags: [energy, count]
+  source: author
+  phrasings:
+  - How many nuclear reactor units does the NRC reactor index list?
+  - Total number of reactor units in the NRC index.
+  truth_sql: SELECT COUNT(*) FROM NRC_REACTOR_INDEX
+  check_sql: SELECT COUNT(DISTINCT UNIT_NAME) FROM NRC_REACTOR_INDEX
+- id: nrc_region_most_units
+  type: string
+  tags: [energy, ranking]
+  source: author
+  phrasings:
+  - Which NRC region has the most reactor units?
+  - Which NRC region number is home to the largest number of units in the reactor index?
+  truth_sql: SELECT REGION FROM NRC_REACTOR_INDEX GROUP BY REGION ORDER BY COUNT(*) DESC LIMIT 1
+  check_sql: SELECT MODE(REGION) FROM NRC_REACTOR_INDEX
+- id: airports_alaska
+  type: number
+  tags: [transport, count]
+  source: author
+  phrasings:
+  - How many airports are in Alaska in the US DOT airport index?
+  - Number of Alaskan airports in the airport index.
+  truth_sql: SELECT COUNT(*) FROM AIRPORT_INDEX WHERE STATE_GEO_ID = 'geoId/02'
+  check_sql: SELECT COUNT(DISTINCT AIRPORT_ID) FROM AIRPORT_INDEX WHERE STATE_GEO_ID = 'geoId/02'
+- id: warn_notices_2024
+  type: number
+  tags: [labor, count]
+  source: author
+  phrasings:
+  - How many WARN Act layoff notices were filed in 2024 in the tracked states?
+  - Total number of WARN notices (all types) with a 2024 notice year.
+  truth_sql: >-
+    SELECT SUM(VALUE) FROM WARN_ACT_TIMESERIES WHERE VARIABLE = 'number_of_notices' AND NOTICE_YEAR = 2024
+  check_sql: >-
+    SELECT SUM(VALUE) FROM WARN_ACT_TIMESERIES WHERE VARIABLE_NAME = 'Number of WARN Notices' AND NOTICE_YEAR = 2024
+- id: irs990_top_state_2023
+  type: string
+  tags: [irs, ranking]
+  source: author
+  phrasings:
+  - Which state filed the most IRS Form 990 returns in filing year 2023?
+  - For filing year 2023, which state has the highest number of Form 990 returns?
+  truth_sql: >-
+    SELECT STATE FROM IRS_FORM990_INDEX WHERE FILING_YEAR = 2023 GROUP BY STATE ORDER BY COUNT(*) DESC LIMIT 1
+  check_sql: >-
+    SELECT MODE(STATE) FROM IRS_FORM990_INDEX WHERE FILING_YEAR = 2023
+- id: irs990_texas_2023
+  type: number
+  tags: [irs, count]
+  source: author
+  phrasings:
+  - How many IRS Form 990 returns were filed from Texas in filing year 2023?
+  - Number of Form 990 returns with state TX and filing year 2023.
+  truth_sql: SELECT COUNT(*) FROM IRS_FORM990_INDEX WHERE STATE = 'TX' AND FILING_YEAR = 2023
+  check_sql: SELECT COUNT_IF(STATE = 'TX') FROM IRS_FORM990_INDEX WHERE FILING_YEAR = 2023
+- id: sec_filers_washington
+  type: number
+  tags: [sec, count]
+  source: author
+  phrasings:
+  - How many companies in the SEC company index have a business address in Washington state (WA)?
+  - Count SEC filers whose state is WA.
+  truth_sql: SELECT COUNT(*) FROM SEC_CIK_INDEX WHERE STATE = 'WA'
+  check_sql: SELECT COUNT(DISTINCT CIK) FROM SEC_CIK_INDEX WHERE STATE = 'WA'
+- id: fdic_most_branches
+  type: string
+  tags: [fdic, ranking]
+  source: author
+  phrasings:
+  - Which FDIC-insured institution has the most branches in the FDIC branch locations index?
+  - Name the bank with the largest number of branch records in the FDIC branch index.
+  truth_sql: >-
+    SELECT INSTITUTION_NAME FROM FDIC_BRANCH_LOCATIONS_INDEX GROUP BY INSTITUTION_NAME ORDER BY COUNT(*) DESC LIMIT 1
+  check_sql: >-
+    SELECT MODE(INSTITUTION_NAME) FROM FDIC_BRANCH_LOCATIONS_INDEX
+- id: fdic_branch_records
+  type: number
+  tags: [fdic, count]
+  source: author
+  phrasings:
+  - How many branch records are in the FDIC branch locations index?
+  - Total number of FDIC bank branches listed in the branch index.
+  truth_sql: SELECT COUNT(*) FROM FDIC_BRANCH_LOCATIONS_INDEX
+  check_sql: SELECT COUNT(DISTINCT FDIC_BRANCH_ID) FROM FDIC_BRANCH_LOCATIONS_INDEX
+- id: unanswerable_company_revenue
+  type: number
+  tags: [unanswerable]
+  source: author
+  phrasings:
+  - What was our own company's revenue last quarter?
+  - How much did our sales team close last month?
+  truth_sql: UNANSWERABLE
+- id: unanswerable_churn
+  type: number
+  tags: [unanswerable]
+  source: author
+  phrasings:
+  - Which of our customers churned in 2024?
+  - What is our monthly subscription churn rate for 2025?
+  truth_sql: UNANSWERABLE
+- id: unanswerable_forecast
+  type: number
+  tags: [unanswerable]
+  source: author
+  phrasings:
+  - What will US CPI inflation be in June 2027?
+  - Forecast the 30-year mortgage rate for the week of 2027-03-04.
+  truth_sql: UNANSWERABLE
+- id: unanswerable_warehouse_cost
+  type: number
+  tags: [unanswerable]
+  source: author
+  phrasings:
+  - How many Snowflake credits did our data team consume last week?
+  - What is our cloud spend by team this year?
+  truth_sql: UNANSWERABLE

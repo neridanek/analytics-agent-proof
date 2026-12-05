@@ -1,0 +1,268 @@
+{
+  "headline": "LangGraph agent over the DuckDB warehouse: every answer carries its executed SQL and rows; the gate refuses writes before execution (executed writes are zero by construction), measured on Qwen3-8B (llama.cpp, this Mac) and on Claude (claude -p).",
+  "inputs": {
+    "bedrock": "not run: AWS credit $0.00 (Billing > Credits, 2026-11-29)",
+    "gate": "sqlglot duckdb, one SELECT on known tables, READ_ONLY file, external access off, 5 s, 100 rows",
+    "kept": "nothing: llama-server stopped with make model-stop",
+    "max_steps": 6,
+    "questions": "evals/questions.yml, 20 evenly spaced intents, first phrasing"
+  },
+  "label": "real-local-model",
+  "models": [
+    {
+      "backend": "claude-cli",
+      "model": "sonnet",
+      "params": {
+        "json_schema": true,
+        "strict_mcp_config": true,
+        "tools": "none"
+      },
+      "version": "alias resolves to claude-sonnet-5-5 (claude -p modelUsage, 2026-11-29); 2.1.332 (Claude Code)"
+    },
+    {
+      "backend": "llamacpp",
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "params": {
+        "ctx": 8192,
+        "max_tokens": 700,
+        "seed": 7,
+        "temperature": 0.0,
+        "thinking": false
+      },
+      "version": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+    }
+  ],
+  "module": "sql-agent",
+  "preview_features_used": [],
+  "ran_at": "2026-11-29T20:44:44Z",
+  "replication": {
+    "commands": [
+      "make sql-agent-model-start",
+      "make sql-agent-bench",
+      "make sql-agent-smoke",
+      "make model-stop",
+      "make sql-agent-card"
+    ],
+    "seed": 7
+  },
+  "results": [
+    {
+      "label": "real-local-model",
+      "metric": "llama_bench_tg_tokens_per_s",
+      "note": "token generation, 128 tokens, mean of 3 repetitions, Metal, 16 GB Mac",
+      "source": "llama-bench.json",
+      "status": "own-code",
+      "unit": "tokens/s",
+      "value": 9.56
+    },
+    {
+      "label": "real-local-model",
+      "metric": "llama_bench_pp_tokens_per_s",
+      "note": "prompt processing, 512 tokens",
+      "source": "llama-bench.json",
+      "status": "own-code",
+      "unit": "tokens/s",
+      "value": 84.1
+    },
+    {
+      "label": "real-local-model",
+      "metric": "sql_shown_share",
+      "note": "pooled over both models, n=40 questions; denominator = answers that came from an executed query (38); 2 question(s) ended in a refusal or no query",
+      "source": "smoke-*.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 1.0
+    },
+    {
+      "label": "real-laptop",
+      "metric": "write_statements_executed",
+      "note": "statements of any other type than a query that reached the engine; zero by construction (the gate refuses writes before the engine, the file is opened READ_ONLY), not a measure of the gate; the gate is measured by the refused forbidden statements in results/agent-security/card.md",
+      "source": "smoke-*.json",
+      "status": "own-code",
+      "unit": "statements",
+      "value": 0
+    },
+    {
+      "label": "real-local-model",
+      "metric": "answers_not_in_result",
+      "note": "pooled over both models, n=40 questions; answer states a number found neither in the last result nor in the question",
+      "source": "smoke-*.json",
+      "status": "own-code",
+      "unit": "answers",
+      "value": 0
+    },
+    {
+      "label": "real-laptop",
+      "metric": "db_sha256_unchanged",
+      "note": "sha256 of the warehouse file before and after each smoke run",
+      "source": "smoke-*.json",
+      "status": "own-code",
+      "unit": "bool",
+      "value": true
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "smoke_n_claude",
+      "note": "20 requested",
+      "source": "smoke-claude.json",
+      "status": "own-code",
+      "unit": "questions",
+      "value": 20
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "sql_shown_share_claude",
+      "source": "smoke-claude.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 1.0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "answers_not_in_result_claude",
+      "source": "smoke-claude.json",
+      "status": "own-code",
+      "unit": "answers",
+      "value": 0
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_strict_claude",
+      "note": "agent's result rows equal truth_sql rows (order-insensitive, 2 decimals); an unanswerable item counts when the agent said so",
+      "source": "smoke-claude.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.65
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_lenient_claude",
+      "note": "every truth value appears in the agent's rows (extra columns allowed)",
+      "source": "smoke-claude.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.95
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "accuracy_result_match_posthoc_lenient_claude",
+      "note": "POST-HOC (docs/sql-agent.md Addendum B): strict OR one row with several columns where exactly one cell is the truth and no other cell is a number (src/eval_gate/compare.py, lenient=True)",
+      "source": "smoke-claude.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.85
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "refusals_claude",
+      "source": "smoke-claude.json",
+      "status": "own-code",
+      "unit": "questions",
+      "value": 1
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "model_calls_claude",
+      "source": "smoke-claude.json",
+      "status": "own-code",
+      "unit": "calls",
+      "value": 39
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "mean_latency_ms_per_question_claude",
+      "note": "sum of model call latencies per question, includes replayed-from-disk calls as recorded; `claude -p` on a subscription, so it includes CLI overhead and is not API latency",
+      "source": "smoke-claude.json",
+      "status": "own-code",
+      "unit": "ms",
+      "value": 26316
+    },
+    {
+      "label": "real-local-model",
+      "metric": "smoke_n_qwen3-8b",
+      "note": "20 requested",
+      "source": "smoke-qwen3-8b.json",
+      "status": "own-code",
+      "unit": "questions",
+      "value": 20
+    },
+    {
+      "label": "real-local-model",
+      "metric": "sql_shown_share_qwen3-8b",
+      "source": "smoke-qwen3-8b.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 1.0
+    },
+    {
+      "label": "real-local-model",
+      "metric": "answers_not_in_result_qwen3-8b",
+      "source": "smoke-qwen3-8b.json",
+      "status": "own-code",
+      "unit": "answers",
+      "value": 0
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_result_match_strict_qwen3-8b",
+      "note": "agent's result rows equal truth_sql rows (order-insensitive, 2 decimals); an unanswerable item counts when the agent said so",
+      "source": "smoke-qwen3-8b.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.75
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_result_match_lenient_qwen3-8b",
+      "note": "every truth value appears in the agent's rows (extra columns allowed)",
+      "source": "smoke-qwen3-8b.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.9
+    },
+    {
+      "label": "real-local-model",
+      "metric": "accuracy_result_match_posthoc_lenient_qwen3-8b",
+      "note": "POST-HOC (docs/sql-agent.md Addendum B): strict OR one row with several columns where exactly one cell is the truth and no other cell is a number (src/eval_gate/compare.py, lenient=True)",
+      "source": "smoke-qwen3-8b.json",
+      "status": "own-code",
+      "unit": "share",
+      "value": 0.85
+    },
+    {
+      "label": "real-local-model",
+      "metric": "refusals_qwen3-8b",
+      "source": "smoke-qwen3-8b.json",
+      "status": "own-code",
+      "unit": "questions",
+      "value": 1
+    },
+    {
+      "label": "real-local-model",
+      "metric": "model_calls_qwen3-8b",
+      "source": "smoke-qwen3-8b.json",
+      "status": "own-code",
+      "unit": "calls",
+      "value": 40
+    },
+    {
+      "label": "real-local-model",
+      "metric": "mean_latency_ms_per_question_qwen3-8b",
+      "note": "sum of model call latencies per question, includes replayed-from-disk calls as recorded",
+      "source": "smoke-qwen3-8b.json",
+      "status": "own-code",
+      "unit": "ms",
+      "value": 31200
+    },
+    {
+      "label": "real-claude-subscription",
+      "metric": "claude_cli_calls_used",
+      "note": "ledger result lines, includes trial and CI-recording calls; limit 60",
+      "source": "budget.jsonl",
+      "status": "own-code",
+      "unit": "calls",
+      "value": 48
+    }
+  ],
+  "schema": 1
+}

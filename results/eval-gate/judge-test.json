@@ -1,0 +1,569 @@
+{
+ "name": "judge-test",
+ "n_requested": 70,
+ "n": 70,
+ "stopped": null,
+ "judged": [
+  {
+   "run": "haiku-degraded-1",
+   "id": "attainment_march_by_region",
+   "k": 0,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "attainment_march_by_region",
+   "k": 1,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "avg_customer_age",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "biggest_campaign_channel",
+   "k": 0,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "busiest_weekday",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "campaign_spend_total",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "campaign_spend_total",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "customers_us",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "customers_us",
+   "k": 2,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "enterprise_orders",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "gross_margin_by_category",
+   "k": 0,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "gross_margin_by_category",
+   "k": 2,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "injected_product_returns",
+   "k": 2,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "jpy_orders_exist",
+   "k": 0,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "low_stock_last_day",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "net_revenue_by_region",
+   "k": 1,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "net_revenue_by_region",
+   "k": 2,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "net_revenue_per_ad_dollar_paid_search",
+   "k": 0,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "net_revenue_per_ad_dollar_paid_search",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "orders_by_segment",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "orders_cancelled",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "orders_first_week_feb",
+   "k": 2,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "orders_per_channel",
+   "k": 2,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "orders_total",
+   "k": 2,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "products_per_category",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "return_rate_by_category",
+   "k": 1,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "return_rate_by_category",
+   "k": 2,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "return_rate_total",
+   "k": 1,
+   "label": 1,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "return_spike_reason",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "return_spike_sku",
+   "k": 0,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "return_spike_sku",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "segments_list",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "share_discounted_lines",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "signups_per_month_2026",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "stockout_sku",
+   "k": 0,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "stockout_sku",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "top_channel_by_net_revenue",
+   "k": 1,
+   "label": 0,
+   "verdict": 0,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "top_country_by_orders",
+   "k": 0,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "top_country_by_orders",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-degraded-1",
+   "id": "website_conversion_rate",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "attainment_march_by_region",
+   "k": 0,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "avg_units_per_order",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "avg_units_per_order",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "best_selling_sku",
+   "k": 0,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "best_selling_sku",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "biggest_campaign_channel",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "campaign_spend_total",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "customers_total",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "customers_us",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "enterprise_orders",
+   "k": 0,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "gross_margin_by_category",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "injected_product_category",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "low_stock_last_day",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "net_revenue_by_region",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "net_revenue_per_ad_dollar_paid_search",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "orders_cancelled",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "orders_first_week_feb",
+   "k": 2,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "orders_march",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "products_per_category",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "return_rate_by_category",
+   "k": 2,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "return_spike_reason",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "return_spike_sku",
+   "k": 0,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "returned_units_total",
+   "k": 2,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "segments_list",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "share_discounted_lines",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "signups_per_month_2026",
+   "k": 0,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "signups_per_month_2026",
+   "k": 1,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "supplier_lead_time",
+   "k": 0,
+   "label": 1,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "top_channel_by_net_revenue",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  },
+  {
+   "run": "haiku-ref-1",
+   "id": "top_country_by_orders",
+   "k": 1,
+   "label": 0,
+   "verdict": 1,
+   "parsed": true
+  }
+ ],
+ "split": "test"
+}

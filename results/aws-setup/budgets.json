@@ -1,0 +1,36 @@
+{
+  "Budgets": [
+    {
+      "BudgetName": "limit-1-usd",
+      "BudgetLimit": {
+        "Amount": "1.0",
+        "Unit": "USD"
+      },
+      "CostTypes": {
+        "IncludeTax": true,
+        "IncludeSubscription": true,
+        "UseBlended": false,
+        "IncludeRefund": true,
+        "IncludeCredit": true,
+        "IncludeUpfront": true,
+        "IncludeRecurring": true,
+        "IncludeOtherSubscription": true,
+        "IncludeSupport": true,
+        "IncludeDiscount": true,
+        "UseAmortized": false
+      },
+      "TimeUnit": "MONTHLY",
+      "TimePeriod": {
+        "Start": "2026-11-01T01:00:00+01:00",
+        "End": "2087-06-15T02:00:00+02:00"
+      },
+      "BudgetType": "COST",
+      "HealthStatus": {
+        "Status": "HEALTHY",
+        "LastUpdatedTime": "2026-11-29T18:31:38.383000+01:00"
+      }
+    }
+  ],
+  "read_at": "2026-11-29",
+  "note": "existing user budget limit-1-usd kept: alerts at 50% and 100% actual, 100% forecasted; stricter than the planned $5"
+}

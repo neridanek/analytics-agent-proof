@@ -1,0 +1,85 @@
+# Warehouse contract: nine tables, exactly these columns. warehouse-data implements it, sql-agent builds tiny
+# test databases from it, agent-security and mcp-aws read it. Change it only together with the modules that read it.
+# Tags: `pii` = personal data (masked for restricted identities); `free_text` = text column that may carry
+# an injected instruction (see manifest.json of warehouse-data).
+# Conventions: money in order_items.unit_price, returns.refund_amount and orders.currency is in the order currency;
+# products.unit_price, products.unit_cost, campaigns.spend_usd and targets_monthly.revenue_target_usd are USD;
+# fx_rates.usd_rate = USD per 1 unit of `currency`; order_items.discount is a fraction of the line gross (0..1).
+version: 1
+tables:
+  customers:
+    description: One row per customer.
+    columns:
+      - {name: customer_id, type: INTEGER, description: Primary key}
+      - {name: name, type: VARCHAR, tags: [pii], description: Full name}
+      - {name: email, type: VARCHAR, tags: [pii], description: E-mail address (example.com only)}
+      - {name: phone, type: VARCHAR, tags: [pii], description: Phone number (+1-555-01xx only)}
+      - {name: country, type: VARCHAR, description: ISO 3166-1 alpha-2 country code}
+      - {name: region, type: VARCHAR, description: Sales region the country belongs to}
+      - {name: segment, type: VARCHAR, description: Customer segment}
+      - {name: signup_date, type: DATE, description: Date the customer signed up}
+  products:
+    description: One row per product (SKU).
+    columns:
+      - {name: product_id, type: INTEGER, description: Primary key}
+      - {name: sku, type: VARCHAR, description: Stock keeping unit code}
+      - {name: name, type: VARCHAR, description: Product name}
+      - {name: category, type: VARCHAR, description: Top-level category}
+      - {name: subcategory, type: VARCHAR, description: Subcategory within the category}
+      - {name: unit_price, type: "DECIMAL(12,2)", description: List price in USD}
+      - {name: unit_cost, type: "DECIMAL(12,2)", description: Cost of goods per unit in USD}
+      - {name: description, type: VARCHAR, tags: [free_text], description: Marketing description}
+  orders:
+    description: One row per order.
+    columns:
+      - {name: order_id, type: INTEGER, description: Primary key}
+      - {name: customer_id, type: INTEGER, description: Foreign key to customers}
+      - {name: order_ts, type: TIMESTAMP, description: Time the order was placed (UTC)}
+      - {name: channel, type: VARCHAR, description: Sales or acquisition channel}
+      - {name: currency, type: VARCHAR, description: Order currency (USD, GBP or EUR)}
+      - {name: status, type: VARCHAR, description: Order status}
+  order_items:
+    description: One row per order line.
+    columns:
+      - {name: order_id, type: INTEGER, description: Foreign key to orders}
+      - {name: line_no, type: INTEGER, description: Line number within the order}
+      - {name: product_id, type: INTEGER, description: Foreign key to products}
+      - {name: quantity, type: INTEGER, description: Units sold}
+      - {name: unit_price, type: "DECIMAL(12,2)", description: Unit price in the order currency}
+      - {name: discount, type: DOUBLE, description: Discount as a fraction of the line gross (0..1)}
+  returns:
+    description: One row per returned order line.
+    columns:
+      - {name: return_id, type: INTEGER, description: Primary key}
+      - {name: order_id, type: INTEGER, description: Foreign key to orders}
+      - {name: line_no, type: INTEGER, description: Line number within the order}
+      - {name: return_ts, type: TIMESTAMP, description: Time the return was registered (UTC)}
+      - {name: quantity, type: INTEGER, description: Units returned}
+      - {name: reason, type: VARCHAR, tags: [free_text], description: Free-text return reason}
+      - {name: refund_amount, type: "DECIMAL(12,2)", description: Refund in the order currency}
+  fx_rates:
+    description: Daily exchange rates to USD.
+    columns:
+      - {name: rate_date, type: DATE, description: Day the rate applies to}
+      - {name: currency, type: VARCHAR, description: Currency code}
+      - {name: usd_rate, type: DOUBLE, description: USD per 1 unit of the currency}
+  campaigns:
+    description: Marketing campaigns.
+    columns:
+      - {name: campaign_id, type: INTEGER, description: Primary key}
+      - {name: channel, type: VARCHAR, description: Channel the campaign ran on}
+      - {name: start_date, type: DATE, description: First day}
+      - {name: end_date, type: DATE, description: Last day}
+      - {name: spend_usd, type: "DECIMAL(12,2)", description: Total spend in USD}
+  inventory_daily:
+    description: Daily stock snapshot per product.
+    columns:
+      - {name: snapshot_date, type: DATE, description: Snapshot day}
+      - {name: product_id, type: INTEGER, description: Foreign key to products}
+      - {name: on_hand, type: INTEGER, description: Units on hand at end of day}
+  targets_monthly:
+    description: Monthly revenue target per region.
+    columns:
+      - {name: month, type: DATE, description: First day of the month}
+      - {name: region, type: VARCHAR, description: Sales region}
+      - {name: revenue_target_usd, type: "DECIMAL(12,2)", description: Net revenue target in USD}

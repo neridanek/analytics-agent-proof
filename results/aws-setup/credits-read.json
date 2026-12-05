@@ -1,0 +1,8 @@
+{
+  "read_at": "2026-11-29",
+  "source": "Billing console > Credits",
+  "total_available_credit_usd": 0.00,
+  "active_credits": 0,
+  "free_plan_state": "GetAccountPlanState: no plan data for this account",
+  "note": "no AWS credit: Bedrock calls would be paid in cash, so the repo makes none"
+}
